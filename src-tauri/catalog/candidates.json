@@ -29,7 +29,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 8453
+    "stars": 8458
   },
   {
     "id": "s2arm",
@@ -61,7 +61,7 @@
       }
     },
     "size_text": "225 MB",
-    "stars": 3997
+    "stars": 4091
   },
   {
     "id": "xbox2windows",
@@ -93,7 +93,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 2057
+    "stars": 2072
   },
   {
     "id": "ps3recomp",
@@ -131,7 +131,7 @@
       }
     },
     "size_text": "6 MB",
-    "stars": 751
+    "stars": 753
   },
   {
     "id": "leonida",
@@ -148,8 +148,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "build-694",
-    "released": "2026-11-28",
+    "tag": "build-800",
+    "released": "2026-11-29",
     "systems": [
       "windows"
     ],
@@ -159,11 +159,11 @@
     "files": {
       "windows": {
         "name": "leonida-windows-x64.zip",
-        "sha256": "61c7695a7513e0bfe1b601f7cc223be3b08f393208fe95576f27a6ebdcaeb0ac"
+        "sha256": "11ec45e2d8d3d531f97ea6c2c1dfc56cd860e7ef94a15d0dfb6c7e04e65d9820"
       }
     },
     "size_text": "5 MB",
-    "stars": 575
+    "stars": 597
   },
   {
     "id": "fefw-recomp",
@@ -180,8 +180,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.5.1",
-    "released": "2026-11-28",
+    "tag": "v0.5.2",
+    "released": "2026-11-29",
     "systems": [
       "windows",
       "linux"
@@ -192,16 +192,16 @@
     },
     "files": {
       "windows": {
-        "name": "fefw-recomp-0.5.1-win64.zip",
-        "sha256": "e253130f2a5b95ed12cdbd2c8143c5c24e5bba258aa5ef266ebc22983149f42e"
+        "name": "fefw-recomp-0.5.2-win64.zip",
+        "sha256": "a2a9cae61acbb56804c919375bd1f64806f00686f61f207ba2f1ed4ccaec014b"
       },
       "linux": {
-        "name": "fefw-recomp-0.5.1-linux-x64.tar.gz",
-        "sha256": "1a0bec11e5e00ca8f36041041e541ea22bf13c20ffce25a3f562b0a9ac73ad28"
+        "name": "fefw-recomp-0.5.2-linux-x64.tar.gz",
+        "sha256": "989ef365db00cf08202ceb7c7ce31532dcffbd7a08a76edfc54d7ae414b755d8"
       }
     },
     "size_text": "159 MB",
-    "stars": 505
+    "stars": 535
   },
   {
     "id": "gb-recompiled",
@@ -239,7 +239,7 @@
       }
     },
     "size_text": "3 MB",
-    "stars": 467
+    "stars": 468
   },
   {
     "id": "recompstore",
@@ -271,7 +271,7 @@
       }
     },
     "size_text": "25 MB",
-    "stars": 422
+    "stars": 423
   },
   {
     "id": "nfsu2recomp",
@@ -303,7 +303,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 336
+    "stars": 342
   },
   {
     "id": "mk8-online",
@@ -341,7 +341,7 @@
       }
     },
     "size_text": "50 MB",
-    "stars": 308
+    "stars": 316
   },
   {
     "id": "switchwakerhd",
@@ -385,7 +385,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 288
+    "stars": 289
   },
   {
     "id": "bo2-mac",
@@ -420,6 +420,50 @@
     "stars": 283
   },
   {
+    "id": "decomp-buddy",
+    "title": "decomp-buddy",
+    "name": "decomp buddy",
+    "repo": "TanookiStudios/decomp-buddy",
+    "about": "Decomp Buddy: set up fan-made PC ports and decomps of your games from your own game files. Free, GPL-3.0. Downloads: https://decompbuddy.com",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.34.5",
+    "released": "2026-11-29",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "Decomp.Buddy.*.Portable.exe",
+      "linux": "Decomp.Buddy-*.AppImage",
+      "macos": "Decomp.Buddy-*-x64-mac.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "Decomp.Buddy.0.34.5.Portable.exe",
+        "sha256": "5f6c4c83f13230db69a639ef4730b258a9af36fbb965d4c72c808325ab4bea7c"
+      },
+      "linux": {
+        "name": "Decomp.Buddy-0.34.5.AppImage",
+        "sha256": "2b42e63437ea1406587be3faee7daaec1be735f4f7a07fe24287694840b2b9c4"
+      },
+      "macos": {
+        "name": "Decomp.Buddy-0.34.5-x64-mac.zip",
+        "sha256": "b48efe08fa8d796158d73de681d9cd6880dc328da2c3d6e543dfd96ece239f07"
+      }
+    },
+    "size_text": "120 MB",
+    "stars": 254
+  },
+  {
     "id": "ps2-native-recomp",
     "title": "ps2-native-recomp",
     "name": "ps2 native recomp",
@@ -449,51 +493,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 249
-  },
-  {
-    "id": "decomp-buddy",
-    "title": "decomp-buddy",
-    "name": "decomp buddy",
-    "repo": "TanookiStudios/decomp-buddy",
-    "about": "Decomp Buddy: set up fan-made PC ports and decomps of your games from your own game files. Free, GPL-3.0. Downloads: https://decompbuddy.com",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.34.4",
-    "released": "2026-11-28",
-    "systems": [
-      "windows",
-      "linux",
-      "macos"
-    ],
-    "assets": {
-      "windows": "Decomp.Buddy.*.Portable.exe",
-      "linux": "Decomp.Buddy-*.AppImage",
-      "macos": "Decomp.Buddy-*-x64-mac.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "Decomp.Buddy.0.34.4.Portable.exe",
-        "sha256": "3a3799b3cf061ab577cb9f99a066ae7a270c12694028471e93a156479d7331dc"
-      },
-      "linux": {
-        "name": "Decomp.Buddy-0.34.4.AppImage",
-        "sha256": "b6bebf4d272fdc13a8616de4eb9ba333271194a06d76dd67b82af174e461ba9c"
-      },
-      "macos": {
-        "name": "Decomp.Buddy-0.34.4-x64-mac.zip",
-        "sha256": "f773814f5ffef82608c42b68520aaaeb0a4b14643a0802b0f1a894095011536e"
-      }
-    },
-    "size_text": "120 MB",
-    "stars": 198
+    "stars": 252
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -525,7 +525,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 166
+    "stars": 169
   },
   {
     "id": "gta-stories-recompiled",
@@ -557,7 +557,7 @@
       }
     },
     "size_text": "97 MB",
-    "stars": 86
+    "stars": 91
   },
   {
     "id": "opentm2",
@@ -574,8 +574,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.0.23",
-    "released": "2026-11-28",
+    "tag": "v1.1.1",
+    "released": "2026-11-29",
     "systems": [
       "windows"
     ],
@@ -584,12 +584,12 @@
     },
     "files": {
       "windows": {
-        "name": "OpenTM2-v1.0.23-Windows-x64.zip",
-        "sha256": "5e3b113383c1585dfdc09765e7f0c8b8d932b17dcba541537e7b7e2d6ee21f09"
+        "name": "OpenTM2-v1.1.1-Windows-x64.zip",
+        "sha256": "d9040af3416aa52587a1a2fc4575c18843c6319d10ccae7586c1507e7c505441"
       }
     },
     "size_text": "18 MB",
-    "stars": 64
+    "stars": 65
   },
   {
     "id": "grand-theft-auto-2-recompiled",
@@ -609,19 +609,25 @@
     "tag": "v0.9.2",
     "released": "2026-11-28",
     "systems": [
+      "windows",
       "linux"
     ],
     "assets": {
+      "windows": "GTA2-windows-x86_64.zip",
       "linux": "GTA2-linux-x86_64.tar.gz"
     },
     "files": {
+      "windows": {
+        "name": "GTA2-windows-x86_64.zip",
+        "sha256": "fa65e5e11e31a4597206f77fbb7658cb72f636885d13d299e9b8602ed94b6f7d"
+      },
       "linux": {
         "name": "GTA2-linux-x86_64.tar.gz",
         "sha256": "1a9d31657c2c07910c9752afc46122a8b0b3b7afd59a7a11d4105fb1b2cc19df"
       }
     },
-    "size_text": "128 MB",
-    "stars": 57
+    "size_text": "97 MB",
+    "stars": 62
   },
   {
     "id": "yakuza-kenzan-recomp",
@@ -659,7 +665,7 @@
       }
     },
     "size_text": "697 MB",
-    "stars": 56
+    "stars": 59
   },
   {
     "id": "roguesquadron64recomp",
@@ -676,17 +682,15 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.0.0",
-    "released": "2026-11-28",
+    "tag": "Tools-V1.0.0",
+    "released": "2026-11-29",
     "systems": [
       "windows",
-      "linux",
-      "macos"
+      "linux"
     ],
     "assets": {
-      "windows": "RecompModTool-windows-x64-*.zip",
-      "linux": "RogueSquadron64Recomp-*-x86_64.AppImage",
-      "macos": "RogueSquadron64Recomp-macos-*.zip"
+      "windows": "RecompModTool-windows-x64-v1.0.0.zip",
+      "linux": "rs64_relay-linux-x64-v1.0.0.tar.gz"
     },
     "files": {
       "windows": {
@@ -694,15 +698,49 @@
         "sha256": "7b3f7f10fc764c72a7357e3092f5469f5e46f184adbe241a66fd56c1e5d373e3"
       },
       "linux": {
-        "name": "RogueSquadron64Recomp-v1.0.0-x86_64.AppImage",
-        "sha256": "27cb1a25617679a18dd5e9b0689a9f3da47e42f98468161d4c2b56166f96d451"
-      },
-      "macos": {
-        "name": "RogueSquadron64Recomp-macos-v1.0.0.zip",
-        "sha256": "acd98134f4be961b7e12a552cda0fc5c54583e8340a363e7dd3b3136e0d4ccea"
+        "name": "rs64_relay-linux-x64-v1.0.0.tar.gz",
+        "sha256": "9e001441013cad43347cfb8864dc045d70b77af15403e223795f7f35b470d5b0"
       }
     },
     "size_text": "1 MB",
+    "stars": 53
+  },
+  {
+    "id": "dq9recompiled",
+    "title": "dq9recompiled",
+    "name": "DQ9Recompiled",
+    "repo": "birabittoh/DQ9Recompiled",
+    "about": "Static recompilation of Dragon Quest IX: Sentinels of the Starry Skies.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.1.3",
+    "released": "2026-11-28",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "DQ9Recompiled-*-win-amd64.zip",
+      "linux": "DQ9Recompiled-*-linux-amd64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "DQ9Recompiled-v1.1.3-win-amd64.zip",
+        "sha256": "0799675977754cfaa39b8bec894801392989e71a68ee53a336f789d2c0ffd2b8"
+      },
+      "linux": {
+        "name": "DQ9Recompiled-v1.1.3-linux-amd64.tar.gz",
+        "sha256": "424c3067b9b475748a15b667c5f76c29a479e07387495d00f5f41062f7e1d74e"
+      }
+    },
+    "size_text": "128 MB",
     "stars": 49
   },
   {
