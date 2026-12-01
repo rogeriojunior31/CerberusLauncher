@@ -29,7 +29,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 8458
+    "stars": 8468
   },
   {
     "id": "s2arm",
@@ -46,8 +46,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.6.10",
-    "released": "2026-11-24",
+    "tag": "v0.6.12",
+    "released": "2026-11-30",
     "systems": [
       "windows"
     ],
@@ -57,11 +57,11 @@
     "files": {
       "windows": {
         "name": "S2Arm-windows-x64.zip",
-        "sha256": "b13dbec82e3ac23361e1a30bf3542e7f1ac150607516c2d90da85318765baa94"
+        "sha256": "904a32d7d8610f2804b3c6cf23797faceb6951455605da6fbafb2002d70e72c1"
       }
     },
-    "size_text": "225 MB",
-    "stars": 4091
+    "size_text": "285 MB",
+    "stars": 4170
   },
   {
     "id": "xbox2windows",
@@ -93,7 +93,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 2072
+    "stars": 2084
   },
   {
     "id": "ps3recomp",
@@ -131,7 +131,7 @@
       }
     },
     "size_text": "6 MB",
-    "stars": 753
+    "stars": 755
   },
   {
     "id": "leonida",
@@ -148,8 +148,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "build-800",
-    "released": "2026-11-29",
+    "tag": "build-809",
+    "released": "2026-11-30",
     "systems": [
       "windows"
     ],
@@ -159,11 +159,11 @@
     "files": {
       "windows": {
         "name": "leonida-windows-x64.zip",
-        "sha256": "11ec45e2d8d3d531f97ea6c2c1dfc56cd860e7ef94a15d0dfb6c7e04e65d9820"
+        "sha256": "cddb6925f08daf873050fe143c38f0a7d18fba6da3794c8df05c9eda4dbd75ab"
       }
     },
     "size_text": "5 MB",
-    "stars": 597
+    "stars": 630
   },
   {
     "id": "fefw-recomp",
@@ -180,8 +180,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.5.2",
-    "released": "2026-11-29",
+    "tag": "v0.6.0",
+    "released": "2026-11-30",
     "systems": [
       "windows",
       "linux"
@@ -192,16 +192,16 @@
     },
     "files": {
       "windows": {
-        "name": "fefw-recomp-0.5.2-win64.zip",
-        "sha256": "a2a9cae61acbb56804c919375bd1f64806f00686f61f207ba2f1ed4ccaec014b"
+        "name": "fefw-recomp-0.6.0-win64.zip",
+        "sha256": "c0f3241c247e2cc6691e95b4b99429f79d395a48fc5784cf69ec8758e9ecd4b2"
       },
       "linux": {
-        "name": "fefw-recomp-0.5.2-linux-x64.tar.gz",
-        "sha256": "989ef365db00cf08202ceb7c7ce31532dcffbd7a08a76edfc54d7ae414b755d8"
+        "name": "fefw-recomp-0.6.0-linux-x64.tar.gz",
+        "sha256": "37d1f12ae0d1eecb1932bc9554f04b5fe99b2d8deaff9e3209773e4bedc5fb37"
       }
     },
     "size_text": "159 MB",
-    "stars": 535
+    "stars": 558
   },
   {
     "id": "gb-recompiled",
@@ -256,8 +256,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.7.4",
-    "released": "2026-10-30",
+    "tag": "v3.0.0",
+    "released": "2026-11-30",
     "systems": [
       "windows"
     ],
@@ -267,7 +267,7 @@
     "files": {
       "windows": {
         "name": "PPSA92000.zip",
-        "sha256": "2c7a58ef65d08974cb43a0045388be457b21a1fde3f98d6ecfd77eae6d309601"
+        "sha256": "a9be9680c91a324eb6f417be7c9ffc4c334138936270af1f98a295b629f8b29e"
       }
     },
     "size_text": "25 MB",
@@ -288,8 +288,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.6-2026.11.08",
-    "released": "2026-11-08",
+    "tag": "v2.7-2026.11.30",
+    "released": "2026-11-30",
     "systems": [
       "windows"
     ],
@@ -299,11 +299,11 @@
     "files": {
       "windows": {
         "name": "NFSU2.zip",
-        "sha256": "adc39ce3e09f0b426307d0293a6d264826034c0af4dc231e9a4d8c0be0af9bc6"
+        "sha256": "5a55892aa2d08fc3b4103463ad648a9329a8cfea4b2ab5f202f8c0acecaff659"
       }
     },
     "size_text": "95 MB",
-    "stars": 342
+    "stars": 344
   },
   {
     "id": "mk8-online",
@@ -341,83 +341,7 @@
       }
     },
     "size_text": "50 MB",
-    "stars": 316
-  },
-  {
-    "id": "switchwakerhd",
-    "title": "switchwakerhd",
-    "name": "SwitchWakerHD",
-    "repo": "centollOS/SwitchWakerHD",
-    "about": "Wind Waker HD (Wii U) static recompilation for Nintendo Switch, deko3d renderer. Requires your own game dump.",
-    "license": "MPL-2.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v1.3.0",
-    "released": "2026-11-12",
-    "systems": [
-      "windows",
-      "linux",
-      "macos"
-    ],
-    "assets": {
-      "windows": "pgo-profile-EU.zip",
-      "linux": "SwitchWakerHD-Installer-linux-x64.tar.gz",
-      "macos": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "pgo-profile-EU.zip",
-        "sha256": "d40070c52e5c3cb6a80304967942a2d57c1c21563ebd82ff679ec72f53f0b62f"
-      },
-      "linux": {
-        "name": "SwitchWakerHD-Installer-linux-x64.tar.gz",
-        "sha256": "23543cc6fcccbbf0ee9b0c1ea9ced76cae3896aefdc642521ce43ecea5149969"
-      },
-      "macos": {
-        "name": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip",
-        "sha256": "8dfe644f7edfe0b097e182302542077ab00e9592d5f3fbb98d4de9210d4c2433"
-      }
-    },
-    "size_text": "2 MB",
-    "stars": 289
-  },
-  {
-    "id": "bo2-mac",
-    "title": "bo2-mac",
-    "name": "bo2 mac",
-    "repo": "adrbn/bo2-mac",
-    "about": "Call of Duty: Black Ops II statically recompiled from 32-bit x86 Windows to native ARM64 macOS: Remill → LLVM IR, a hand-written Win32 runtime, Direct3D 11 drawn by Metal. No Wine, no game files.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.3.1",
-    "released": "2026-11-23",
-    "systems": [
-      "macos"
-    ],
-    "assets": {
-      "macos": "bo2-mac.zip"
-    },
-    "files": {
-      "macos": {
-        "name": "bo2-mac.zip",
-        "sha256": "c2763ba54fb8622d8ad06811af12cd5e2672e79aafcb413193d384e87d187713"
-      }
-    },
-    "size_text": "107 MB",
-    "stars": 283
+    "stars": 324
   },
   {
     "id": "decomp-buddy",
@@ -461,7 +385,83 @@
       }
     },
     "size_text": "120 MB",
-    "stars": 254
+    "stars": 317
+  },
+  {
+    "id": "switchwakerhd",
+    "title": "switchwakerhd",
+    "name": "SwitchWakerHD",
+    "repo": "centollOS/SwitchWakerHD",
+    "about": "Wind Waker HD (Wii U) static recompilation for Nintendo Switch, deko3d renderer. Requires your own game dump.",
+    "license": "MPL-2.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.3.0",
+    "released": "2026-11-12",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "pgo-profile-EU.zip",
+      "linux": "SwitchWakerHD-Installer-linux-x64.tar.gz",
+      "macos": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "pgo-profile-EU.zip",
+        "sha256": "d40070c52e5c3cb6a80304967942a2d57c1c21563ebd82ff679ec72f53f0b62f"
+      },
+      "linux": {
+        "name": "SwitchWakerHD-Installer-linux-x64.tar.gz",
+        "sha256": "23543cc6fcccbbf0ee9b0c1ea9ced76cae3896aefdc642521ce43ecea5149969"
+      },
+      "macos": {
+        "name": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip",
+        "sha256": "8dfe644f7edfe0b097e182302542077ab00e9592d5f3fbb98d4de9210d4c2433"
+      }
+    },
+    "size_text": "2 MB",
+    "stars": 291
+  },
+  {
+    "id": "bo2-mac",
+    "title": "bo2-mac",
+    "name": "bo2 mac",
+    "repo": "adrbn/bo2-mac",
+    "about": "Call of Duty: Black Ops II statically recompiled from 32-bit x86 Windows to native ARM64 macOS: Remill → LLVM IR, a hand-written Win32 runtime, Direct3D 11 drawn by Metal. No Wine, no game files.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.3.1",
+    "released": "2026-11-23",
+    "systems": [
+      "macos"
+    ],
+    "assets": {
+      "macos": "bo2-mac.zip"
+    },
+    "files": {
+      "macos": {
+        "name": "bo2-mac.zip",
+        "sha256": "c2763ba54fb8622d8ad06811af12cd5e2672e79aafcb413193d384e87d187713"
+      }
+    },
+    "size_text": "107 MB",
+    "stars": 282
   },
   {
     "id": "ps2-native-recomp",
@@ -493,7 +493,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 252
+    "stars": 256
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -525,7 +525,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 169
+    "stars": 170
   },
   {
     "id": "gta-stories-recompiled",
@@ -557,7 +557,45 @@
       }
     },
     "size_text": "97 MB",
-    "stars": 91
+    "stars": 93
+  },
+  {
+    "id": "yakuza-kenzan-recomp",
+    "title": "yakuza-kenzan-recomp",
+    "name": "Yakuza Kenzan Recomp",
+    "repo": "IvanBarbosaFilho/Yakuza-Kenzan-Recomp",
+    "about": "Unofficial native PC port of Ryu ga Gotoku Kenzan! (PS3, BLJM60064) for Linux and Windows. Statically recompiled with ps3recomp and rendered with Vulkan, with the English fan translation, 30/60/120 FPS options and a launcher that installs from your own copy of the game. No game files included.",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "V1.1.0",
+    "released": "2026-11-30",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "Kenzan-Windows-Japanese.zip",
+      "linux": "Kenzan-Japanese-x86_64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "Kenzan-Windows-Japanese.zip",
+        "sha256": "ac45f9528c0697ec60c03bb57de14a9c8a3492ccfc41a0e8a6293e8297882b6a"
+      },
+      "linux": {
+        "name": "Kenzan-Japanese-x86_64.AppImage",
+        "sha256": "51219ad69bcfd98f1906cd714f4caa47c9d321ce33505574717722aa8c171186"
+      }
+    },
+    "size_text": "699 MB",
+    "stars": 79
   },
   {
     "id": "opentm2",
@@ -574,8 +612,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.1.1",
-    "released": "2026-11-29",
+    "tag": "v1.1.3",
+    "released": "2026-11-30",
     "systems": [
       "windows"
     ],
@@ -584,12 +622,12 @@
     },
     "files": {
       "windows": {
-        "name": "OpenTM2-v1.1.1-Windows-x64.zip",
-        "sha256": "d9040af3416aa52587a1a2fc4575c18843c6319d10ccae7586c1507e7c505441"
+        "name": "OpenTM2-v1.1.3-Windows-x64.zip",
+        "sha256": "1471a325cf0c403a617c615ab5458a104060e311b037aed67006fea9dc5a9030"
       }
     },
     "size_text": "18 MB",
-    "stars": 65
+    "stars": 67
   },
   {
     "id": "grand-theft-auto-2-recompiled",
@@ -627,14 +665,14 @@
       }
     },
     "size_text": "97 MB",
-    "stars": 62
+    "stars": 66
   },
   {
-    "id": "yakuza-kenzan-recomp",
-    "title": "yakuza-kenzan-recomp",
-    "name": "Yakuza Kenzan Recomp",
-    "repo": "IvanBarbosaFilho/Yakuza-Kenzan-Recomp",
-    "about": "Unofficial native PC port of Ryu ga Gotoku Kenzan! (PS3, BLJM60064) for Linux and Windows. Statically recompiled with ps3recomp and rendered with Vulkan, with the English fan translation, 30/60/120 FPS options and a launcher that installs from your own copy of the game. No game files included.",
+    "id": "uprisingrecompiled",
+    "title": "uprisingrecompiled",
+    "name": "UprisingRecompiled",
+    "repo": "Angle-Brackets/UprisingRecompiled",
+    "about": "Kid Icarus: Uprising Recompiled — Native self-bootstrapping AOT & Vulkan port for Windows, macOS (Apple Silicon), Linux/Steam Deck & Nintendo Switch. Compiles from your own decrypted USA ROM.",
     "license": "NOASSERTION",
     "game": "",
     "console": "",
@@ -644,28 +682,28 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "V1.0.3",
-    "released": "2026-11-27",
+    "tag": "v0.3.2",
+    "released": "2026-12-01",
     "systems": [
       "windows",
       "linux"
     ],
     "assets": {
-      "windows": "Kenzan-Windows-Japanese.zip",
-      "linux": "Kenzan-Japanese-x86_64.AppImage"
+      "windows": "uprising-recompiled-windows-x64.zip",
+      "linux": "uprising-recompiled-linux-x64.tar.gz"
     },
     "files": {
       "windows": {
-        "name": "Kenzan-Windows-Japanese.zip",
-        "sha256": "7901458c994eb9d36e796108c25cfcda141bbb98d247c03bbe92e81203750ecb"
+        "name": "uprising-recompiled-windows-x64.zip",
+        "sha256": "d74648a781ffa9bc7afbd45752b41f086e4604f63766949643beb056297f2741"
       },
       "linux": {
-        "name": "Kenzan-Japanese-x86_64.AppImage",
-        "sha256": "61d0711e270135461c40ff62a2ce36c19a5f52497928aa9e1f3867f61b3f0b12"
+        "name": "uprising-recompiled-linux-x64.tar.gz",
+        "sha256": "b1ee03ee82993e73b9de26bcb897ebc61b332655e547ca7a7fd7f80732c8d65c"
       }
     },
-    "size_text": "697 MB",
-    "stars": 59
+    "size_text": "11 MB",
+    "stars": 58
   },
   {
     "id": "roguesquadron64recomp",
@@ -682,28 +720,34 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "Tools-V1.0.0",
+    "tag": "v1.0.1",
     "released": "2026-11-29",
     "systems": [
       "windows",
-      "linux"
+      "linux",
+      "macos"
     ],
     "assets": {
-      "windows": "RecompModTool-windows-x64-v1.0.0.zip",
-      "linux": "rs64_relay-linux-x64-v1.0.0.tar.gz"
+      "windows": "RogueSquadron64Recomp-windows-x64-*.zip",
+      "linux": "RogueSquadron64Recomp-*-x86_64.AppImage",
+      "macos": "RogueSquadron64Recomp-macos-*.zip"
     },
     "files": {
       "windows": {
-        "name": "RecompModTool-windows-x64-v1.0.0.zip",
-        "sha256": "7b3f7f10fc764c72a7357e3092f5469f5e46f184adbe241a66fd56c1e5d373e3"
+        "name": "RogueSquadron64Recomp-windows-x64-v1.0.1.zip",
+        "sha256": "7861bf46948e9752978cea02f17019dbae00c5cf759c64c1d1e89a4c0444e973"
       },
       "linux": {
-        "name": "rs64_relay-linux-x64-v1.0.0.tar.gz",
-        "sha256": "9e001441013cad43347cfb8864dc045d70b77af15403e223795f7f35b470d5b0"
+        "name": "RogueSquadron64Recomp-v1.0.1-x86_64.AppImage",
+        "sha256": "b19ff458bb9c368686b1ce2028a69bf53bbf7d91f3b84d8510e70dcc559d9263"
+      },
+      "macos": {
+        "name": "RogueSquadron64Recomp-macos-v1.0.1.zip",
+        "sha256": "96fb10e6232d01a45c42b264859f6b340dd2d4dc3a716b6bd45561cc3d86190f"
       }
     },
-    "size_text": "1 MB",
-    "stars": 53
+    "size_text": "24 MB",
+    "stars": 58
   },
   {
     "id": "dq9recompiled",
@@ -741,7 +785,7 @@
       }
     },
     "size_text": "128 MB",
-    "stars": 49
+    "stars": 51
   },
   {
     "id": "thpsource2",
@@ -773,7 +817,7 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 42
+    "stars": 47
   },
   {
     "id": "midtown-madness-3-recomp",
