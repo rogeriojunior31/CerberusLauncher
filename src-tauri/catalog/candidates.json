@@ -29,7 +29,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 8468
+    "stars": 8467
   },
   {
     "id": "s2arm",
@@ -46,8 +46,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.6.12",
-    "released": "2026-11-30",
+    "tag": "v0.6.13",
+    "released": "2026-12-01",
     "systems": [
       "windows"
     ],
@@ -57,11 +57,11 @@
     "files": {
       "windows": {
         "name": "S2Arm-windows-x64.zip",
-        "sha256": "904a32d7d8610f2804b3c6cf23797faceb6951455605da6fbafb2002d70e72c1"
+        "sha256": "2b72d6a0e2052691ee46a2b5ba8e70d0ac60807dbdd471b79eb065df5b7369bb"
       }
     },
-    "size_text": "285 MB",
-    "stars": 4170
+    "size_text": "289 MB",
+    "stars": 4233
   },
   {
     "id": "xbox2windows",
@@ -93,7 +93,39 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 2084
+    "stars": 2091
+  },
+  {
+    "id": "kartpad",
+    "title": "kartpad",
+    "name": "kartpad",
+    "repo": "chrissotraidis/kartpad",
+    "about": "Mario Kart Wii and Retro Rewind, native for Android, iOS, iPadOS and macOS, with an experimental tvOS preview.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.8.13",
+    "released": "2026-11-28",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "KartPad-*-notices.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "KartPad-v0.8.13-notices.zip",
+        "sha256": "b113d8299b09f46c2c0acff6ab5674c61562aa20305686d24ba2393c62d5c06b"
+      }
+    },
+    "size_text": "1 MB",
+    "stars": 777
   },
   {
     "id": "ps3recomp",
@@ -131,7 +163,45 @@
       }
     },
     "size_text": "6 MB",
-    "stars": 755
+    "stars": 760
+  },
+  {
+    "id": "bluewake",
+    "title": "bluewake",
+    "name": "bluewake",
+    "repo": "chrissotraidis/bluewake",
+    "about": "The Legend of Zelda: The Wind Waker Recompiled. Native for macOS, iOS, Windows, Linux, and Android.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.13.0",
+    "released": "2026-12-01",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "BlueWake-*-windows-x64.zip",
+      "linux": "BlueWake-*-linux-x86_64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "BlueWake-v0.13.0-windows-x64.zip",
+        "sha256": "04d187463d0117590a57c7fac0fce4deb9b32a76dbf7c48f74ec2c6bf77f7972"
+      },
+      "linux": {
+        "name": "BlueWake-v0.13.0-linux-x86_64.AppImage",
+        "sha256": "674753d8a4a7c9cfd28b314436a33e4ad20474179fee195a5a08cca4678151b8"
+      }
+    },
+    "size_text": "222 MB",
+    "stars": 701
   },
   {
     "id": "leonida",
@@ -148,8 +218,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "build-809",
-    "released": "2026-11-30",
+    "tag": "build-858",
+    "released": "2026-12-01",
     "systems": [
       "windows"
     ],
@@ -159,11 +229,11 @@
     "files": {
       "windows": {
         "name": "leonida-windows-x64.zip",
-        "sha256": "cddb6925f08daf873050fe143c38f0a7d18fba6da3794c8df05c9eda4dbd75ab"
+        "sha256": "e423e6f91679d3ef85d48dc1816adc1d064a410514fafde64697f68bcb4b7c9d"
       }
     },
     "size_text": "5 MB",
-    "stars": 630
+    "stars": 664
   },
   {
     "id": "fefw-recomp",
@@ -201,7 +271,7 @@
       }
     },
     "size_text": "159 MB",
-    "stars": 558
+    "stars": 573
   },
   {
     "id": "gb-recompiled",
@@ -239,7 +309,45 @@
       }
     },
     "size_text": "3 MB",
-    "stars": 468
+    "stars": 469
+  },
+  {
+    "id": "xc2-recomp",
+    "title": "xc2-recomp",
+    "name": "xc2 recomp",
+    "repo": "AksharDP/xc2-recomp",
+    "about": "Static recompilation of Xenoblade Chronicles 2 to native Windows x86-64, with a Vulkan renderer. Game files not included.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.14",
+    "released": "2026-11-27",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "XC2-Setup-*-windows.zip",
+      "linux": "XC2-Setup-*-linux.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "XC2-Setup-0.1.14-windows.zip",
+        "sha256": "14f022bebca44f7bd0321ec3946ac445198c49888d7628ceb0c430420e478407"
+      },
+      "linux": {
+        "name": "XC2-Setup-0.1.14-linux.AppImage",
+        "sha256": "b622d06f19f0dd78f5f7743b81b58a1d10ff48c61ecb6ba00588a2a15e0d0d95"
+      }
+    },
+    "size_text": "183 MB",
+    "stars": 426
   },
   {
     "id": "recompstore",
@@ -271,7 +379,7 @@
       }
     },
     "size_text": "25 MB",
-    "stars": 423
+    "stars": 425
   },
   {
     "id": "nfsu2recomp",
@@ -303,7 +411,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 344
+    "stars": 354
   },
   {
     "id": "mk8-online",
@@ -320,8 +428,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.6.3",
-    "released": "2026-11-23",
+    "tag": "v0.6.4",
+    "released": "2026-12-01",
     "systems": [
       "windows",
       "linux"
@@ -332,16 +440,16 @@
     },
     "files": {
       "windows": {
-        "name": "MK8-online-0.6.3-portable.zip",
-        "sha256": "04e0a6bd887c092977cd8ee7570b0dd6b72aaa36c42be47a134eb3e727bf40ba"
+        "name": "MK8-online-0.6.4-portable.zip",
+        "sha256": "40669398b2ab773a7ca7a40da278fcd02c09b86f0a710bea81a18ab91637752f"
       },
       "linux": {
-        "name": "MK8-online-0.6.3-linux-x86_64.AppImage",
-        "sha256": "b05865c21927700df0bc153dc1652d032203240de30ddb1c4cbbc6ff743d3059"
+        "name": "MK8-online-0.6.4-linux-x86_64.AppImage",
+        "sha256": "167b811f56fceb1269bf510dd2df010849e5a3f61850b76404c114b0ca1ef39c"
       }
     },
     "size_text": "50 MB",
-    "stars": 324
+    "stars": 334
   },
   {
     "id": "decomp-buddy",
@@ -358,8 +466,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.34.5",
-    "released": "2026-11-29",
+    "tag": "v0.36.1",
+    "released": "2026-12-01",
     "systems": [
       "windows",
       "linux",
@@ -372,20 +480,20 @@
     },
     "files": {
       "windows": {
-        "name": "Decomp.Buddy.0.34.5.Portable.exe",
-        "sha256": "5f6c4c83f13230db69a639ef4730b258a9af36fbb965d4c72c808325ab4bea7c"
+        "name": "Decomp.Buddy.0.36.1.Portable.exe",
+        "sha256": "9f2718541addc98e5eea72cfb9c7397be2032bd94f5da02e5eb970c31210c0b1"
       },
       "linux": {
-        "name": "Decomp.Buddy-0.34.5.AppImage",
-        "sha256": "2b42e63437ea1406587be3faee7daaec1be735f4f7a07fe24287694840b2b9c4"
+        "name": "Decomp.Buddy-0.36.1.AppImage",
+        "sha256": "071f71d44b2668ff38614804c7225744a1ddcc7858f30728598f98637f1b2fba"
       },
       "macos": {
-        "name": "Decomp.Buddy-0.34.5-x64-mac.zip",
-        "sha256": "b48efe08fa8d796158d73de681d9cd6880dc328da2c3d6e543dfd96ece239f07"
+        "name": "Decomp.Buddy-0.36.1-x64-mac.zip",
+        "sha256": "d7a608122ac2081463397dc0a035acc01df3e2b35cda5d396921c5243ed67c89"
       }
     },
-    "size_text": "120 MB",
-    "stars": 317
+    "size_text": "121 MB",
+    "stars": 328
   },
   {
     "id": "switchwakerhd",
@@ -429,7 +537,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 291
+    "stars": 295
   },
   {
     "id": "bo2-mac",
@@ -461,7 +569,7 @@
       }
     },
     "size_text": "107 MB",
-    "stars": 282
+    "stars": 284
   },
   {
     "id": "ps2-native-recomp",
@@ -493,7 +601,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 256
+    "stars": 258
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -525,7 +633,45 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 170
+    "stars": 171
+  },
+  {
+    "id": "uprisingrecompiled",
+    "title": "uprisingrecompiled",
+    "name": "UprisingRecompiled",
+    "repo": "Angle-Brackets/UprisingRecompiled",
+    "about": "Kid Icarus: Uprising Recompiled — Native self-bootstrapping AOT & Vulkan port for Windows, macOS (Apple Silicon), Linux/Steam Deck & Nintendo Switch. Compiles from your own decrypted USA ROM.",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.3.4",
+    "released": "2026-12-02",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "uprising-recompiled-windows-x64.zip",
+      "linux": "uprising-recompiled-linux-x64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "uprising-recompiled-windows-x64.zip",
+        "sha256": "50ab134aaeb901045890ea1ddcb44d1166839f2d3672d7175c81806291851429"
+      },
+      "linux": {
+        "name": "uprising-recompiled-linux-x64.tar.gz",
+        "sha256": "607a3e877881cf66d0540d5e059e50e6abdb0bd73ae2bbd9cd505dee80b3fd29"
+      }
+    },
+    "size_text": "11 MB",
+    "stars": 102
   },
   {
     "id": "gta-stories-recompiled",
@@ -557,7 +703,7 @@
       }
     },
     "size_text": "97 MB",
-    "stars": 93
+    "stars": 96
   },
   {
     "id": "yakuza-kenzan-recomp",
@@ -595,7 +741,7 @@
       }
     },
     "size_text": "699 MB",
-    "stars": 79
+    "stars": 82
   },
   {
     "id": "opentm2",
@@ -612,8 +758,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.1.3",
-    "released": "2026-11-30",
+    "tag": "v1.1.5",
+    "released": "2026-12-02",
     "systems": [
       "windows"
     ],
@@ -622,12 +768,12 @@
     },
     "files": {
       "windows": {
-        "name": "OpenTM2-v1.1.3-Windows-x64.zip",
-        "sha256": "1471a325cf0c403a617c615ab5458a104060e311b037aed67006fea9dc5a9030"
+        "name": "OpenTM2-v1.1.5-Windows-x64.zip",
+        "sha256": "ccea8f67882e10be5c13f9c9e6995ce96a12898d796154c18aec070259edebf4"
       }
     },
     "size_text": "18 MB",
-    "stars": 67
+    "stars": 68
   },
   {
     "id": "grand-theft-auto-2-recompiled",
@@ -644,8 +790,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.9.2",
-    "released": "2026-11-28",
+    "tag": "v0.9.3",
+    "released": "2026-12-01",
     "systems": [
       "windows",
       "linux"
@@ -657,53 +803,15 @@
     "files": {
       "windows": {
         "name": "GTA2-windows-x86_64.zip",
-        "sha256": "fa65e5e11e31a4597206f77fbb7658cb72f636885d13d299e9b8602ed94b6f7d"
+        "sha256": "fb260856ca2e3f6325f14673547e85e2f2bea3bbc0542d088b9eb4fbc66b718b"
       },
       "linux": {
         "name": "GTA2-linux-x86_64.tar.gz",
-        "sha256": "1a9d31657c2c07910c9752afc46122a8b0b3b7afd59a7a11d4105fb1b2cc19df"
+        "sha256": "b5b6d547a50a161947d05cabb1162fe3f761ec34b85928cb338783fda17c98d0"
       }
     },
     "size_text": "97 MB",
-    "stars": 66
-  },
-  {
-    "id": "uprisingrecompiled",
-    "title": "uprisingrecompiled",
-    "name": "UprisingRecompiled",
-    "repo": "Angle-Brackets/UprisingRecompiled",
-    "about": "Kid Icarus: Uprising Recompiled — Native self-bootstrapping AOT & Vulkan port for Windows, macOS (Apple Silicon), Linux/Steam Deck & Nintendo Switch. Compiles from your own decrypted USA ROM.",
-    "license": "NOASSERTION",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.3.2",
-    "released": "2026-12-01",
-    "systems": [
-      "windows",
-      "linux"
-    ],
-    "assets": {
-      "windows": "uprising-recompiled-windows-x64.zip",
-      "linux": "uprising-recompiled-linux-x64.tar.gz"
-    },
-    "files": {
-      "windows": {
-        "name": "uprising-recompiled-windows-x64.zip",
-        "sha256": "d74648a781ffa9bc7afbd45752b41f086e4604f63766949643beb056297f2741"
-      },
-      "linux": {
-        "name": "uprising-recompiled-linux-x64.tar.gz",
-        "sha256": "b1ee03ee82993e73b9de26bcb897ebc61b332655e547ca7a7fd7f80732c8d65c"
-      }
-    },
-    "size_text": "11 MB",
-    "stars": 58
+    "stars": 67
   },
   {
     "id": "roguesquadron64recomp",
@@ -747,45 +855,7 @@
       }
     },
     "size_text": "24 MB",
-    "stars": 58
-  },
-  {
-    "id": "dq9recompiled",
-    "title": "dq9recompiled",
-    "name": "DQ9Recompiled",
-    "repo": "birabittoh/DQ9Recompiled",
-    "about": "Static recompilation of Dragon Quest IX: Sentinels of the Starry Skies.",
-    "license": "MIT",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v1.1.3",
-    "released": "2026-11-28",
-    "systems": [
-      "windows",
-      "linux"
-    ],
-    "assets": {
-      "windows": "DQ9Recompiled-*-win-amd64.zip",
-      "linux": "DQ9Recompiled-*-linux-amd64.tar.gz"
-    },
-    "files": {
-      "windows": {
-        "name": "DQ9Recompiled-v1.1.3-win-amd64.zip",
-        "sha256": "0799675977754cfaa39b8bec894801392989e71a68ee53a336f789d2c0ffd2b8"
-      },
-      "linux": {
-        "name": "DQ9Recompiled-v1.1.3-linux-amd64.tar.gz",
-        "sha256": "424c3067b9b475748a15b667c5f76c29a479e07387495d00f5f41062f7e1d74e"
-      }
-    },
-    "size_text": "128 MB",
-    "stars": 51
+    "stars": 60
   },
   {
     "id": "thpsource2",
@@ -802,8 +872,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.7.1",
-    "released": "2026-11-24",
+    "tag": "v0.8.0",
+    "released": "2026-12-01",
     "systems": [
       "windows"
     ],
@@ -813,11 +883,11 @@
     "files": {
       "windows": {
         "name": "thpsource2-win64.zip",
-        "sha256": "af185029ad85a31a44fb499bc5dfd44844466d41cb1bcd6494776f60063760a8"
+        "sha256": "a0a8dae5946a5f64ebc53a14257bb4a65806d2b3027e6adb56f01e3389f6d1be"
       }
     },
-    "size_text": "8 MB",
-    "stars": 47
+    "size_text": "9 MB",
+    "stars": 48
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -849,7 +919,7 @@
       }
     },
     "size_text": "12 MB",
-    "stars": 33
+    "stars": 34
   },
   {
     "id": "akilauncher",
