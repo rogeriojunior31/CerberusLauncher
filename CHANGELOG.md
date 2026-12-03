@@ -24,6 +24,10 @@
 - Um erro num repositório do GitHub não pausa mais as atualizações de todos os outros recomps.
 - Arquivos com nomes perigosos no Windows (`CON`, `arquivo:fluxo`) ou maiores do que dizem são recusados antes de extrair qualquer coisa.
 
+### Emulação
+
+- **Mais emuladores, das páginas oficiais:** mGBA (Game Boy, Color e Advance), melonDS (Nintendo DS), Azahar (Nintendo 3DS) e Flycast (Dreamcast) instalam com um clique em Configurações › Emulação, ou usam o que você já tem no PC. Os jogos de DS, 3DS e Dreamcast, que antes não abriam, agora jogam; nos de Game Boy dá para escolher o mGBA no lugar do RetroArch. Arquivos `.gdi` são reconhecidos como Dreamcast em qualquer pasta. Pedido na [issue #27](https://github.com/rogeriojunior31/CerberusLauncher/issues/27).
+
 ### Biblioteca
 
 - O mesmo jogo em duas lojas vira um card só também com acentos, "&" e "The" no nome ("Pokémon"/"Pokemon", "Ratchet & Clank"/"Ratchet and Clank", "The Witcher 3"/"Witcher 3").

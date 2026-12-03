@@ -86,9 +86,10 @@ pub fn console_of(rom: &RomView) -> &'static str {
 /// Consoles RetroArch plays in Cerberus (cores in Configurações › Emulação).
 const EMULATED: &[&str] = &["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "sms", "gg", "ps1", "ps2", "psp", "gc", "wii"];
 
-/// Cerberus has some emulator for the console, installed or not.
+/// Cerberus has some emulator for the console, installed or not (RetroArch,
+/// or one of the standalone ones in Configurações › Emulação).
 fn emulation_exists(console: &str) -> bool {
-    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu")
+    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu" | "xbox" | "x360" | "ds" | "3ds" | "dc")
 }
 
 /// The console RetroArch would play this copy of a game on, if it plays it at all.

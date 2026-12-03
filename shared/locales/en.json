@@ -2056,5 +2056,6 @@
   "{} · disco desconectado": "{} · drive disconnected",
   "Está em {}, que não está conectado agora. Conecte e tente de novo.": "It's on {}, which isn't connected right now. Connect it and try again.",
   "Saves e estados salvos em {}. Os 10 backups mais recentes ficam guardados.": "Saves and save states in {}. The 10 newest backups are kept.",
-  "O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.": "Cerberus doesn't copy {}'s saves yet. Make a copy from the emulator itself."
+  "O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.": "Cerberus doesn't copy {}'s saves yet. Make a copy from the emulator itself.",
+  "Instale o {} em Configurações › Emulação para jogar os jogos desse console.": "Install {} in Settings › Emulation to play this console's games."
 }

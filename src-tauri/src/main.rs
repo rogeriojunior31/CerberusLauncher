@@ -675,7 +675,7 @@ fn play_classic(app: AppHandle, path: String, console: String, disc: Option<usiz
     let exe = retroarch.ok_or(tr!("Instale o RetroArch, ou um emulador para esse console, em Configurações › Emulação para jogar os clássicos."))?;
     // A console nothing here emulates is a known limit, not a failure: refused without a line in the history.
     if emulation::core_for(&console).is_none() {
-        return Err(tr!("Esse console ainda não tem emulação no Cerberus.").into());
+        return Err(no_emulator(&console));
     }
     let log = data.join("emulators").join("retroarch-session.log");
     connect_retroarch(&data, &exe);
@@ -818,6 +818,16 @@ fn standalone_for(data: &Path, chosen: &settings::Settings, console: &str, have_
     }
 }
 
+/// Why a console's classics can't open: the emulators that would play them,
+/// to install in Settings, or none at all.
+fn no_emulator(console: &str) -> String {
+    let names: Vec<&str> = standalone::for_console(console).map(|e| e.name).collect();
+    if names.is_empty() {
+        return tr!("Esse console ainda não tem emulação no Cerberus.").to_string();
+    }
+    tr!("Instale o {} em Configurações › Emulação para jogar os jogos desse console.", names.join(" ou "))
+}
+
 /// Who opens each console's classics, the way `play_classic` decides it, so a
 /// page never offers a Play that would fail.
 #[tauri::command(async)]
@@ -841,7 +851,7 @@ fn classic_players(app: AppHandle) -> Vec<cerberus_shared::ClassicPlayer> {
                     (Some(exe), Some(_)) if emulation::has_core(exe, console) => (Some("RetroArch".to_string()), None),
                     (Some(_), Some(_)) => (Some("RetroArch".to_string()), Some(tr!("Falta o núcleo desse console no RetroArch. Instale em Configurações › Emulação.").to_string())),
                     (None, Some(_)) => (None, Some(tr!("Instale o RetroArch, ou um emulador para esse console, em Configurações › Emulação.").to_string())),
-                    _ => (None, Some(tr!("Esse console ainda não tem emulação no Cerberus.").to_string())),
+                    _ => (None, Some(no_emulator(console))),
                 }
             };
             cerberus_shared::ClassicPlayer { console: console.to_string(), name, problem }
@@ -873,7 +883,10 @@ fn play_standalone(app: AppHandle, path: String, rom: PathBuf, emulator: &'stati
 
 fn standalone_status_now(data: &Path) -> cerberus_shared::StandaloneStatus {
     let chosen = settings::load(data);
-    let consoles = ["ps1", "ps2", "ps3", "psp", "gc", "wii", "wiiu", "xbox", "x360"];
+    // Every console a standalone emulator plays, RetroArch's own ones included.
+    let mut consoles: Vec<&str> = standalone::ALL.iter().flat_map(|e| e.consoles.iter().copied()).collect();
+    consoles.sort_unstable();
+    consoles.dedup();
     let retroarch = emulation::retroarch(data, chosen.retroarch.as_deref()).is_some();
     let play_with = consoles
         .iter()

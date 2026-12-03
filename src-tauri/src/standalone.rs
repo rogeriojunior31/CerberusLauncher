@@ -114,6 +114,47 @@ pub const ALL: &[Emulator] = &[
         args: |rom| vec!["-full-screen".into(), "-dvd_path".into(), path(rom)],
         installed_in: &["xemu"],
     },
+    // Game Boy, Color and Advance: an alternative to RetroArch's cores. Saves
+    // stay beside each ROM, as mGBA keeps them.
+    Emulator {
+        id: "mgba",
+        name: "mGBA",
+        consoles: &["gb", "gbc", "gba"],
+        exe: &["mGBA.exe"],
+        source: Source::GitHub { repo: "mgba-emu/mgba", tag: None, asset: |n| n.starts_with("mGBA-") && n.ends_with("-win64.7z") },
+        args: |rom| vec!["-f".into(), path(rom)],
+        installed_in: &["mGBA"],
+    },
+    // Nintendo DS. Its own free BIOS plays most games; the player's console files are optional.
+    Emulator {
+        id: "melonds",
+        name: "melonDS",
+        consoles: &["ds"],
+        exe: &["melonDS.exe"],
+        source: Source::GitHub { repo: "melonDS-emu/melonDS", tag: None, asset: |n| n.starts_with("melonDS-") && n.ends_with("-windows-x86_64.zip") },
+        args: |rom| vec!["-f".into(), path(rom)],
+        installed_in: &["melonDS"],
+    },
+    // Nintendo 3DS: Citra's continuation. Plays decrypted games; no BIOS.
+    Emulator {
+        id: "azahar",
+        name: "Azahar",
+        consoles: &["3ds"],
+        exe: &["azahar.exe"],
+        source: Source::GitHub { repo: "azahar-emu/azahar", tag: None, asset: |n| n.starts_with("azahar-windows-msvc-") && n.ends_with(".zip") },
+        args: |rom| vec!["-f".into(), path(rom)],
+        installed_in: &["Azahar"],
+    },
+    // Dreamcast. Its own BIOS replacement plays most games.
+    Emulator {
+        id: "flycast",
+        name: "Flycast",
+        consoles: &["dc"],
+        exe: &["flycast.exe"],
+        source: Source::GitHub { repo: "flyinghead/flycast", tag: None, asset: |n| n.starts_with("flycast-win64-") && n.ends_with(".zip") },
+        args: |rom| vec!["-config".into(), "window:fullscreen=yes".into(), path(rom)],
+        installed_in: &["Flycast"],
+    },
 ];
 
 pub fn find(id: &str) -> Option<&'static Emulator> {
@@ -549,6 +590,10 @@ pub fn player_files(id: &str) -> &'static [&'static str] {
         "cemu" => &["portable", "mlc01", "settings.xml", "gameProfiles", "graphicPacks", "controllerProfiles", "keys.txt", "otp.bin", "seeprom.bin"],
         "xenia" => &["portable.txt", "content", "xenia-canary.config.toml", "xenia.config.toml"],
         "xemu" => &["xemu.toml", "*.qcow2", "*.bin"],
+        "mgba" => &["portable.ini", "config.ini", "qt.ini", "nointro.dat", "states", "screenshots", "cheats", "*.bin"],
+        "melonds" => &["melonDS.toml", "melonDS.ini", "*.bin"],
+        "azahar" => &["user"],
+        "flycast" => &["emu.cfg", "data", "mappings"],
         _ => &[],
     }
 }
@@ -634,10 +679,21 @@ pub async fn install(http: &reqwest::Client, data: &Path, emulator: &Emulator, r
     }
     restore_kept(data, emulator, &program_dir(&target, emulator));
     // Portable mode keeps the emulator's settings and saves in its own folder.
-    if matches!(emulator.id, "duckstation" | "pcsx2" | "dolphin")
-        && let Some(dir) = program_in(&target, emulator.exe, 2).and_then(|p| p.parent().map(Path::to_path_buf)) {
-            let _ = fs::write(dir.join("portable.txt"), "");
+    if let Some(dir) = program_in(&target, emulator.exe, 2).and_then(|p| p.parent().map(Path::to_path_buf)) {
+        match emulator.id {
+            "duckstation" | "pcsx2" | "dolphin" => {
+                let _ = fs::write(dir.join("portable.txt"), "");
+            }
+            // mGBA: a portable.ini beside it; Azahar: a "user" folder beside it.
+            "mgba" if !dir.join("portable.ini").exists() => {
+                let _ = fs::write(dir.join("portable.ini"), "");
+            }
+            "azahar" => {
+                let _ = fs::create_dir_all(dir.join("user"));
+            }
+            _ => {}
         }
+    }
     program_in(&target, emulator.exe, 2).ok_or_else(|| tr!("O pacote do {} veio diferente do esperado.", emulator.name))
 }
 
@@ -746,6 +802,10 @@ mod tests {
         assert!(pick("rpcs3", "rpcs3-v0.0.43-20654-8bb970d0_win64_msvc.7z") && !pick("rpcs3", "rpcs3-v0.0.43-20654-8bb970d0_win64_msvc.7z.sha256"));
         assert!(pick("ppsspp", "PPSSPP-v1.20.4-Windows-x64.zip") && !pick("ppsspp", "PPSSPP-v1.20.4-Windows-ARM64.zip"));
         assert!(pick("cemu", "cemu-2.6-windows-x64.zip") && !pick("cemu", "cemu-2.6-ubuntu-22.04-x64.zip"));
+        assert!(pick("mgba", "mGBA-0.10.5-win64.7z") && !pick("mgba", "mGBA-0.10.5-win64-installer.exe") && !pick("mgba", "mGBA-0.10.5-win32.7z"));
+        assert!(pick("melonds", "melonDS-1.1-windows-x86_64.zip") && !pick("melonds", "melonDS-1.1-windows-aarch64.zip"));
+        assert!(pick("azahar", "azahar-windows-msvc-2127.1.zip") && !pick("azahar", "azahar-libretro-windows-x86_64-2127.1.zip") && !pick("azahar", "azahar-windows-msvc-2127.1-installer.exe"));
+        assert!(pick("flycast", "flycast-win64-2.7.zip") && !pick("flycast", "flycast-x86_64-2.7.AppImage"));
         let release = serde_json::json!({ "assets": [
             { "name": "cemu-2.6-ubuntu-22.04-x64.zip", "browser_download_url": "https://github.com/x/ubuntu.zip", "size": 1 },
             { "name": "cemu-2.6-windows-x64.zip", "browser_download_url": "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-windows-x64.zip", "size": 9, "digest": "sha256:abc" }
@@ -785,6 +845,22 @@ mod tests {
             let head = tauri::async_runtime::block_on(http.head(&asset.url).send()).unwrap();
             assert!(head.status().is_success() || head.status().is_redirection(), "{}: {} answered {}", e.id, asset.url, head.status());
             println!("{:<12} {} ({} MB, sha256: {})", e.id, asset.name, asset.size / 1_000_000, asset.sha256.is_some());
+        }
+    }
+
+    /// Downloads and unpacks the emulators named in CERBERUS_INSTALL (ids, by
+    /// commas) into a temporary folder, as Install does:
+    /// `CERBERUS_INSTALL=mgba,flycast cargo test -p cerberus-launcher real_emulator_install -- --ignored --nocapture`
+    #[test]
+    #[ignore]
+    fn real_emulator_install() {
+        let http = reqwest::Client::builder().user_agent("CerberusLauncher").build().unwrap();
+        let data = tempfile::tempdir().unwrap();
+        for id in std::env::var("CERBERUS_INSTALL").unwrap_or_default().split(',').filter(|s| !s.is_empty()) {
+            let e = find(id).unwrap_or_else(|| panic!("{id}: no such emulator"));
+            let exe = tauri::async_runtime::block_on(install(&http, data.path(), e, |_, _| {})).unwrap_or_else(|err| panic!("{id}: {err}"));
+            println!("{id:<12} {}", exe.display());
+            assert!(exe.is_file());
         }
     }
 

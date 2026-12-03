@@ -2056,5 +2056,6 @@
   "{} · disco desconectado": "{} · disco desconectado",
   "Está em {}, que não está conectado agora. Conecte e tente de novo.": "Está en {}, que no está conectado ahora. Conéctalo e inténtalo de nuevo.",
   "Saves e estados salvos em {}. Os 10 backups mais recentes ficam guardados.": "Partidas guardadas y estados guardados en {}. Se conservan las 10 copias de seguridad más recientes.",
-  "O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.": "Cerberus aún no copia las partidas guardadas de {}. Haz una copia desde el propio emulador."
+  "O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.": "Cerberus aún no copia las partidas guardadas de {}. Haz una copia desde el propio emulador.",
+  "Instale o {} em Configurações › Emulação para jogar os jogos desse console.": "Instala {} en Configuración › Emulación para jugar los juegos de esta consola."
 }

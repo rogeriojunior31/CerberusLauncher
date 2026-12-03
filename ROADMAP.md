@@ -678,6 +678,8 @@ Nada aqui precisa de servidor próprio, salvo onde está marcado.
 - [ ] Cartões de memória de PS1 e PS2: listar e exportar saves [H]. — M
       - [x] Backup e restauração dos memory cards e estados dos emuladores (`emulator_saves.rs`, 24/11/2026).
 - [x] Xenia e xemu para os clássicos de Xbox 360 e Xbox (24/11/2026).
+- [x] mGBA, melonDS, Azahar e Flycast: Game Boy/GBA, DS, 3DS e Dreamcast fora do RetroArch, pelas releases oficiais
+      (03/12/2026, issue #27; os saves deles ainda não entram no backup).
 - [x] Selo de origem na capa (loja, Recomp, emulador e console) e fotos reais dos consoles (25/11/2026).
 
 ### 6.6 Big Picture (prioridade 6)

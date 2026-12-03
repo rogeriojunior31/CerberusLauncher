@@ -261,7 +261,11 @@ fn identify(path: &Path) -> Option<RomFile> {
         // A list of discs is its first disc's console.
         None if ext == "m3u" => listed_discs(path).first().and_then(|disc| crate::disc_console::console_of(disc)).or_else(|| crate::disc_console::console_of(path)).unwrap_or_default().to_string(),
         // A disc says which console it's from (or its folder does).
-        None if DISC.contains(&ext.as_str()) => crate::disc_console::console_of(path).unwrap_or_default().to_string(),
+        None if DISC.contains(&ext.as_str()) => crate::disc_console::console_of(path)
+            // A .gdi is a Dreamcast GD-ROM, whatever its folder is called.
+            .or((ext == "gdi").then_some("dc"))
+            .unwrap_or_default()
+            .to_string(),
         None => return None,
     };
     Some(RomFile { path: path.to_path_buf(), system, region: region_from_name(&stem), title: stem, n64: None, discs: Vec::new() })
@@ -1077,5 +1081,15 @@ mod tests {
         let owned = match_catalog(&entries, &roms);
         assert!(owned.contains_key("unleashed"));
         assert!(!owned.contains_key("cart"));
+    }
+
+    #[test]
+    fn a_gdi_is_a_dreamcast_game_in_any_folder() {
+        let dir = tempfile::tempdir().unwrap();
+        let gdi = dir.path().join("Shenmue (USA).gdi");
+        fs::write(&gdi, "3
+1 0 4 2352 track01.bin 0
+").unwrap();
+        assert_eq!(identify(&gdi).unwrap().system, "dc");
     }
 }
