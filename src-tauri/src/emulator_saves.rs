@@ -74,6 +74,8 @@ pub fn places(id: &str, exe: &Path) -> Option<Places> {
         "azahar" => return azahar(exe),
         "vita3k" => return vita3k(exe),
         "mgba" => return mgba(exe),
+        "melonds" => return melonds(exe),
+        "ares" => return ares(exe),
         _ => {}
     }
     let folders: &[&str] = match id {
@@ -207,6 +209,118 @@ fn mgba(exe: &Path) -> Option<Places> {
     Some(Places { root, folders })
 }
 
+/// Saves and states in two folders side by side: both copied. Else the saves alone.
+fn saves_and_states(saves: PathBuf, states: Option<PathBuf>) -> Option<Places> {
+    let root = saves.parent()?.to_path_buf();
+    let mut folders = vec![saves.file_name()?.to_string_lossy().into_owned()];
+    if let Some(states) = states.filter(|s| s.parent() == Some(root.as_path()) && s != &saves) {
+        folders.extend(states.file_name().map(|n| n.to_string_lossy().into_owned()));
+    }
+    Some(Places { root, folders })
+}
+
+/// melonDS's settings file: in its `portable` folder when there is one, else
+/// beside it (its Windows build is portable).
+fn melonds_config(exe: &Path) -> Option<PathBuf> {
+    let dir = exe.parent()?;
+    let portable = dir.join("portable");
+    Some(if portable.is_dir() { portable } else { dir.to_path_buf() }.join("melonDS.toml"))
+}
+
+/// A string value of melonDS's first window (`[Instance0]`), as TOML writes it.
+fn melonds_value(text: &str, key: &str) -> Option<String> {
+    let mut section = "";
+    for line in text.lines().map(str::trim) {
+        if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+            section = name.trim();
+            continue;
+        }
+        if section != "Instance0" {
+            continue;
+        }
+        let Some((k, v)) = line.split_once('=') else { continue };
+        if k.trim() != key {
+            continue;
+        }
+        let v = v.trim();
+        let value = if let Some(literal) = v.strip_prefix('\'').and_then(|v| v.strip_suffix('\'')) {
+            literal.to_string()
+        } else {
+            v.strip_prefix('"')?.strip_suffix('"')?.replace("\\\\", "\u{0}").replace("\\\"", "\"").replace('\u{0}', "\\")
+        };
+        return Some(value).filter(|v| !v.is_empty());
+    }
+    None
+}
+
+/// melonDS keeps each save beside its game unless its settings name a folder
+/// (Configurações > Caminhos in it; Cerberus sets one when it installs it).
+fn melonds(exe: &Path) -> Option<Places> {
+    let text = std::fs::read_to_string(melonds_config(exe)?).ok()?;
+    let saves = PathBuf::from(melonds_value(&text, "SaveFilePath")?);
+    saves_and_states(saves, melonds_value(&text, "SavestatePath").map(PathBuf::from))
+}
+
+/// The first settings that melonDS reads, sending saves and states to folders
+/// beside it. Nothing is written when it already has settings.
+pub fn set_up_melonds(dir: &Path) {
+    let exe = dir.join("melonDS.exe");
+    let Some(config) = melonds_config(&exe) else { return };
+    if config.exists() || dir.join("melonDS.ini").exists() {
+        return;
+    }
+    let (saves, states) = (dir.join("saves"), dir.join("states"));
+    let _ = std::fs::create_dir_all(&saves);
+    let _ = std::fs::create_dir_all(&states);
+    let quoted = |p: &Path| format!("\"{}\"", p.display().to_string().replace('\\', "\\\\").replace('"', "\\\""));
+    let _ = std::fs::write(config, format!("[Instance0]\nSaveFilePath = {}\nSavestatePath = {}\n", quoted(&saves), quoted(&states)));
+}
+
+/// ares's settings: beside it first, else in the user's AppData, as it looks for them.
+fn ares_settings(exe: &Path) -> Option<PathBuf> {
+    let beside = exe.parent()?.join("settings.bml");
+    if beside.is_file() {
+        return Some(beside);
+    }
+    std::env::var_os("LOCALAPPDATA").map(|d| PathBuf::from(d).join("ares").join("settings.bml")).filter(|p| p.is_file())
+}
+
+/// `Paths/Saves` in ares's settings (an indented tree, `Name: value`).
+fn ares_saves(text: &str) -> Option<String> {
+    let mut in_paths = false;
+    for line in text.lines() {
+        if !line.starts_with(' ') {
+            in_paths = line.trim() == "Paths";
+            continue;
+        }
+        if in_paths && let Some(v) = line.trim().strip_prefix("Saves:") {
+            return Some(v.trim().to_string()).filter(|v| !v.is_empty());
+        }
+    }
+    None
+}
+
+/// ares keeps saves beside each game unless `Paths/Saves` names a folder; then
+/// saves and states go there, one folder per console.
+fn ares(exe: &Path) -> Option<Places> {
+    let text = std::fs::read_to_string(ares_settings(exe)?).ok()?;
+    saves_and_states(PathBuf::from(ares_saves(&text)?), None)
+}
+
+/// ares's first settings: its saves and states in the `Saves` folder beside it.
+/// Nothing is written when it already has settings.
+pub fn set_up_ares(dir: &Path) {
+    let settings = dir.join("settings.bml");
+    if settings.exists() {
+        return;
+    }
+    let saves = dir.join("Saves");
+    let _ = std::fs::create_dir_all(&saves);
+    // ares joins the console's name straight after it: the path ends in "/".
+    let path = format!("{}/", saves.display().to_string().replace('\\', "/"));
+    let _ = std::fs::write(settings, format!("Paths\n  Saves: {path}\n"));
+}
+
 fn templates(places: &Places) -> Vec<String> {
     places.folders.iter().map(|f| format!("{{install}}/{f}")).collect()
 }
@@ -306,6 +420,42 @@ mod tests {
         touch(&ps4.join("user/sys_modules/libSceNgs2.sprx"));
         let names = taken("shadps4", &ps4.join("shadPS4.exe"));
         assert!(names.iter().any(|n| n.ends_with("memory.dat")) && !names.iter().any(|n| n.contains("sys_modules")), "{names:?}");
+    }
+
+    #[test]
+    fn melonds_and_ares_saves_are_copied_once_their_folder_is_set() {
+        let dir = tempfile::tempdir().unwrap();
+        let melon = dir.path().join("melon dir's");
+        let exe = melon.join("melonDS.exe");
+        touch(&exe);
+        assert!(places("melonds", &exe).is_none(), "beside each game: not copied");
+        set_up_melonds(&melon);
+        touch(&melon.join("saves/Pokemon Platinum.sav"));
+        touch(&melon.join("states/Pokemon Platinum.ml1"));
+        assert_eq!(taken("melonds", &exe).len(), 2);
+        // As melonDS itself rewrites it: other tables around, the path escaped.
+        let other = dir.path().join("elsewhere");
+        let written = format!(
+            "LastROMFolder = \"x\"\n\n[Instance0]\nEnableCheats = false\nSaveFilePath = \"{}\"\n\n[Instance0.Window0]\nSaveFilePath = \"no\"\n",
+            other.join("ds saves").display().to_string().replace('\\', "\\\\")
+        );
+        fs::write(melon.join("melonDS.toml"), written).unwrap();
+        assert_eq!(places("melonds", &exe), Some(Places { root: other, folders: vec!["ds saves".into()] }));
+        // A player's own settings are never replaced.
+        set_up_melonds(&melon);
+        assert!(fs::read_to_string(melon.join("melonDS.toml")).unwrap().contains("LastROMFolder"));
+
+        let ares_dir = dir.path().join("ares");
+        let exe = ares_dir.join("ares.exe");
+        touch(&exe);
+        set_up_ares(&ares_dir);
+        assert_eq!(places("ares", &exe), Some(Places { root: ares_dir.clone(), folders: vec!["Saves".into()] }));
+        touch(&ares_dir.join("Saves/Nintendo 64/Super Mario 64.eeprom"));
+        touch(&ares_dir.join("Saves/Nintendo 64/Super Mario 64.bs1"));
+        assert_eq!(taken("ares", &exe).len(), 2);
+        // ares rewrites the whole tree on exit: the value is still found among the others.
+        fs::write(ares_dir.join("settings.bml"), "Video\n  Driver: Direct3D 11\nPaths\n  Home: \n  Saves: D:/ares saves/\n  Screenshots: \nInput\n  Saves: no\n").unwrap();
+        assert_eq!(places("ares", &exe), Some(Places { root: PathBuf::from("D:/"), folders: vec!["ares saves".into()] }));
     }
 
     #[test]

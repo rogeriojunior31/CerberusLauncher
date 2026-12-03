@@ -811,7 +811,7 @@ pub fn player_files(id: &str) -> &'static [&'static str] {
         "xenia" => &["portable.txt", "content", "xenia-canary.config.toml", "xenia.config.toml"],
         "xemu" => &["xemu.toml", "*.qcow2", "*.bin"],
         "mgba" => &["portable.ini", "config.ini", "qt.ini", "nointro.dat", "saves", "states", "screenshots", "cheats", "*.bin"],
-        "melonds" => &["melonDS.toml", "melonDS.ini", "*.bin"],
+        "melonds" => &["melonDS.toml", "melonDS.ini", "portable", "saves", "states", "*.bin"],
         "azahar" => &["user"],
         "flycast" => &["emu.cfg", "data", "mappings"],
         "rmg" => &["portable.txt", "Config", "Save", "Screenshots", "Data", "Cache"],
@@ -978,6 +978,9 @@ pub async fn install(http: &reqwest::Client, data: &Path, emulator: &Emulator, r
             "azahar" => {
                 let _ = fs::create_dir_all(dir.join("user"));
             }
+            // melonDS and ares keep saves beside each game: folders of their own instead, to back up.
+            "melonds" => crate::emulator_saves::set_up_melonds(&dir),
+            "ares" => crate::emulator_saves::set_up_ares(&dir),
             _ => {}
         }
     }
@@ -1150,10 +1153,13 @@ mod tests {
     #[ignore]
     fn real_emulator_install() {
         let http = reqwest::Client::builder().user_agent("CerberusLauncher").build().unwrap();
-        let data = tempfile::tempdir().unwrap();
+        let temp = tempfile::tempdir().unwrap();
+        // CERBERUS_INSTALL_DIR keeps the installs, to open them afterwards.
+        let kept = std::env::var_os("CERBERUS_INSTALL_DIR").map(std::path::PathBuf::from);
+        let data = kept.as_deref().unwrap_or(temp.path());
         for id in std::env::var("CERBERUS_INSTALL").unwrap_or_default().split(',').filter(|s| !s.is_empty()) {
             let e = find(id).unwrap_or_else(|| panic!("{id}: no such emulator"));
-            let exe = tauri::async_runtime::block_on(install(&http, data.path(), e, |_, _| {})).unwrap_or_else(|err| panic!("{id}: {err}"));
+            let exe = tauri::async_runtime::block_on(install(&http, data, e, |_, _| {})).unwrap_or_else(|err| panic!("{id}: {err}"));
             println!("{id:<12} {}", exe.display());
             assert!(exe.is_file());
         }

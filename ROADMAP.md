@@ -687,7 +687,8 @@ Nada aqui precisa de servidor próprio, salvo onde está marcado.
 - [ ] Sega CD e PC Engine CD pedem a BIOS do console (no ares e nos núcleos): importar como a do PS1/PS2. — P
 - [x] Paridade dos emuladores novos (03/12/2026): backup de saves (RMG, Snes9x, Mesen, gopher64, mGBA, Flycast, Azahar,
       shadPS4, Vita3K, MAME), pastas de jogos (Flycast, Azahar, RMG, shadPS4, Vita3K), RetroAchievements no Flycast,
-      firmware do Vita, ícones. Faltam: saves do melonDS e do ares (ficam ao lado de cada jogo), conquistas no Mesen/ares/
+      firmware do Vita, ícones. Saves do melonDS e do ares (03/12/2026) quando instalados pelo Cerberus
+      ou com pasta de saves escolhida. Faltam: saves de cópias próprias que guardam ao lado de cada jogo, conquistas no Mesen/ares/
       RMG/gopher64/Azahar/melonDS (os emuladores não têm), xemu (L5).
 - [x] Emulador personalizado por console (qualquer programa, argumentos com `{rom}`) (03/12/2026, issue #27).
 - [x] Selo de origem na capa (loja, Recomp, emulador e console) e fotos reais dos consoles (25/11/2026).

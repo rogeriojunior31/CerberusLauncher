@@ -36,7 +36,7 @@
 - **Fotos dos consoles novos** em Configurações › Emulação: PS4, PS Vita, Dreamcast, Saturn, Sega CD, 32X, PC Engine e um gabinete de arcade. As capas de Sega CD, PC Engine, PS3, PS4, Vita e Wii U também vêm do libretro.
 - As conquistas de jogos de PC Engine, Sega CD e arcade aparecem na página do jogo.
 - **Os emuladores novos com os mesmos recursos dos antigos:**
-  - **Backup dos saves** depois de jogar, e restauração em Saves: RMG, Snes9x, Mesen, gopher64, mGBA (instalado pelo Cerberus), Flycast (cartões de memória e estados, sem a BIOS), Azahar (só os saves de cada jogo, sem os jogos instalados), shadPS4, Vita3K e MAME.
+  - **Backup dos saves** depois de jogar, e restauração em Saves: RMG, Snes9x, Mesen, gopher64, mGBA, melonDS e ares (os três quando instalados pelo Cerberus, que guarda os saves numa pasta deles em vez de ao lado de cada jogo; numa cópia sua, quando você escolheu uma pasta de saves nela), Flycast (cartões de memória e estados, sem a BIOS), Azahar (só os saves de cada jogo, sem os jogos instalados), shadPS4, Vita3K e MAME.
   - **Jogos das pastas que o emulador já conhece:** Flycast, Azahar, RMG e shadPS4, além dos jogos instalados no Vita3K.
   - **RetroAchievements no Flycast:** entra com a sua conta vinculada, e as conquistas aparecem no Cerberus na hora.
   - **Firmware do PS Vita:** o Vita3K instala o seu PSVUPDAT.PUP pelo próprio Cerberus, como o RPCS3 faz com o do PS3.
