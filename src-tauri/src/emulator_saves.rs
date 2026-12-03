@@ -57,6 +57,12 @@ pub fn places(id: &str, exe: &Path) -> Option<Places> {
         }
         return Some(Places { root, folders });
     }
+    match id {
+        "rpcs3" => return rpcs3(exe),
+        "cemu" => return cemu(exe),
+        "xenia" => return xenia(exe),
+        _ => {}
+    }
     let folders: &[&str] = match id {
         "duckstation" => &["memcards", "savestates"],
         "pcsx2" => &["memcards", "sstates"],
@@ -66,6 +72,67 @@ pub fn places(id: &str, exe: &Path) -> Option<Places> {
         _ => return None,
     };
     Some(Places { root: user_dir(id, exe)?, folders: folders.iter().map(|f| f.to_string()).collect() })
+}
+
+/// The value after `key` on its line of a YAML or TOML settings file, unquoted.
+fn setting(text: &str, key: &str) -> Option<String> {
+    text.lines().find_map(|l| l.trim().strip_prefix(key)).map(|v| v.trim().trim_matches(|c| c == '"' || c == '\'').to_string()).filter(|v| !v.is_empty())
+}
+
+/// RPCS3 keeps everything beside it. Its game saves are the first user's
+/// `savedata` (never `dev_flash`, the console's firmware), and its save states;
+/// `config/vfs.yml` can put `dev_hdd0` elsewhere, and then only the saves there are copied.
+fn rpcs3(exe: &Path) -> Option<Places> {
+    let beside = exe.parent()?.to_path_buf();
+    let vfs = std::fs::read_to_string(beside.join("config").join("vfs.yml")).unwrap_or_default();
+    let hdd = setting(&vfs, "/dev_hdd0/:").map(|v| v.replace("$(EmulatorDir)", &format!("{}/", beside.to_string_lossy())));
+    let savedata = "home/00000001/savedata";
+    match hdd.map(PathBuf::from) {
+        Some(hdd) if hdd.parent().map(|p| p.components().eq(beside.components())) != Some(true) || hdd.file_name().is_none_or(|n| n != "dev_hdd0") => {
+            Some(Places { root: hdd, folders: vec![savedata.into()] })
+        }
+        _ => Some(Places { root: beside, folders: vec![format!("dev_hdd0/{savedata}"), "savestates".into()] }),
+    }
+}
+
+/// Cemu's Wii U storage (`mlc01`): beside it in a `portable` folder (or beside
+/// it, older versions), else in AppData; `settings.xml` can name another. The
+/// saves are its `usr/save`, never the system titles or the keys.
+fn cemu(exe: &Path) -> Option<Places> {
+    let beside = exe.parent()?.to_path_buf();
+    let base = if beside.join("portable").is_dir() {
+        beside.join("portable")
+    } else if beside.join("settings.xml").is_file() || beside.join("mlc01").is_dir() {
+        beside
+    } else {
+        std::env::var_os("APPDATA").map(|d| PathBuf::from(d).join("Cemu"))?
+    };
+    let xml = std::fs::read_to_string(base.join("settings.xml")).unwrap_or_default();
+    let named = xml.split_once("<mlc_path>").and_then(|(_, rest)| rest.split_once("</mlc_path>")).map(|(v, _)| v.trim().replace("&amp;", "&")).filter(|v| !v.is_empty());
+    Some(Places { root: named.map(PathBuf::from).unwrap_or_else(|| base.join("mlc01")), folders: vec!["usr/save".into()] })
+}
+
+/// Xenia keeps a game's saves in `content/<profile>/<title>/00000001`, beside
+/// it unless its settings name another `content_root`. A title's updates
+/// (`000B0000`) and DLC (`00000002`) sit next to them and are left out.
+fn xenia(exe: &Path) -> Option<Places> {
+    let beside = exe.parent()?.to_path_buf();
+    let config = ["xenia-canary.config.toml", "xenia.config.toml"].iter().find_map(|f| std::fs::read_to_string(beside.join(f)).ok()).unwrap_or_default();
+    let root = setting(&config, "content_root =").map(PathBuf::from).map(|p| if p.is_relative() { beside.join(p) } else { p }).unwrap_or_else(|| beside.join("content"));
+    let dirs = |dir: &Path| -> Vec<String> {
+        let mut names: Vec<String> = std::fs::read_dir(dir).into_iter().flatten().flatten().filter(|e| e.file_type().is_ok_and(|t| t.is_dir())).map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+        names.sort();
+        names
+    };
+    let mut folders = Vec::new();
+    for profile in dirs(&root) {
+        for title in dirs(&root.join(&profile)) {
+            if root.join(&profile).join(&title).join("00000001").is_dir() {
+                folders.push(format!("{profile}/{title}/00000001"));
+            }
+        }
+    }
+    Some(Places { root, folders })
 }
 
 fn templates(places: &Places) -> Vec<String> {
@@ -80,7 +147,8 @@ pub fn backups_dir(data: &Path, id: &str) -> PathBuf {
 /// Copies the emulator's saves now. `Ok(None)` when nothing changed since the last copy.
 pub fn backup(data: &Path, id: &str, exe: &Path, reason: &str) -> Result<Option<Backup>, String> {
     let places = places(id, exe).ok_or(tr!("O Cerberus não sabe onde esse emulador guarda os saves."))?;
-    if !places.root.is_dir() {
+    // No save made yet (Xenia lists each game's save folder): nothing to copy.
+    if !places.root.is_dir() || places.folders.is_empty() {
         return Ok(None);
     }
     saves::backup(&backups_dir(data, id), &templates(&places), &places.root, reason, None)
@@ -149,6 +217,79 @@ mod tests {
         assert!(names.iter().any(|n| n.ends_with("save.gci")), "the GameCube save");
         assert!(!names.iter().any(|n| n.ends_with("ipl.bin") || n.ends_with("dsp_rom.bin")), "no BIOS: {names:?}");
         assert!(!names.iter().any(|n| n.ends_with("sys.bin")), "no system memory");
+    }
+
+    /// The names in this emulator's newest backup, lowercase with `/`.
+    fn backed_up(id: &str, exe: &Path, data: &Path) -> Vec<String> {
+        let made = backup(data, id, exe, "Manual").unwrap().expect("a copy");
+        let zip = zip::ZipArchive::new(fs::File::open(backups_dir(data, id).join(&made.name)).unwrap()).unwrap();
+        zip.file_names().map(|n| n.replace('\\', "/").to_lowercase()).collect()
+    }
+
+    fn put(path: &Path, bytes: &[u8]) {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, bytes).unwrap();
+    }
+
+    #[test]
+    fn rpcs3_backup_takes_the_game_saves_and_never_the_firmware() {
+        let root = tempfile::tempdir().unwrap();
+        let emu = root.path().join("rpcs3");
+        let exe = emu.join("rpcs3.exe");
+        put(&exe, b"MZ");
+        put(&emu.join("dev_hdd0/home/00000001/savedata/BLUS30001-SAVE/SAVE.DAT"), b"ps3 save");
+        put(&emu.join("savestates/BLUS30001.SAVESTAT"), b"state");
+        put(&emu.join("dev_flash/sys/external/libaudio.sprx"), b"firmware");
+        put(&emu.join("dev_hdd0/game/BLUS30001/USRDIR/EBOOT.BIN"), b"game");
+        let names = backed_up("rpcs3", &exe, &root.path().join("data"));
+        assert!(names.iter().any(|n| n.ends_with("save.dat")), "{names:?}");
+        assert!(names.iter().any(|n| n.ends_with("blus30001.savestat")));
+        assert!(!names.iter().any(|n| n.contains("sprx") || n.contains("eboot")), "no firmware, no game: {names:?}");
+    }
+
+    #[test]
+    fn rpcs3_with_its_drive_moved_copies_the_saves_from_there() {
+        let root = tempfile::tempdir().unwrap();
+        let (emu, hdd) = (root.path().join("rpcs3"), root.path().join("PS3 HDD"));
+        fs::create_dir_all(&emu).unwrap();
+        put(&emu.join("config/vfs.yml"), format!("$(EmulatorDir): \"\"\n/dev_hdd0/: {}/\n", hdd.to_string_lossy().replace('\\', "/")).as_bytes());
+        assert_eq!(places("rpcs3", &emu.join("rpcs3.exe")).unwrap().root.components().collect::<PathBuf>(), hdd);
+        put(&emu.join("config/vfs.yml"), b"/dev_hdd0/: $(EmulatorDir)dev_hdd0/\n");
+        assert_eq!(places("rpcs3", &emu.join("rpcs3.exe")).unwrap().root, emu, "the usual place: beside it");
+    }
+
+    #[test]
+    fn cemu_backup_takes_the_wii_u_saves_from_its_storage() {
+        let root = tempfile::tempdir().unwrap();
+        let emu = root.path().join("cemu");
+        let exe = emu.join("Cemu.exe");
+        put(&exe, b"MZ");
+        put(&emu.join("portable/mlc01/usr/save/00050000/101c9500/user/80000001/game.sav"), b"wii u save");
+        put(&emu.join("portable/mlc01/sys/title/0005001b/10056000/content/fw.img"), b"system");
+        put(&emu.join("portable/keys.txt"), b"keys");
+        let names = backed_up("cemu", &exe, &root.path().join("data"));
+        assert!(names.iter().any(|n| n.ends_with("game.sav")), "{names:?}");
+        assert!(!names.iter().any(|n| n.ends_with("fw.img") || n.ends_with("keys.txt")), "{names:?}");
+        // settings.xml naming another storage folder.
+        let elsewhere = root.path().join("mlc");
+        put(&emu.join("portable/settings.xml"), format!("<content><mlc_path>{}</mlc_path></content>", elsewhere.display()).as_bytes());
+        assert_eq!(places("cemu", &exe).unwrap().root, elsewhere);
+    }
+
+    #[test]
+    fn xenia_backup_leaves_title_updates_and_dlc_out() {
+        let root = tempfile::tempdir().unwrap();
+        let emu = root.path().join("xenia");
+        let exe = emu.join("xenia_canary.exe");
+        put(&exe, b"MZ");
+        let data = root.path().join("data");
+        assert_eq!(backup(&data, "xenia", &exe, "Manual").unwrap(), None, "no save yet: nothing to copy");
+        put(&emu.join("content/E0000123456789AB/4D5307E6/00000001/savegame.svod"), b"x360 save");
+        put(&emu.join("content/0000000000000000/4D5307E6/000B0000/tu.bin"), b"title update");
+        put(&emu.join("content/0000000000000000/4D5307E6/00000002/dlc.bin"), b"dlc");
+        let names = backed_up("xenia", &exe, &data);
+        assert!(names.iter().any(|n| n.ends_with("savegame.svod")), "{names:?}");
+        assert!(!names.iter().any(|n| n.ends_with("tu.bin") || n.ends_with("dlc.bin")), "{names:?}");
     }
 
     #[test]

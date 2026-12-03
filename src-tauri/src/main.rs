@@ -3954,14 +3954,15 @@ fn emulator_backups(app: AppHandle) -> Vec<cerberus_shared::EmulatorBackups> {
     let data = app.state::<DataDir>().0.clone();
     emulators_here(&data)
         .into_iter()
-        .filter_map(|(id, name, exe)| {
-            let places = emulator_saves::places(id, &exe)?;
-            Some(cerberus_shared::EmulatorBackups {
+        .map(|(id, name, exe)| {
+            let places = emulator_saves::places(id, &exe);
+            cerberus_shared::EmulatorBackups {
                 id: id.to_string(),
                 name: name.to_string(),
-                folder: places.root.to_string_lossy().into_owned(),
+                folder: places.as_ref().map(|p| p.root.to_string_lossy().into_owned()).unwrap_or_default(),
                 backups: emulator_saves::list(&data, id),
-            })
+                supported: places.is_some(),
+            }
         })
         .collect()
 }

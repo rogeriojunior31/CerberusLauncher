@@ -975,7 +975,6 @@
   "Marcar aceita: ": "Ticking accepts: ",
   "Marque “{}” na configuração do jogo: a preparação não roda sem isso.": "Tick “{}” in the game's setup: the preparation can't run without it.",
   "Maximizar": "Maximize",
-  "Memory cards e estados salvos de {}. Os 10 backups mais recentes ficam guardados.": "Memory cards and save states from {}. The 10 newest backups are kept.",
   "Menos animações": "Fewer animations",
   "Menos de 1 min jogado": "Less than 1 min played",
   "Menu sobre o jogo": "Menu over the game",
@@ -2055,5 +2054,7 @@
   "Disco desconectado": "Drive disconnected",
   "disco desconectado": "drive disconnected",
   "{} · disco desconectado": "{} · drive disconnected",
-  "Está em {}, que não está conectado agora. Conecte e tente de novo.": "It's on {}, which isn't connected right now. Connect it and try again."
+  "Está em {}, que não está conectado agora. Conecte e tente de novo.": "It's on {}, which isn't connected right now. Connect it and try again.",
+  "Saves e estados salvos em {}. Os 10 backups mais recentes ficam guardados.": "Saves and save states in {}. The 10 newest backups are kept.",
+  "O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.": "Cerberus doesn't copy {}'s saves yet. Make a copy from the emulator itself."
 }

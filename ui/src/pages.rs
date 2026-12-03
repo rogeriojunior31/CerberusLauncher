@@ -486,8 +486,18 @@ fn EmulatorSaves() -> impl IntoView {
             let cards = list
                 .into_iter()
                 .map(|e| {
-                    let note = tr!("Memory cards e estados salvos de {}. Os 10 backups mais recentes ficam guardados.", e.folder);
-                    view! { <crate::backups::Backups game_id=e.id emulator=true title=e.name note /> }
+                    if !e.supported {
+                        // Said, not hidden: the player knows these saves aren't covered.
+                        return view! {
+                            <div class="card">
+                                <b>{e.name.clone()}</b>
+                                <p class="muted small">{tr!("O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.", e.name)}</p>
+                            </div>
+                        }
+                        .into_any();
+                    }
+                    let note = tr!("Saves e estados salvos em {}. Os 10 backups mais recentes ficam guardados.", e.folder);
+                    view! { <crate::backups::Backups game_id=e.id emulator=true title=e.name note /> }.into_any()
                 })
                 .collect_view();
             view! {

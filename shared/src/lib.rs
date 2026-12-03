@@ -369,6 +369,14 @@ pub struct EmulatorBackups {
     /// Where the emulator keeps the saves that are copied.
     pub folder: String,
     pub backups: Vec<Backup>,
+    /// Cerberus knows where its saves are and copies them. When not, the card
+    /// says so instead of the emulator vanishing from Saves.
+    #[serde(default = "yes")]
+    pub supported: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
