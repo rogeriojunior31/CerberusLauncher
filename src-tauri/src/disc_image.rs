@@ -207,7 +207,7 @@ impl<R: Read + Seek> Cso<R> {
         let blocks = len.div_ceil(block) as usize;
         let mut table = vec![0u8; (blocks + 1) * 4];
         inner.read_exact(&mut table)?;
-        let index = table.chunks_exact(4).map(|c| u32::from_le_bytes(c.try_into().unwrap())).collect();
+        let index = table.as_chunks::<4>().0.iter().map(|c| u32::from_le_bytes(*c)).collect();
         Ok(Cso { inner, block, align, version, len, index, position: 0, loaded: None, data: Vec::new(), packed: Vec::new() })
     }
 

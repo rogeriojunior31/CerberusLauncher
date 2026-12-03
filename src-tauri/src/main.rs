@@ -135,11 +135,10 @@ fn owned_games(app: &AppHandle) -> std::collections::HashMap<String, String> {
     static KEPT: std::sync::Mutex<Option<Kept>> = std::sync::Mutex::new(None);
     let catalog = recomp::catalog::all();
     let generation = ROM_GENERATION.load(std::sync::atomic::Ordering::SeqCst);
-    if let Some((list, seen, owned)) = KEPT.lock().unwrap_or_else(|p| p.into_inner()).as_ref() {
-        if Arc::ptr_eq(list, &catalog) && *seen == generation {
+    if let Some((list, seen, owned)) = KEPT.lock().unwrap_or_else(|p| p.into_inner()).as_ref()
+        && Arc::ptr_eq(list, &catalog) && *seen == generation {
             return owned.clone();
         }
-    }
     let owned = roms::match_catalog(&catalog, &app.state::<RomIndex>().get());
     *KEPT.lock().unwrap_or_else(|p| p.into_inner()) = Some((catalog, generation, owned.clone()));
     owned
@@ -1289,19 +1288,17 @@ async fn store_page(app: AppHandle, http: State<'_, reqwest::Client>, name: Stri
     let product = product.filter(|p| !p.is_empty());
     // A game whose store product is known gets its own page first: a Steam
     // game with the same name may be another one ("DOOM", "Prey").
-    if let Some(p) = &product {
-        if let Some(mut page) = ms_store::details(&http, &data, p).await {
+    if let Some(p) = &product
+        && let Some(mut page) = ms_store::details(&http, &data, p).await {
             page.origin = "msstore".into();
             return Ok(Some(page));
         }
-    }
-    if let Some(steam) = steam_store::app_for(&http, &data, &name).await {
-        if let Ok(mut page) = steam_details::details(&http, &data, steam).await {
+    if let Some(steam) = steam_store::app_for(&http, &data, &name).await
+        && let Ok(mut page) = steam_details::details(&http, &data, steam).await {
             // Pages kept from before the origin was written say it too.
             page.origin = "steam".into();
             return Ok(Some(page));
         }
-    }
     let product = match product {
         Some(p) => Some(p),
         None => ms_store::find(&http, &data, &name).await,
@@ -1523,16 +1520,14 @@ async fn ra_connect(app: AppHandle, http: State<'_, reqwest::Client>, user: Stri
     let chosen = settings::load(&data);
     // Another account than the one before: the old one's token goes, here and in the emulators.
     let switched = chosen.ra_user.as_deref().is_some_and(|before| !before.eq_ignore_ascii_case(&profile.user));
-    if switched {
-        if let Some(old) = &chosen.ra_token {
+    if switched
+        && let Some(old) = &chosen.ra_token {
             forget_ra_everywhere(&data, &chosen, old);
         }
-    }
-    if let Some((name, token)) = &token {
-        if let Some(exe) = emulation::retroarch(&data, picked.as_deref()) {
+    if let Some((name, token)) = &token
+        && let Some(exe) = emulation::retroarch(&data, picked.as_deref()) {
             let _ = emulation::write_token(&exe, name, token, true);
         }
-    }
     // The emulators' files above are touched outside the settings' lock; only the fields change under it.
     settings::update(&data, |s| {
         if switched {
@@ -1579,11 +1574,10 @@ fn forget_ra_everywhere(data: &Path, chosen: &settings::Settings, token: &str) {
         emulation::forget_token(&exe, token);
     }
     for id in ["pcsx2", "dolphin", "duckstation"] {
-        if let Some(emulator) = standalone::find(id) {
-            if let Some((exe, _)) = standalone::locate(data, chosen.emulators.get(id).map(PathBuf::as_path), emulator) {
+        if let Some(emulator) = standalone::find(id)
+            && let Some((exe, _)) = standalone::locate(data, chosen.emulators.get(id).map(PathBuf::as_path), emulator) {
                 cheevos::forget(id, &exe, token);
             }
-        }
     }
 }
 
@@ -2002,11 +1996,10 @@ fn stores_changed() {
 
 async fn store_games(app: &AppHandle, http: &reqwest::Client) -> Vec<Game> {
     let generation = STORES_CHANGED.load(std::sync::atomic::Ordering::SeqCst);
-    if let Some((at, seen, games)) = STORES.lock().unwrap_or_else(|p| p.into_inner()).as_ref() {
-        if *seen == generation && at.elapsed() < STORES_FRESH {
+    if let Some((at, seen, games)) = STORES.lock().unwrap_or_else(|p| p.into_inner()).as_ref()
+        && *seen == generation && at.elapsed() < STORES_FRESH {
             return games.clone();
         }
-    }
     // Scanning library folders touches the disk; keep it off the async runtime.
     let data = app.state::<DataDir>().0.clone();
     let scan = tauri::async_runtime::spawn_blocking(move || {
@@ -2409,11 +2402,10 @@ fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<
         let (app, http) = (app.clone(), http.clone());
         tauri::async_runtime::spawn(async move {
             let before = owned.len();
-            if let Ok(list) = achievements::steam_api::owned(&http, &data, &key, &id, true).await {
-                if list.len() != before {
+            if let Ok(list) = achievements::steam_api::owned(&http, &data, &key, &id, true).await
+                && list.len() != before {
                     let _ = app.emit("catalog-changed", ());
                 }
-            }
             ASKING.store(false, std::sync::atomic::Ordering::SeqCst);
         });
     }
@@ -4437,8 +4429,8 @@ fn main() {
             if window.label() == overlay::LABEL && matches!(event, tauri::WindowEvent::Focused(false)) {
                 overlay::hide(window.app_handle());
             }
-            if let tauri::WindowEvent::CloseRequested { api, .. } = event {
-                if window.label() == "main" {
+            if let tauri::WindowEvent::CloseRequested { api, .. } = event
+                && window.label() == "main" {
                     if background::on_close(window, window.app_handle()) {
                         api.prevent_close();
                     } else {
@@ -4447,7 +4439,6 @@ fn main() {
                         window.app_handle().exit(0);
                     }
                 }
-            }
         })
         .build(tauri::generate_context!())
         .expect("failed to start Cerberus Launcher")

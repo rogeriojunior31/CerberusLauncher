@@ -209,11 +209,10 @@ pub fn CustomizeDialog(game: Game) -> impl IntoView {
     };
     // Keep the dialog's preview of the current art in step with the library.
     Effect::new(move |_| {
-        if let Some(Ok(all)) = library.games.get() {
-            if let Some(g) = all.into_iter().find(|g| g.id == id.get_value()) {
+        if let Some(Ok(all)) = library.games.get()
+            && let Some(g) = all.into_iter().find(|g| g.id == id.get_value()) {
                 current_game.set(g);
             }
-        }
     });
 
     let picture_style = move || {

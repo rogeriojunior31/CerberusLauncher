@@ -88,11 +88,10 @@ pub fn route(exe: &Path) -> Route {
         return Route::Unsupported(tr!("Por enquanto, filtros só funcionam no Windows.").into());
     }
     let key = fs::metadata(exe).ok().map(|m| (exe.to_path_buf(), m.len(), m.modified().ok()));
-    if let Some(key) = &key {
-        if let Some(known) = ROUTES.lock().ok().and_then(|m| m.as_ref().and_then(|m| m.get(key).cloned())) {
+    if let Some(key) = &key
+        && let Some(known) = ROUTES.lock().ok().and_then(|m| m.as_ref().and_then(|m| m.get(key).cloned())) {
             return known;
         }
-    }
     let found = read_route(exe);
     if let (Some(key), Ok(mut cache)) = (key, ROUTES.lock()) {
         cache.get_or_insert_with(Default::default).insert(key, found.clone());
@@ -290,11 +289,10 @@ pub fn take_back_all(data: &Path) {
     for game in games.flatten() {
         let note = game.path().join("placed.txt");
         let Ok(text) = fs::read_to_string(&note) else { continue };
-        if let Some(path) = text.lines().next().map(PathBuf::from) {
-            if placed_by_us(&note, &path) && fs::remove_file(&path).is_err() {
+        if let Some(path) = text.lines().next().map(PathBuf::from)
+            && placed_by_us(&note, &path) && fs::remove_file(&path).is_err() {
                 continue;
             }
-        }
         let _ = fs::remove_file(&note);
     }
 }

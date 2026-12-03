@@ -134,7 +134,7 @@ pub fn on_close<R: Runtime>(window: &Window<R>, app: &AppHandle) -> bool {
         // Hidden only to finish something that isn't a game: the player is told where it went.
         let working = app.state::<crate::recomp::Installing>().any_active() && CLASSICS.load(Ordering::SeqCst) == 0 && app.state::<crate::sessions::Sessions>().running().is_empty();
         if working {
-            crate::notify::tell(app, crate::notify::Kind::Reply, &tr!("O Cerberus continua aberto"), &tr!("Ele fecha sozinho quando o download terminar. Para abrir de novo, use o ícone na bandeja."));
+            crate::notify::tell(app, crate::notify::Kind::Reply, tr!("O Cerberus continua aberto"), tr!("Ele fecha sozinho quando o download terminar. Para abrir de novo, use o ícone na bandeja."));
         }
         watch_until_idle(app);
     }

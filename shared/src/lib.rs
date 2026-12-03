@@ -827,7 +827,7 @@ pub struct AchievementGame {
 
 impl AchievementGame {
     pub fn percent(&self) -> u32 {
-        if self.total == 0 { 0 } else { self.unlocked * 100 / self.total }
+        (self.unlocked * 100).checked_div(self.total).unwrap_or(0)
     }
 
     /// Every achievement unlocked now.

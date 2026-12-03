@@ -161,7 +161,7 @@ pub fn overlay_quit_game(app: AppHandle) -> Result<(), String> {
     std::thread::spawn(move || {
         std::thread::sleep(std::time::Duration::from_secs(6));
         if win::still_open(window) {
-            crate::notify::tell(&app, crate::notify::Kind::Reply, &tr!("O jogo não fechou"), &tr!("Ele pode estar perguntando se quer salvar, ou não respondeu. Feche por dentro do jogo; se ele travou, pelo Gerenciador de Tarefas."));
+            crate::notify::tell(&app, crate::notify::Kind::Reply, tr!("O jogo não fechou"), tr!("Ele pode estar perguntando se quer salvar, ou não respondeu. Feche por dentro do jogo; se ele travou, pelo Gerenciador de Tarefas."));
         }
     });
     Ok(())

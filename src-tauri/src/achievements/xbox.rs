@@ -51,7 +51,7 @@ pub(super) async fn get(http: &reqwest::Client, s: &Session, url: &str, contract
         401 => {
             // The kept session is dead: the next try signs in again instead of reusing it.
             forget_session();
-            Err(super::needs_login(&tr!("A sessão do Xbox venceu: entre de novo em Configurações › Xbox.")))
+            Err(super::needs_login(tr!("A sessão do Xbox venceu: entre de novo em Configurações › Xbox.")))
         }
         status => {
             // Which address and why, for the log (the answer never has the token).

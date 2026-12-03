@@ -471,11 +471,10 @@ fn playlist_folders(text: &str) -> Vec<String> {
     for item in v.get("items").and_then(Value::as_array).into_iter().flatten() {
         let Some(path) = item.get("path").and_then(Value::as_str) else { continue };
         let path = path.split('#').next().unwrap_or(path);
-        if let Some(parent) = Path::new(path).parent().map(|p| p.to_string_lossy().to_string()).filter(|p| !p.is_empty()) {
-            if !out.contains(&parent) {
+        if let Some(parent) = Path::new(path).parent().map(|p| p.to_string_lossy().to_string()).filter(|p| !p.is_empty())
+            && !out.contains(&parent) {
                 out.push(parent);
             }
-        }
     }
     out
 }
@@ -635,11 +634,10 @@ pub async fn install(http: &reqwest::Client, data: &Path, emulator: &Emulator, r
     }
     restore_kept(data, emulator, &program_dir(&target, emulator));
     // Portable mode keeps the emulator's settings and saves in its own folder.
-    if matches!(emulator.id, "duckstation" | "pcsx2" | "dolphin") {
-        if let Some(dir) = program_in(&target, emulator.exe, 2).and_then(|p| p.parent().map(Path::to_path_buf)) {
+    if matches!(emulator.id, "duckstation" | "pcsx2" | "dolphin")
+        && let Some(dir) = program_in(&target, emulator.exe, 2).and_then(|p| p.parent().map(Path::to_path_buf)) {
             let _ = fs::write(dir.join("portable.txt"), "");
         }
-    }
     program_in(&target, emulator.exe, 2).ok_or_else(|| tr!("O pacote do {} veio diferente do esperado.", emulator.name))
 }
 

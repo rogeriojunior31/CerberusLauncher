@@ -117,7 +117,7 @@ fn game_from_progress(g: &Value) -> AchievementGame {
 pub async fn recent(http: &reqwest::Client, user: &str, key: &str) -> Result<Vec<RecentUnlock>, String> {
     let list = get(http, "API_GetUserRecentAchievements.php", user, key, "&m=43200").await?;
     let mut out: Vec<RecentUnlock> = list.as_array().map(|l| l.iter().map(recent_from).collect()).unwrap_or_default();
-    out.sort_by(|a, b| b.achievement.unlocked_at.cmp(&a.achievement.unlocked_at));
+    out.sort_by_key(|g| std::cmp::Reverse(g.achievement.unlocked_at));
     Ok(out)
 }
 

@@ -82,7 +82,7 @@ fn platform_note(g: &AchievementGame) -> Option<impl IntoView + use<>> {
 
 /// A progress bar with "X/Y · Z%".
 fn progress(unlocked: u32, total: u32) -> impl IntoView {
-    let pct = if total == 0 { 0 } else { unlocked * 100 / total };
+    let pct = (unlocked * 100).checked_div(total).unwrap_or(0);
     view! {
         <div class="ach-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow=pct.to_string()>
             <div class="ach-bar"><i style=format!("width: {pct}%") class:done=pct == 100></i></div>
@@ -122,11 +122,10 @@ pub fn AchievementsPage() -> impl IntoView {
             // Steam asked to wait: carry on by itself in a few minutes, if the page is still open.
             if again {
                 let f = wasm_bindgen::closure::Closure::once_into_js(move || {
-                    if hub.try_get_untracked().is_some() {
-                        if let Some(again) = refresh_later.try_get_value().flatten() {
+                    if hub.try_get_untracked().is_some()
+                        && let Some(again) = refresh_later.try_get_value().flatten() {
                             again.run(());
                         }
-                    }
                 });
                 let _ = window().set_timeout_with_callback_and_timeout_and_arguments_0(f.unchecked_ref(), 180_000);
             }
@@ -290,7 +289,7 @@ fn HubBody(hub: AchievementsHub, search: RwSignal<String>, platform: RwSignal<Pl
 
     // Every achievement unlocked: the trophy shelf, newest platinum first.
     let mut plats: Vec<AchievementGame> = hub.games.iter().filter(|g| g.platinum()).cloned().collect();
-    plats.sort_by(|a, b| b.last_unlock.cmp(&a.last_unlock));
+    plats.sort_by_key(|g| std::cmp::Reverse(g.last_unlock));
     let plats = (!plats.is_empty()).then(|| {
         let n = plats.len();
         view! {
@@ -417,9 +416,9 @@ fn HubBody(hub: AchievementsHub, search: RwSignal<String>, platform: RwSignal<Pl
         match order.get() {
             Order::Recent => shown.sort_by(|a, b| b.last_unlock.cmp(&a.last_unlock).then_with(|| b.last_played.cmp(&a.last_played))),
             Order::Percent => shown.sort_by(|a, b| b.percent().cmp(&a.percent()).then_with(|| b.unlocked.cmp(&a.unlocked))),
-            Order::Most => shown.sort_by(|a, b| b.unlocked.cmp(&a.unlocked)),
+            Order::Most => shown.sort_by_key(|g| std::cmp::Reverse(g.unlocked)),
             Order::Name => shown.sort_by_key(|g| g.name.to_lowercase()),
-            Order::Played => shown.sort_by(|a, b| b.playtime_secs.cmp(&a.playtime_secs)),
+            Order::Played => shown.sort_by_key(|g| std::cmp::Reverse(g.playtime_secs)),
         }
         if shown.is_empty() {
             return view! {
@@ -716,7 +715,7 @@ fn GameBody(d: GameAchievements, #[prop(optional)] embedded: bool) -> impl IntoV
         let rarity = |a: &Achievement| a.rarity.unwrap_or(101.0);
         match order.get() {
             ListOrder::Game => {}
-            ListOrder::Recent => shown.sort_by(|a, b| b.unlocked_at.cmp(&a.unlocked_at)),
+            ListOrder::Recent => shown.sort_by_key(|g| std::cmp::Reverse(g.unlocked_at)),
             ListOrder::Rare => shown.sort_by(|a, b| rarity(a).total_cmp(&rarity(b))),
             ListOrder::Common => shown.sort_by(|a, b| b.rarity.unwrap_or(-1.0).total_cmp(&a.rarity.unwrap_or(-1.0))),
         }

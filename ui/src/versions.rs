@@ -83,11 +83,10 @@ pub fn VersionLine(current: RecompEntry, #[prop(optional)] covers: Vec<String>) 
         }
         phase.set(2);
         set_timeout(move || phase.set(0), std::time::Duration::from_millis(140));
-        if focus_back {
-            if let Some(b) = trigger.get_untracked() {
+        if focus_back
+            && let Some(b) = trigger.get_untracked() {
                 let _ = b.focus();
             }
-        }
     };
     let open_menu = move || {
         // Opens downward when there's room, else upward, and never past the window.
@@ -148,7 +147,6 @@ pub fn VersionLine(current: RecompEntry, #[prop(optional)] covers: Vec<String>) 
         let same_name = |name: &str| list.iter().filter(|e| e.name == name).count() > 1;
         let rows = list
             .iter()
-            .cloned()
             .map(|entry| {
                 let here = entry.id == current_id;
                 let route = Route::Game(format!("recomp:{}", entry.id));
@@ -168,7 +166,7 @@ pub fn VersionLine(current: RecompEntry, #[prop(optional)] covers: Vec<String>) 
                 let recommended = entry.recommended.then(|| view! { <span class="vtag rec">{tr!("Recomendada")}</span> });
                 let what = if !entry.adds.is_empty() { entry.adds.clone() } else { entry.why.clone() };
                 let project = same_name(&entry.name).then(|| entry.repo.clone()).filter(|r| !r.is_empty());
-                let mut facts = vec![tr!("por {}", author_of(&entry))];
+                let mut facts = vec![tr!("por {}", author_of(entry))];
                 if let Some(release) = &entry.latest {
                     facts.push(release.version.clone());
                     if release.size > 0 {
@@ -176,7 +174,7 @@ pub fn VersionLine(current: RecompEntry, #[prop(optional)] covers: Vec<String>) 
                     }
                 }
                 facts.push(tr!("{} downloads", crate::format::count(entry.downloads)));
-                let mut art = recomp_covers(&entry);
+                let mut art = recomp_covers(entry);
                 art.extend(covers.get_value());
                 view! {
                     <button type="button" class="vm-row" class:on=here role="option" aria-selected=here.to_string() tabindex="-1" on:click=pick>

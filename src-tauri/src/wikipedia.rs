@@ -105,11 +105,10 @@ pub async fn about(http: &reqwest::Client, data_dir: &Path, game: &str) -> Optio
     }
     let path = file(data_dir, game);
     let fresh = fs::metadata(&path).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_some_and(|age| age < FRESH);
-    if fresh {
-        if let Some(kept) = fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str::<Option<WikiAbout>>(&t).ok()) {
+    if fresh
+        && let Some(kept) = fs::read_to_string(&path).ok().and_then(|t| serde_json::from_str::<Option<WikiAbout>>(&t).ok()) {
             return kept;
         }
-    }
     let found = find(http, game).await;
     let _ = fs::create_dir_all(path.parent().unwrap_or(data_dir));
     let _ = crate::state_file::write_bytes(&path, serde_json::to_string(&found).unwrap_or_default().as_bytes());

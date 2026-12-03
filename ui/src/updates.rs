@@ -122,7 +122,7 @@ pub fn UpdateDialog() -> impl IntoView {
                     </div>
                     <div class="upd-notes">{notes_view(&u.notes)}</div>
                     {move || updates.progress.get().filter(|_| busy.get()).map(|(done, total)| {
-                        let pct = if total == 0 { 0 } else { done * 100 / total };
+                        let pct = (done * 100).checked_div(total).unwrap_or(0);
                         view! {
                             <div class="upd-progress" role="progressbar" aria-valuenow=pct.to_string()>
                                 <div class="ach-bar"><i style=format!("width: {pct}%")></i></div>

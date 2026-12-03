@@ -108,6 +108,14 @@ impl Trail {
     }
 }
 
+/// Records a step through the app's shared history.
+pub fn note(app: &tauri::AppHandle, game_id: &str, step: &str, outcome: &Result<String, String>) {
+    use tauri::Manager;
+    if let Some(trail) = app.try_state::<Trail>() {
+        trail.note(game_id, step, outcome);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -174,13 +182,5 @@ mod tests {
         let trail = Trail::new(dir.path());
         trail.note("a", "Backup", &Err("x".into()));
         assert!(trail.for_game("a", 10).is_empty());
-    }
-}
-
-/// Records a step through the app's shared history.
-pub fn note(app: &tauri::AppHandle, game_id: &str, step: &str, outcome: &Result<String, String>) {
-    use tauri::Manager;
-    if let Some(trail) = app.try_state::<Trail>() {
-        trail.note(game_id, step, outcome);
     }
 }

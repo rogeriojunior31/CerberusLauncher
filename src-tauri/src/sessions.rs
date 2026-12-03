@@ -102,11 +102,10 @@ impl Sessions {
                 continue;
             }
             // Still the same round (not closed or started again meanwhile).
-            if let Some(Some(round)) = self.lock().get_mut(&id) {
-                if round.started == started && round.credited == credited {
+            if let Some(Some(round)) = self.lock().get_mut(&id)
+                && round.started == started && round.credited == credited {
                     round.credited = elapsed;
                 }
-            }
         }
     }
 
@@ -230,7 +229,7 @@ pub fn start(app: &AppHandle, game: &Game, exe: &Path) -> Result<(), String> {
             crate::trail::note(app, &game.id, tk!("Saves da nuvem"), &Err(message.to_string()));
             let _ = app.emit("toast", message.to_string());
         }
-        match answered.then(|| recomp::pull_from_cloud(&folders, recomp_id, Path::new(&game.install_dir))).unwrap_or(Ok(None)) {
+        match if answered { recomp::pull_from_cloud(&folders, recomp_id, Path::new(&game.install_dir)) } else { Ok(None) } {
             Ok(Some(message)) => {
                 crate::trail::note(app, &game.id, tk!("Saves da nuvem"), &Ok(message.clone()));
                 let _ = app.emit("toast", message);

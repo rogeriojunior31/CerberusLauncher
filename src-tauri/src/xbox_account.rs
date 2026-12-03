@@ -214,7 +214,7 @@ fn pc_games(history: History) -> Vec<Owned> {
             Some(Owned { name: t.name.trim().to_string(), family, product: String::new(), cover: t.display_image.as_deref().map(crate::net::secure), hero: None })
         })
         .collect();
-    owned.sort_by(|a, b| a.name.to_lowercase().cmp(&b.name.to_lowercase()));
+    owned.sort_by_key(|a| a.name.to_lowercase());
     owned.dedup_by(|a, b| a.family.eq_ignore_ascii_case(&b.family));
     owned
 }

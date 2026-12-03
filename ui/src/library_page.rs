@@ -94,14 +94,14 @@ impl Filter {
     }
 
     fn keeps(self, game: &Game) -> bool {
-        match (self, &game.source) {
-            (Filter::All, _) => true,
-            (Filter::Steam, Source::Steam { .. }) => true,
-            (Filter::Epic, Source::Epic { .. }) => true,
-            (Filter::Xbox, Source::Xbox { .. }) => true,
-            (Filter::Added, Source::Local { .. }) => true,
-            _ => false,
-        }
+        matches!(
+            (self, &game.source),
+            (Filter::All, _)
+                | (Filter::Steam, Source::Steam { .. })
+                | (Filter::Epic, Source::Epic { .. })
+                | (Filter::Xbox, Source::Xbox { .. })
+                | (Filter::Added, Source::Local { .. })
+        )
     }
 }
 
@@ -148,6 +148,7 @@ impl Default for LibraryView {
 }
 
 /// One line of the library: a game, or a classic from the ROM folders.
+#[allow(clippy::large_enum_variant)] // A few on screen at a time, built and dropped with the view.
 enum Row {
     Game(Game),
     Classic(RomView),
@@ -509,7 +510,7 @@ pub fn LibraryPage() -> impl IntoView {
         let group_has = |g: &Game, test: &dyn Fn(&Game) -> bool| {
             test(g)
                 || (source == Filter::All
-                    && library.copies_of(&g.id).iter().filter(|id| **id != g.id).any(|id| everything.iter().find(|x| &x.id == id).is_some_and(|x| test(x))))
+                    && library.copies_of(&g.id).iter().filter(|id| **id != g.id).any(|id| everything.iter().find(|x| &x.id == id).is_some_and(test)))
         };
         games.retain(|g| {
             group_has(g, &|x: &Game| kind.keeps(x, open.as_deref()))
@@ -588,7 +589,7 @@ pub fn LibraryPage() -> impl IntoView {
             Sort::Achievements => games.sort_by_key(|g| {
                 // Per mille, so 3/4 and 75/100 rank the same; then more unlocked first.
                 let (unlocked, total) = progress.get(&g.id).copied().filter(|p| p.1 > 0).unwrap_or((0, 0));
-                std::cmp::Reverse((total > 0, if total > 0 { unlocked * 1000 / total } else { 0 }, unlocked))
+                std::cmp::Reverse((total > 0, (unlocked * 1000).checked_div(total).unwrap_or(0), unlocked))
             }),
         }
         shown.set_value(games.clone());

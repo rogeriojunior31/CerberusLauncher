@@ -79,7 +79,7 @@ fn gaming_root(bytes: &[u8]) -> Option<String> {
     if bytes.get(..4)? != b"RGBX" {
         return None;
     }
-    let units: Vec<u16> = bytes.get(8..)?.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).take_while(|u| *u != 0).collect();
+    let units: Vec<u16> = bytes.get(8..)?.as_chunks::<2>().0.iter().map(|c| u16::from_le_bytes(*c)).take_while(|u| *u != 0).collect();
     let folder = String::from_utf16(&units).ok()?;
     (!folder.is_empty()).then_some(folder)
 }
@@ -137,11 +137,10 @@ fn read_dlc(dir: &Path) -> Option<(String, String)> {
 fn attach_dlcs(games: &mut [Game], dlcs: Vec<(String, String)>) {
     for (main, name) in dlcs {
         let prefix = format!("{}_", main.to_lowercase());
-        if let Some(game) = games.iter_mut().find(|g| matches!(&g.source, Source::Xbox { family, .. } if family.to_lowercase().starts_with(&prefix))) {
-            if !game.dlcs.contains(&name) {
+        if let Some(game) = games.iter_mut().find(|g| matches!(&g.source, Source::Xbox { family, .. } if family.to_lowercase().starts_with(&prefix)))
+            && !game.dlcs.contains(&name) {
                 game.dlcs.push(name);
             }
-        }
     }
     for game in games {
         game.dlcs.sort();

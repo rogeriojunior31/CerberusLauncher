@@ -15,6 +15,7 @@ pub struct Asset {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
+#[allow(clippy::enum_variant_names)] // "macOS", not a kind of OS called "Mac".
 pub enum Os {
     Windows,
     Linux,

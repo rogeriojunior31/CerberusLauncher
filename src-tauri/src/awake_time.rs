@@ -24,6 +24,8 @@ impl AwakeInstant {
     }
 }
 
+// Counted in Windows' 100 ns ticks: dividing a Duration by 100 is the conversion.
+#[allow(clippy::suspicious_arithmetic_impl)]
 impl Add<Duration> for AwakeInstant {
     type Output = Self;
     fn add(self, d: Duration) -> Self {
@@ -31,6 +33,7 @@ impl Add<Duration> for AwakeInstant {
     }
 }
 
+#[allow(clippy::suspicious_arithmetic_impl)]
 impl Sub<Duration> for AwakeInstant {
     type Output = Self;
     fn sub(self, d: Duration) -> Self {

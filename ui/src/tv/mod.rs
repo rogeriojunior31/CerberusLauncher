@@ -300,11 +300,10 @@ pub fn TvMode() -> impl IntoView {
             }
             return;
         }
-        if let Some((_, handler)) = tv.page_handler.get_value() {
-            if handler(btn) {
+        if let Some((_, handler)) = tv.page_handler.get_value()
+            && handler(btn) {
                 return;
             }
-        }
         match btn {
             Btn::Lb | Btn::Rb => {
                 // On a game's page, from the section it was opened from (Discover → game → RB is Achievements).
@@ -357,7 +356,7 @@ pub fn TvMode() -> impl IntoView {
                     .iter()
                     .map(|(tab, label, icon)| {
                         let on = *tab == now;
-                        let badge = (*tab == Tab::Downloads).then(|| {
+                        let badge = (*tab == Tab::Downloads).then_some({
                             move || {
                                 let n = library.progress.with(|p| p.len());
                                 (n > 0).then(|| view! { <i class="tv-badge">{n}</i> })

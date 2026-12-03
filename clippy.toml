@@ -1,0 +1,4 @@
+# The few functions over these limits (install steps, a download, a cache of
+# pictures) read better whole than split for the sake of the count.
+too-many-arguments-threshold = 9
+type-complexity-threshold = 400

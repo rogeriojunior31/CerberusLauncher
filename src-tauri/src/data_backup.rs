@@ -87,11 +87,10 @@ pub fn export(data: &Path, out: &Path) -> Result<usize, String> {
     if let Ok(entries) = fs::read_dir(data.join("covers")) {
         for entry in entries.flatten() {
             let name = entry.file_name().to_string_lossy().to_string();
-            if entry.path().is_file() && plain_name(&name) {
-                if let Ok(bytes) = fs::read(entry.path()) {
+            if entry.path().is_file() && plain_name(&name)
+                && let Ok(bytes) = fs::read(entry.path()) {
                     put(&mut zip, &format!("covers/{name}"), &bytes)?;
                 }
-            }
         }
     }
     // Beside the copy being written, not in the data folder.

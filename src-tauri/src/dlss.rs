@@ -41,11 +41,10 @@ pub fn find(game_dir: &Path) -> Vec<PathBuf> {
             let path = entry.path();
             if kind.is_dir() && depth < MAX_DEPTH {
                 stack.push((path, depth + 1));
-            } else if kind.is_file() && label_of(&entry.file_name().to_string_lossy()).is_some() {
-                if let Ok(relative) = path.strip_prefix(game_dir) {
+            } else if kind.is_file() && label_of(&entry.file_name().to_string_lossy()).is_some()
+                && let Ok(relative) = path.strip_prefix(game_dir) {
                     found.push(relative.to_path_buf());
                 }
-            }
         }
     }
     found.sort();

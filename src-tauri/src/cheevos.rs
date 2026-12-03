@@ -795,11 +795,8 @@ mod tests {
             assert!(id != "retroarch" || during.contains("quit_on_close_content = \"1\""), "closing the game quits RetroArch");
             finish(data.path(), &session);
             let after = fs::read_to_string(dir.join(file)).unwrap();
-            assert_eq!(after.replace("
-", "
-").trim_end(), before.replace("
-", "
-").trim_end(), "{id}: not the same after the session");
+            // Line endings aside (an emulator may write CRLF back): the same file.
+            assert_eq!(after.replace("\r\n", "\n").trim_end(), before.replace("\r\n", "\n").trim_end(), "{id}: not the same after the session");
             println!("{id}: {} settings changed for the session, all back after ({} lines)", session.edits.len(), after.lines().count());
         }
     }

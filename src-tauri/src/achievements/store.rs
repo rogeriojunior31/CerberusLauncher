@@ -306,7 +306,7 @@ impl Store {
                 all.push((revoked, RecentUnlock { source: scope.source, game_key: game, game_name: name, achievement }));
             }
         }
-        all.sort_by(|a, b| b.0.cmp(&a.0));
+        all.sort_by_key(|g| std::cmp::Reverse(g.0));
         all.into_iter().take(limit).map(|(_, r)| r).collect()
     }
 
@@ -363,7 +363,7 @@ impl Store {
                 all.push(RecentUnlock { source: scope.source, game_key: game, game_name: name, achievement });
             }
         }
-        all.sort_by(|a, b| b.achievement.unlocked_at.cmp(&a.achievement.unlocked_at));
+        all.sort_by_key(|g| std::cmp::Reverse(g.achievement.unlocked_at));
         all.truncate(limit);
         all
     }
@@ -671,20 +671,20 @@ mod tests {
         let scope = Scope::new(AchievementSource::Xbox, "player");
         db.keep_games(&scope, &[game("g", 3, 3)]);
         db.keep_current_list(&scope, "g", 1, &[unlock("a", Some(100)), unlock("b", Some(200)), unlock("c", Some(300))]);
-        assert!(db.revoked(&[scope.clone()], 10).is_empty());
+        assert!(db.revoked(std::slice::from_ref(&scope), 10).is_empty());
         // The store took "c" back and the developer removed "b".
         db.keep_current_list(&scope, "g", 2, &[unlock("a", Some(100)), unlock("c", None)]);
-        let revoked: Vec<String> = db.revoked(&[scope.clone()], 10).into_iter().map(|r| r.achievement.id).collect();
+        let revoked: Vec<String> = db.revoked(std::slice::from_ref(&scope), 10).into_iter().map(|r| r.achievement.id).collect();
         assert_eq!(revoked.len(), 2, "both kept apart: {revoked:?}");
-        let recent: Vec<String> = db.recent(&[scope.clone()], 10).into_iter().map(|r| r.achievement.id).collect();
+        let recent: Vec<String> = db.recent(std::slice::from_ref(&scope), 10).into_iter().map(|r| r.achievement.id).collect();
         assert_eq!(recent, vec!["a"], "only what the store still shows is recent");
         let g = db.game(&scope, "g").unwrap();
         assert_eq!((g.unlocked, g.total), (1, 2), "the game counts what the store says now, not the highest seen");
         // Unlocked again: no longer revoked, and the first date stays.
         db.keep_current_list(&scope, "g", 3, &[unlock("a", Some(100)), unlock("c", Some(900))]);
-        let revoked: Vec<String> = db.revoked(&[scope.clone()], 10).into_iter().map(|r| r.achievement.id).collect();
+        let revoked: Vec<String> = db.revoked(std::slice::from_ref(&scope), 10).into_iter().map(|r| r.achievement.id).collect();
         assert_eq!(revoked, vec!["b"]);
-        assert!(db.recent(&[scope.clone()], 10).iter().any(|r| r.achievement.id == "c" && r.achievement.unlocked_at == Some(300)));
+        assert!(db.recent(std::slice::from_ref(&scope), 10).iter().any(|r| r.achievement.id == "c" && r.achievement.unlocked_at == Some(300)));
         // A list from Steam's files on this PC changes nothing (may be behind).
         db.keep_list(&scope, "g", 4, &[unlock("a", None), unlock("c", None)]);
         assert_eq!(db.revoked(&[scope], 10).len(), 1);

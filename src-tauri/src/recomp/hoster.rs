@@ -322,8 +322,8 @@ mod tests {
     fn the_mega_key_is_folded_xor_and_ctr_seeks_to_offsets() {
         let raw: Vec<u8> = (0..32).collect();
         let key = fold_key(&raw);
-        for i in 0..16 {
-            assert_eq!(key[i], i as u8 ^ (i as u8 + 16));
+        for (i, k) in key.iter().enumerate().take(16) {
+            assert_eq!(*k, i as u8 ^ (i as u8 + 16));
         }
         // CTR at offset 0 equals CTR at offset 16 shifted by one block's keystream.
         let nonce = [1u8; 8];

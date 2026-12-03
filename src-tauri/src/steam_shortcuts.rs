@@ -337,7 +337,7 @@ pub fn place_art(config: &Path, app_id: u32, cover: Option<&[u8]>, hero: Option<
     for (source, suffix) in [(cover, "p"), (hero, "_hero")] {
         let Some(bytes) = source else { continue };
         let Some(ext) = picture_extension(bytes) else { continue };
-        if fs::create_dir_all(&grid).is_ok() && fs::write(grid.join(format!("{app_id}{suffix}.{ext}")), &bytes).is_ok() {
+        if fs::create_dir_all(&grid).is_ok() && fs::write(grid.join(format!("{app_id}{suffix}.{ext}")), bytes).is_ok() {
             placed += 1;
         }
     }

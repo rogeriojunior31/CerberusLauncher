@@ -12,6 +12,7 @@ use crate::versions::one_each;
 use crate::{Library, api, format, play_game};
 
 /// Something on a shelf: a game in the library, or a recomp from the catalog.
+#[allow(clippy::large_enum_variant)] // A few on screen at a time, built and dropped with the view.
 #[derive(Clone, PartialEq)]
 pub enum Item {
     Game(Game),
@@ -622,7 +623,7 @@ pub fn Discover() -> impl IntoView {
                 None => counts.push((e.genre.clone(), 1)),
             }
         }
-        counts.sort_by(|a, b| b.1.cmp(&a.1));
+        counts.sort_by_key(|g| std::cmp::Reverse(g.1));
         counts.into_iter().map(|(g, _)| g).collect::<Vec<_>>()
     });
     // The grid grows as the focus nears its end; back from a game far down, it

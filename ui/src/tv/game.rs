@@ -13,6 +13,7 @@ use crate::art::Poster;
 use crate::discover::{cancel_install, start_install};
 use crate::{Library, api, format, play_game};
 
+#[allow(clippy::large_enum_variant)] // A few on screen at a time, built and dropped with the view.
 #[derive(Clone)]
 enum Act {
     Play(Game),
@@ -383,7 +384,7 @@ pub fn GamePage(id: String) -> impl IntoView {
             let g = d.game.clone();
             let pct = g.percent();
             let mut list = d.achievements.clone();
-            list.sort_by(|a, b| b.unlocked_at.cmp(&a.unlocked_at));
+            list.sort_by_key(|g| std::cmp::Reverse(g.unlocked_at));
             let icons = list
                 .into_iter()
                 .filter(|a| a.unlocked_at.is_some())

@@ -385,11 +385,10 @@ pub async fn rarity(http: &reqwest::Client, cache_dir: &Path, app: u32) -> HashM
     let file = cache_dir.join(format!("steam-rarity-{app}.json"));
     let fresh = fs::metadata(&file).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_some_and(|age| age < RARITY_FOR);
     let cached = || fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str::<HashMap<String, f32>>(&t).ok());
-    if fresh {
-        if let Some(map) = cached() {
+    if fresh
+        && let Some(map) = cached() {
             return map;
         }
-    }
     let url = format!("https://api.steampowered.com/ISteamUserStats/GetGlobalAchievementPercentagesForApp/v2/?gameid={app}");
     let reply = crate::net::send(http.get(&url).timeout(Duration::from_secs(15))).await;
     let parsed = match reply {

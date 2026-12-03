@@ -126,10 +126,7 @@ pub async fn account(http: &reqwest::Client, key: &str, steamid: &str) -> Result
     let games_public = match owned.as_ref().and_then(|list| list.iter().filter(|o| o.stats).max_by_key(|o| o.minutes)) {
         Some(probe) => {
             let q = format!("key={}&steamid={}&appid={}", encode(key), encode(steamid), probe.app);
-            match get(http, "ISteamUserStats/GetPlayerAchievements/v1/", &q).await {
-                Err(e) if e == cerberus_shared::i18n::t(NOT_PUBLIC) => false,
-                _ => true,
-            }
+            !matches!(get(http, "ISteamUserStats/GetPlayerAchievements/v1/", &q).await, Err(e) if e == cerberus_shared::i18n::t(NOT_PUBLIC))
         }
         None => owned.is_some(),
     };
@@ -197,11 +194,10 @@ pub async fn owned(http: &reqwest::Client, data_dir: &Path, key: &str, steamid: 
     if !online {
         return fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or(OFFLINE.to_string());
     }
-    if age(&file).is_some_and(|a| a < Duration::from_secs(300)) {
-        if let Some(list) = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()) {
+    if age(&file).is_some_and(|a| a < Duration::from_secs(300))
+        && let Some(list) = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()) {
             return Ok(list);
         }
-    }
     let list = owned_raw(http, key, steamid)
         .await?
         .ok_or_else(|| cerberus_shared::i18n::t(NOT_PUBLIC).to_string())?;
@@ -358,11 +354,10 @@ pub async fn schema(http: &reqwest::Client, data_dir: &Path, key: &str, app: u32
     if !online {
         return fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()).ok_or(OFFLINE.to_string());
     }
-    if age(&file).is_some_and(|a| a < Duration::from_secs(30 * 24 * 3600)) {
-        if let Some(list) = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()) {
+    if age(&file).is_some_and(|a| a < Duration::from_secs(30 * 24 * 3600))
+        && let Some(list) = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()) {
             return Ok(list);
         }
-    }
     let v = get(http, "ISteamUserStats/GetSchemaForGame/v2/", &format!("key={}&appid={app}&l={lang_now}", encode(key))).await?;
     let list: Vec<SchemaEntry> = v
         .pointer("/game/availableGameStats/achievements")

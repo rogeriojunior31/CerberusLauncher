@@ -315,7 +315,7 @@ pub fn DownloadsPage() -> impl IntoView {
                     .into_iter()
                     .map(|e| {
                         let page = Route::Game(e.game_id.clone());
-                        let time = format::date_time(e.at).split(' ').last().unwrap_or_default().to_string();
+                        let time = format::date_time(e.at).split(' ').next_back().unwrap_or_default().to_string();
                         view! {
                             <button type="button" class="dl-hist" class:bad=!e.ok on:click=move |_| library.go(page.clone())>
                                 <Svg icon=if e.ok { Icon::Check } else { Icon::Info } size=16 />

@@ -15,7 +15,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           targets: wasm32-unknown-unknown
+          components: clippy
       - name: Testar biblioteca, sessões e instalação
         run: cargo test --workspace --locked
       - name: Compilar a interface WebAssembly
         run: cargo build -p cerberus-ui --target wasm32-unknown-unknown --locked
+      - name: Revisar o código (clippy)
+        run: |
+          cargo clippy --workspace --all-targets --locked -- -D warnings
+          cargo clippy -p cerberus-ui --target wasm32-unknown-unknown --locked -- -D warnings
