@@ -60,7 +60,7 @@ tr!("{} jogos", n)                      // "{} games"
 tr!("{1} não está mais em {0}.", a, b)  // partes numeradas, quando a ordem muda
 ```
 
-- Coloque o inglês de todo texto novo no `en.json`. O `cargo test -p cerberus-shared` falha se um texto ficar sem tradução, se o `en.json` guardar um texto que o código não usa mais ou se uma tradução perder uma das partes `{}`.
+- Coloque o inglês de todo texto novo no `en.json`. O `cargo test -p cerberus-shared` falha se um texto ficar sem tradução, se o `en.json` guardar um texto que o código não usa mais ou se uma tradução perder uma das partes `{}`. O espanhol (`es.json`) é bem-vindo: um texto que ainda não está lá aparece em inglês.
 - Tabelas `const` usam `tk!("...")`, que marca o texto sem traduzir, e chamam `cerberus_shared::i18n::t(texto)` onde ele aparece.
 - Dados salvos ficam em português (passos do histórico, motivos de backup) e são traduzidos na tela com `i18n::translate`, para um arquivo nunca misturar idiomas.
 - Chaves, nomes de arquivo e pasta, URLs e nomes de marca nunca são traduzidos.

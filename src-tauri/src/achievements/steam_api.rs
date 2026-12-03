@@ -24,7 +24,11 @@ const API: &str = "https://api.steampowered.com";
 const ID_BASE: u64 = 76_561_197_960_265_728;
 
 fn steam_lang() -> &'static str {
-    if lang() == Lang::Pt { "brazilian" } else { "english" }
+    match lang() {
+        Lang::Pt => "brazilian",
+        Lang::Es => "spanish",
+        Lang::En => "english",
+    }
 }
 
 async fn get(http: &reqwest::Client, path: &str, query: &str) -> Result<Value, String> {

@@ -2,6 +2,10 @@
 
 ## Próxima versão
 
+### Em espanhol
+
+- **O Cerberus fala espanhol.** A escolha aparece já na configuração da primeira abertura e em Configurações › Idioma, e o automático usa espanhol quando o Windows está em espanhol. Datas e números seguem o idioma, e as lojas (Steam, Epic, Xbox), as conquistas e a Wikipédia respondem em espanhol quando têm o texto.
+
 ### Mais seguro para os seus dados
 
 - **Saves:** uma pasta de saves que não pode ser lida (sem permissão, em uso, drive de rede fora do ar) agora para o desinstalar, o atualizar e o trazer da nuvem, em vez de ser tratada como vazia. Antes, o backup "dava certo" sem os saves, e a nuvem podia ser trazida por cima dos seus.

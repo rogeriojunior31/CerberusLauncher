@@ -12,14 +12,19 @@ pub fn apply(choice: Option<&str>) {
     set_lang(lang);
 }
 
-/// Windows' display language: Portuguese for Portuguese, English otherwise.
+/// Windows' display language: Portuguese and Spanish for theirs, English otherwise.
 #[cfg(windows)]
 fn system() -> Lang {
     use windows_sys::Win32::Globalization::GetUserDefaultUILanguage;
     const LANG_PORTUGUESE: u16 = 0x16;
+    const LANG_SPANISH: u16 = 0x0a;
     // SAFETY: a plain query with no arguments.
     let id = unsafe { GetUserDefaultUILanguage() };
-    if id & 0x3ff == LANG_PORTUGUESE { Lang::Pt } else { Lang::En }
+    match id & 0x3ff {
+        LANG_PORTUGUESE => Lang::Pt,
+        LANG_SPANISH => Lang::Es,
+        _ => Lang::En,
+    }
 }
 
 #[cfg(not(windows))]

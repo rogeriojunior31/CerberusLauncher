@@ -82,7 +82,11 @@ fn definitions_file(cache: &std::path::Path, namespace: &str, locale: &str) -> O
 /// The definitions come from the copy kept in `cache` while it's under 30
 /// days old: a game played again costs one question, the player's.
 pub async fn game_list(http: &reqwest::Client, cache: &std::path::Path, access: &str, account: &str, namespace: &str) -> Result<Vec<Achievement>, String> {
-    let locale = if cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::Pt { "pt-BR" } else { "en-US" };
+    let locale = match cerberus_shared::i18n::lang() {
+        cerberus_shared::i18n::Lang::Pt => "pt-BR",
+        cerberus_shared::i18n::Lang::Es => "es-ES",
+        cerberus_shared::i18n::Lang::En => "en-US",
+    };
     let file = definitions_file(cache, namespace, locale);
     let now = super::store::now();
     let kept: Option<KeptDefinitions> = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok()).and_then(|t| serde_json::from_str(&t).ok());

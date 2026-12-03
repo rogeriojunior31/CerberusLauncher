@@ -14,7 +14,11 @@ use serde_json::Value;
 const FRESH: Duration = Duration::from_secs(30 * 24 * 3600);
 
 fn wiki_lang() -> &'static str {
-    if lang() == Lang::Pt { "pt" } else { "en" }
+    match lang() {
+        Lang::Pt => "pt",
+        Lang::Es => "es",
+        Lang::En => "en",
+    }
 }
 
 fn file(data_dir: &Path, title: &str) -> PathBuf {

@@ -737,7 +737,7 @@ fn Overview(game: Option<Game>, entry: Option<RecompEntry>, tab: RwSignal<Tab>) 
     let about = entry.as_ref().map(|e| e.about.clone()).filter(|a| !a.is_empty()).map(|text| view! { <p class="about">{text}</p> });
     let problem = entry.as_ref().and_then(|e| e.problem.clone()).map(|text| view! { <p class="problem">{text}</p> });
     // The developer's own words stay in English (a guessed translation would be worse); say so once.
-    let in_english = || (cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::Pt)
+    let in_english = || (cerberus_shared::i18n::lang() != cerberus_shared::i18n::Lang::En)
         .then(|| view! { <small class="lang-note">{tr!("em inglês, como o desenvolvedor escreveu")}</small> });
     let tags = entry.as_ref().filter(|e| !e.tags.is_empty() || !e.multiplayer.is_empty()).map(|e| {
         let players = match e.multiplayer.as_str() {
@@ -2115,7 +2115,7 @@ fn OriginalGameCard(original: cerberus_shared::OriginalGame, game: String) -> im
         // IGDB writes in English: said once, as with the developer's own text.
         None => (!igdb.is_empty()).then(|| view! {
             <p class="og-summary" lang="en">{igdb.clone()}</p>
-            {(cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::Pt).then(|| view! {
+            {(cerberus_shared::i18n::lang() != cerberus_shared::i18n::Lang::En).then(|| view! {
                 <p class="muted small">{tr!("Resumo do IGDB, em inglês: não há artigo em português sobre esse jogo.")}</p>
             })}
         }).into_any(),

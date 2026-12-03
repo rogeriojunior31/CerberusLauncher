@@ -257,12 +257,16 @@ pub fn playtimes(localconfig: &Path) -> HashMap<u32, (u64, Option<u64>)> {
     out
 }
 
-/// A text in the player's language: Steam's `brazilian` for Portuguese, else English, else any.
+/// A text in the player's language (Steam's `brazilian`, `spanish`/`latam`), else English, else any.
 fn localized(value: Option<&Kv>) -> String {
     match value {
         Some(Kv::Text(t)) => t.clone(),
         Some(map @ Kv::Object(_)) => {
-            let wanted: &[&str] = if lang() == Lang::Pt { &["brazilian", "portuguese", "english"] } else { &["english"] };
+            let wanted: &[&str] = match lang() {
+                Lang::Pt => &["brazilian", "portuguese", "english"],
+                Lang::Es => &["latam", "spanish", "english"],
+                Lang::En => &["english"],
+            };
             wanted
                 .iter()
                 .find_map(|l| map.get(l).and_then(Kv::text))

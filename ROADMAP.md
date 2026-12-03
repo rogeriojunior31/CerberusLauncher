@@ -8,6 +8,10 @@ fecha com teste real, não só compilação.
 Onde estamos e o que vem a seguir, para não se perder. O detalhe de cada item está nas ondas abaixo; a Onda 7 é o
 levantamento de 25/11 (um agente por launcher: Heroic, Hydra, Playnite e RecompLauncher).
 
+**Depois da 0.12.0 (03/12):** auditoria de robustez (PR #30: saves, nuvem, downloads, tokens cifrados com DPAPI, disco
+desconectado), clippy no CI (PR #31), contas pelo id com Sair sem apagar conquistas, backup dos saves do RPCS3, Cemu e
+Xenia, e o app em espanhol (issue #27, primeira parte).
+
 **Na 0.12.0 (PRs #17, #19, #20 e #21, 23 a 28/11):**
 
 - Lojas: app Xbox, conta Microsoft e conta Epic com os jogos não instalados; PC Game Pass só para quem liga; o mesmo
@@ -818,9 +822,9 @@ quando os itens da sua revisão estiverem resolvidos ou conscientemente adiados 
 ### 8.1 Contas e lojas — [revisão completa](docs/roadmap/lojas-e-contas.md)
 
 - [ ] Token revogado ou vencido vira "entre de novo" visível; erros distintos para 400/401/429/5xx (L3). — M (27/11/2026, parte: renovar o token da Epic e da Microsoft separa os casos: 400, 401 e 403 pedem para entrar de novo; 429 é uma pausa e 5xx é a loja fora do ar, os dois esperam sem tirar a conta; no Xbox, o 401 do perfil continua "crie um perfil Xbox"; teste; falta o cartão da conta mostrar o estado, junto com a L8)
-- [ ] Conta identificada pelo id (xuid, account id, steamid), não pelo nome; Sair sem apagar conquistas (L4; conquistas L3). — M
+- [x] Conta identificada pelo id (xuid, account id, steamid), não pelo nome; Sair sem apagar conquistas (L4; conquistas L3). — M (03/12/2026: escopo pelo id da conta, migração do nome sem apagar, Sair mantém as conquistas, lista da conta anterior descartada ao trocar de conta)
 - [ ] Resposta parcial, limites de uso e custo de cada sincronização (L5). — M
-- [ ] Tokens fora do texto puro (Cofre de credenciais do Windows) (L6). — M
+- [x] Tokens fora do texto puro (Cofre de credenciais do Windows) (L6). — M (03/12/2026: DPAPI com entropia própria no `settings.json` e no `.bak`, PR #30; o Cofre de credenciais ficou desnecessário)
 - [x] Endurecer a janela de login (L7). — P (27/11/2026: a passagem do código da Epic só vale com o segredo deste login, que só a página de retorno da Epic recebe; a janela da Epic e a da Microsoft só mostram os sites de login, Epic, Microsoft e os provedores da Epic, e o resto abre no navegador; pop-ups idem; teste; o login real não foi refeito, a conta daqui já está conectada; PKCE da Microsoft fica de fora)
 - [ ] Cartões de conta com carregando, erro, "sincronizado há" e "Atualizar agora" (L8). — P/M (27/11/2026, parte: Sair pede um segundo clique; o Xbox conta os do Game Pass à parte dos da conta, 467 e 74 aqui; o texto da Epic não diz mais que não há conquistas; o cartão já se atualizava depois de entrar, pelo catalog-changed; falta "sincronizado há" e "Atualizar agora")
 - [ ] Xbox: "jogos da conta" vem do histórico, não da posse (L9); pacotes instalados de verdade (L10). — M
@@ -839,7 +843,7 @@ quando os itens da sua revisão estiverem resolvidos ou conscientemente adiados 
 - [x] Listas guardadas sem idioma (L7). — P/M (27/11/2026: migração 2 com a coluna lang em lists; uma lista em outro idioma conta como desatualizada e é relida aos poucos, na fila normal; as de antes contam como do idioma atual; teste; uma cópia do banco daqui migrou para v2 sem perder linhas: 2531 desbloqueios, 299 listas, 571 jogos)
 - [x] Steam e RetroAchievements quase não alimentam Próximas e Mais raras; página da Epic só lê o banco (L8). — M (27/11/2026, parte: as listas da Steam lidas do disco vão para o banco, 253 aqui, guardando a raridade já conhecida, e 3 jogos em andamento por atualização ganham a deles; Próximas daqui passou a ter 4 da Steam; 27/11/2026, RA: a cada sincronização, as listas inteiras, com raridade, dos 5 jogos com conquista nova desde a última leitura, a mais recente primeiro, marcadas pela última conquista, também ao abrir o jogo; teste; Epic: a página do jogo pergunta à Epic quando a lista guardada não existe ou é de antes da última vez jogado, guarda a resposta, e numa falha mostra a guardada; conferido no app, tirando do banco a lista de um jogo com 45 conquistas, que voltou da Epic em cerca de 1 s)
 - [x] Estados por fonte: quando sincronizou, quando tenta de novo, forçar (L9). — M (27/11/2026, parte: cada cartão de plataforma diz "Atualizado há 8 min", ou "A loja pediu para esperar; tenta de novo às 14:20"; Atualizar consulta as contas de novo se a última vez foi há mais de 1 min, e respeita a espera pedida pela loja; teste; conferido no app: Xbox, Epic e RA passaram de "há 8 min" e "há 1 h" para "agora"; 27/11/2026, resto: quando a Biblioteca já está sincronizando uma conta, o hub não espera, responde com o que tem e o cartão diz "Atualizando pela Biblioteca"; a TV lê o que está no PC e depois atualiza as contas, mostra quando atualizou e os problemas, e A abre a página da Biblioteca também dos jogos da Epic; testes; a TV não conferida ao vivo; o Xbox na TV ainda abre só a lista de conquistas)
-- [ ] ~~Concorrência no SQLite com escrita que some em silêncio (L10)~~ (27/11/2026: transações Immediate, erros registrados em vez de engolidos, account_times fora do runtime; teste com dois escritores, 2000 linhas); ~~esquema com versão (L11)~~ (27/11/2026: migrações em ordem contadas pelo user_version, aplicadas uma vez por execução; o banco daqui virou v1 sem perder nada: 571 jogos, 2531 desbloqueios). — P/M
+- [x] ~~Concorrência no SQLite com escrita que some em silêncio (L10)~~ (27/11/2026: transações Immediate, erros registrados em vez de engolidos, account_times fora do runtime; teste com dois escritores, 2000 linhas); ~~esquema com versão (L11)~~ (27/11/2026: migrações em ordem contadas pelo user_version, aplicadas uma vez por execução; o banco daqui virou v1 sem perder nada: 571 jogos, 2531 desbloqueios). — P/M (03/12/2026: escrita ocupada tenta de novo até 4 vezes, PR #30)
 - [ ] ~~Banco fora do backup (L12)~~ (27/11/2026: a cópia de dados leva o banco de conquistas, copiado com VACUUM INTO; restaurar junta, não troca: desbloqueios e jogos de um e de outro ficam, o tempo fica no maior, e as esperas seguem as deste PC; o banco daqui vai antes para before-restore; teste; a exportação real daqui leva o banco, 3,4 MB no total) e órfãos acumulando. — P/M
 - [ ] Menos consultas por sincronização (L13; tabela de orçamento no documento). — M (27/11/2026, parte: Epic guarda as definições por jogo e idioma por 30 dias, inclusive "sem conquistas", e um jogo jogado de novo só pergunta o progresso; a sincronização pula os jogos nunca jogados, que a página lê quando aberta; o 429 ou 5xx do tempo jogado do Xbox vira recusa com espera em vez de ser engolido; a Steam guarda por 3 dias os apps sem nome na loja; falta o contador de consultas no trail e o teste com servidor falso)
 - [ ] Aviso ao vivo e releitura ao fechar o jogo também para Xbox e Epic (L14). — M/G (27/11/2026, primeiro passo: quando um jogo Xbox ou Epic acompanhado fecha, 20 s depois só a lista dele é lida de novo, uma consulta, guardada como lista com autoridade; o que é novo vira aviso, com raridade e 100%, e a tela de Conquistas aberta se atualiza do banco; respeita a espera da loja; não conferido ao vivo, porque precisa jogar um jogo Xbox ou Epic; falta o aviso durante a partida)
@@ -848,7 +852,7 @@ quando os itens da sua revisão estiverem resolvidos ou conscientemente adiados 
 
 ### 8.3 Emulação e saves dos emuladores — [revisão completa](docs/roadmap/emulacao-e-saves-dos-emuladores.md)
 
-- [ ] RPCS3, Cemu e Xenia sem backup, e o cartão some sem explicar (L4); xemu: arquivos do console, HD e saves (L5). — M
+- [ ] RPCS3, Cemu e Xenia sem backup, e o cartão some sem explicar (L4); xemu: arquivos do console, HD e saves (L5). — M (03/12/2026, L4 feito: RPCS3, Cemu e Xenia com backup, sem firmware, atualizações nem DLC; o xemu aparece com aviso. Falta o L5)
 - [ ] Um lugar só decide a pasta de cada emulador (L6). — P
 - [ ] Rodízio com limite de espaço e nuvem por pasta (L7). — M
 - [ ] Saves por jogo, não só a pasta inteira (L8). — M

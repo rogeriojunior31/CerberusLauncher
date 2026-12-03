@@ -238,7 +238,8 @@ pub async fn library(client: &reqwest::Client, access: &str, previous: &[Owned])
     }
     let (country, locale) = match cerberus_shared::i18n::lang() {
         cerberus_shared::i18n::Lang::Pt => ("BR", "pt-BR"),
-        _ => ("US", "en-US"),
+        cerberus_shared::i18n::Lang::Es => ("ES", "es-ES"),
+        cerberus_shared::i18n::Lang::En => ("US", "en-US"),
     };
     let mut by_namespace: HashMap<String, Vec<Record>> = HashMap::new();
     for r in records {
