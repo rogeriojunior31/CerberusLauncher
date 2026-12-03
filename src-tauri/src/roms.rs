@@ -1087,9 +1087,7 @@ mod tests {
     fn a_gdi_is_a_dreamcast_game_in_any_folder() {
         let dir = tempfile::tempdir().unwrap();
         let gdi = dir.path().join("Shenmue (USA).gdi");
-        fs::write(&gdi, "3
-1 0 4 2352 track01.bin 0
-").unwrap();
+        fs::write(&gdi, "3\n1 0 4 2352 track01.bin 0\n").unwrap();
         assert_eq!(identify(&gdi).unwrap().system, "dc");
     }
 }
