@@ -102,6 +102,9 @@ const MOST_ENTRIES: usize = 300_000;
 const N64: &[&str] = &["z64", "n64", "v64"];
 const DISC: &[&str] = &["iso", "chd", "cue", "gdi", "cdi", "rvz", "wbfs", "gcm", "cso", "wia", "xex", "pkg", "m3u"];
 
+/// MAME and FBNeo sets that are a board's BIOS, not a game.
+const ARCADE_BIOS: &[&str] = &["neogeo", "pgm", "naomi", "naomi2", "awbios", "hod2bios", "qsound", "decocass", "isgsm", "skns", "stvbios", "cpzn1", "cpzn2", "nss", "megatech", "megaplay", "hng64", "playch10", "atarisy1", "coh1000c", "coh1002m", "konamigx", "taitofx1", "tps", "f355bios", "crysbios", "airlbios", "naomigd", "triforce", "chihiro", "segasp", "ym2608", "bubsys", "galgbios", "sys246", "sys256", "konamigv", "macrossp"];
+
 fn cartridge_system(ext: &str) -> Option<&'static str> {
     let system = match ext {
         "nes" | "fds" | "unf" => "nes",
@@ -241,13 +244,54 @@ fn zipped_system(path: &Path) -> Option<String> {
     })
 }
 
+/// A game kept as a folder, found by its program: a PS4 or PS Vita game
+/// (`eboot.bin` beside `sce_sys/param.sfo`) or a PS3 one (`USRDIR/EBOOT.BIN`,
+/// its `PARAM.SFO` one folder up). Patches, add-ons and game data aren't games.
+fn folder_game(eboot: &Path) -> Option<RomFile> {
+    let dir = eboot.parent()?;
+    let (system, sfo) = if let Some(sfo) = crate::param_sfo::at(dir, &["sce_sys", "param.sfo"]) {
+        // The Vita's SFO names the Vita system it needs; a PS4's doesn't.
+        let vita = sfo.contains_key("PSP2_SYSTEM_VER") || sfo.contains_key("PSP2_DISP_VER");
+        if !sfo.get("CATEGORY").is_some_and(|c| c.eq_ignore_ascii_case("gd")) {
+            return None;
+        }
+        (if vita { "vita" } else { "ps4" }, sfo)
+    } else if dir.file_name()?.to_string_lossy().eq_ignore_ascii_case("usrdir") {
+        let sfo = crate::param_sfo::at(dir.parent()?, &["PARAM.SFO"])?;
+        // DG: a disc game; HG: one bought and installed. GD is an update or game data.
+        if !sfo.get("CATEGORY").is_some_and(|c| c == "DG" || c == "HG") {
+            return None;
+        }
+        ("ps3", sfo)
+    } else {
+        return None;
+    };
+    let id = sfo.get("TITLE_ID").cloned().unwrap_or_default();
+    let title = sfo.get("TITLE").filter(|t| !t.is_empty()).cloned().unwrap_or_else(|| id.clone());
+    // A PS3 id says its region in the third letter: BLUS, BLES, BLJM.
+    let region = match (system, id.chars().nth(2)) {
+        ("ps3", Some('U')) => "US",
+        ("ps3", Some('E')) => "Europe",
+        ("ps3", Some('J')) => "Japan",
+        _ => "",
+    };
+    Some(RomFile { path: eboot.to_path_buf(), system: system.into(), title, region: region.into(), n64: None, discs: Vec::new() })
+}
+
 fn identify(path: &Path) -> Option<RomFile> {
+    if path.file_name().is_some_and(|n| n.eq_ignore_ascii_case("eboot.bin")) {
+        return folder_game(path);
+    }
     let ext = path.extension()?.to_string_lossy().to_lowercase();
     let stem = path.file_stem()?.to_string_lossy().into_owned();
     // Zipped (the usual way No-Intro sets come) or 7z (known by its folder, as nothing lists it here).
     if ext == "zip" || ext == "7z" {
         let system = if ext == "zip" { zipped_system(path) } else { None }
             .or_else(|| crate::disc_console::console_by_folder(path).map(str::to_string))?;
+        // An arcade folder's BIOS sets open no game of their own.
+        if system == "arcade" && ARCADE_BIOS.contains(&stem.to_ascii_lowercase().as_str()) {
+            return None;
+        }
         return Some(RomFile { path: path.to_path_buf(), system, region: region_from_name(&stem), title: stem, n64: None, discs: Vec::new() });
     }
     if N64.contains(&ext.as_str()) {
@@ -1082,6 +1126,52 @@ mod tests {
         let owned = match_catalog(&entries, &roms);
         assert!(owned.contains_key("unleashed"));
         assert!(!owned.contains_key("cart"));
+    }
+
+    #[test]
+    fn games_kept_as_folders_are_found_by_their_program() {
+        let dir = tempfile::tempdir().unwrap();
+        let put = |rel: &str, bytes: &[u8]| {
+            let p = dir.path().join(rel);
+            fs::create_dir_all(p.parent().unwrap()).unwrap();
+            fs::write(p, bytes).unwrap();
+        };
+        let sfo = crate::param_sfo::build;
+        // PS3, as a folder copied from the disc.
+        put("PS3/Demons Souls/PS3_GAME/PARAM.SFO", &sfo(&[("CATEGORY", "DG"), ("TITLE", "Demon's Souls"), ("TITLE_ID", "BLUS30443")]));
+        put("PS3/Demons Souls/PS3_GAME/USRDIR/EBOOT.BIN", b"SCE");
+        // Its update, installed in RPCS3: not a game of its own.
+        put("dev_hdd0/game/BLUS30443/PARAM.SFO", &sfo(&[("CATEGORY", "GD"), ("TITLE", "Demon's Souls"), ("TITLE_ID", "BLUS30443")]));
+        put("dev_hdd0/game/BLUS30443/USRDIR/EBOOT.BIN", b"SCE");
+        // PS4 and Vita: eboot.bin beside sce_sys.
+        put("PS4/CUSA00900/sce_sys/param.sfo", &sfo(&[("CATEGORY", "gd"), ("TITLE", "Bloodborne"), ("TITLE_ID", "CUSA00900")]));
+        put("PS4/CUSA00900/eboot.bin", b"ELF");
+        put("PS4/CUSA00900-patch/sce_sys/param.sfo", &sfo(&[("CATEGORY", "gp"), ("TITLE", "Bloodborne"), ("TITLE_ID", "CUSA00900")]));
+        put("PS4/CUSA00900-patch/eboot.bin", b"ELF");
+        put("ux0/app/PCSE00000/sce_sys/param.sfo", &sfo(&[("CATEGORY", "gd"), ("PSP2_SYSTEM_VER", "0"), ("TITLE", "Persona 4 Golden"), ("TITLE_ID", "PCSE00000")]));
+        put("ux0/app/PCSE00000/eboot.bin", b"SCE");
+
+        let mut found: Vec<(String, String, String)> = scan(&[dir.path().to_path_buf()]).into_iter().map(|r| (r.system, r.title, r.region)).collect();
+        found.sort();
+        assert_eq!(found, vec![
+            ("ps3".into(), "Demon's Souls".into(), "US".into()),
+            ("ps4".into(), "Bloodborne".into(), String::new()),
+            ("vita".into(), "Persona 4 Golden".into(), String::new()),
+        ]);
+    }
+
+    #[test]
+    fn arcade_sets_are_known_by_their_folder_without_the_bios() {
+        let dir = tempfile::tempdir().unwrap();
+        let mame = dir.path().join("MAME");
+        fs::create_dir_all(&mame).unwrap();
+        for set in ["sf2.zip", "neogeo.zip"] {
+            let mut zip = zip::ZipWriter::new(fs::File::create(mame.join(set)).unwrap());
+            zip.start_file("sf2_30a.bin", zip::write::SimpleFileOptions::default()).unwrap();
+            zip.finish().unwrap();
+        }
+        let found: Vec<(String, String)> = scan(&[dir.path().to_path_buf()]).into_iter().map(|r| (r.system, r.title)).collect();
+        assert_eq!(found, vec![("arcade".to_string(), "sf2".to_string())]);
     }
 
     #[test]

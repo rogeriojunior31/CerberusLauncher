@@ -32,6 +32,10 @@ pub fn console_of(rom: &RomView) -> &'static str {
         "dc" => "dc",
         "saturn" => "saturn",
         "segacd" => "segacd",
+        "ps3" => "ps3",
+        "ps4" => "ps4",
+        "vita" => "vita",
+        "arcade" => "arcade",
         // Read from the disc itself by the scan (SYSTEM.CNF, the GameCube/Wii
         // header): surer than the folder's name.
         "ps1" => "ps1",
@@ -97,7 +101,7 @@ const EMULATED: &[&str] = &["nes", "snes", "n64", "gb", "gbc", "gba", "genesis",
 /// Cerberus has some emulator for the console, installed or not (RetroArch,
 /// or one of the standalone ones in Configurações › Emulação).
 fn emulation_exists(console: &str) -> bool {
-    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu" | "xbox" | "x360" | "ds" | "3ds" | "dc" | "32x" | "segacd" | "pce")
+    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu" | "xbox" | "x360" | "ds" | "3ds" | "dc" | "32x" | "segacd" | "pce" | "ps4" | "vita" | "arcade")
 }
 
 /// The console RetroArch would play this copy of a game on, if it plays it at all.
@@ -382,6 +386,9 @@ pub fn console_name(console: &str) -> &'static str {
         "saturn" => "Saturn",
         "segacd" => "Sega CD",
         "pce" => "PC Engine",
+        "ps4" => "PlayStation 4",
+        "vita" => "PS Vita",
+        "arcade" => "Arcade",
         _ => tr!("Console"),
     }
 }

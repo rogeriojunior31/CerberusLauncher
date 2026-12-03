@@ -744,23 +744,7 @@ fn holds(dir: &Path, path: &str) -> bool {
 
 /// The title ID in a PlayStation `PARAM.SFO`.
 fn sfo_title(bytes: &[u8]) -> Option<String> {
-    let u32_at = |at: usize| -> Option<usize> { Some(u32::from_le_bytes(bytes.get(at..at + 4)?.try_into().ok()?) as usize) };
-    let u16_at = |at: usize| -> Option<usize> { Some(u16::from_le_bytes(bytes.get(at..at + 2)?.try_into().ok()?) as usize) };
-    if bytes.get(..4)? != b"\0PSF" {
-        return None;
-    }
-    let (keys, data, count) = (u32_at(8)?, u32_at(12)?, u32_at(16)?);
-    for i in 0..count.min(256) {
-        let entry = 20 + i * 16;
-        let key_at = keys + u16_at(entry)?;
-        let key_end = bytes.get(key_at..)?.iter().position(|b| *b == 0)? + key_at;
-        if &bytes[key_at..key_end] == b"TITLE_ID" {
-            let (len, at) = (u32_at(entry + 4)?, data + u32_at(entry + 12)?);
-            let raw = bytes.get(at..at + len)?;
-            return Some(String::from_utf8_lossy(raw).trim_end_matches('\0').to_string());
-        }
-    }
-    None
+    crate::param_sfo::fields(bytes).remove("TITLE_ID")
 }
 
 /// The IDs a copy carries, as plain ids (letters and digits).

@@ -41,6 +41,7 @@ mod in_game;
 mod data_backup;
 mod unlock_toast;
 mod disc_console;
+mod param_sfo;
 mod disc_image;
 mod screenshots;
 mod monitors;

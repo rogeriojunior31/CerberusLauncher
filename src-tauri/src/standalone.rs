@@ -196,7 +196,64 @@ pub const ALL: &[Emulator] = &[
         args: |rom| vec!["--fullscreen".into(), path(rom)],
         installed_in: &["ares"],
     },
+    // Nintendo 64, a single program. Portable: its settings and saves beside it.
+    Emulator {
+        id: "gopher64",
+        name: "gopher64",
+        consoles: &["n64"],
+        exe: &["gopher64-windows-x86_64.exe", "gopher64.exe"],
+        source: Source::GitHub { repo: "gopher64/gopher64", tag: None, asset: |n| n.eq_ignore_ascii_case("gopher64-windows-x86_64.exe") },
+        args: |rom| vec!["--fullscreen".into(), path(rom)],
+        installed_in: &["gopher64"],
+    },
+    // PS4: games kept as folders (eboot.bin beside sce_sys). Its settings and
+    // saves go in a "user" folder beside it.
+    Emulator {
+        id: "shadps4",
+        name: "shadPS4",
+        consoles: &["ps4"],
+        exe: &["shadPS4.exe"],
+        source: Source::GitHub { repo: "shadps4-emu/shadPS4", tag: None, asset: |n| n.starts_with("shadps4-win64-sdl-") && n.ends_with(".zip") },
+        args: |rom| vec!["-f".into(), "true".into(), "-g".into(), path(rom)],
+        installed_in: &["shadPS4"],
+    },
+    // PS Vita: games installed in Vita3K (ux0/app/<id>), opened by their id. It
+    // asks for the Vita's system software on its first start.
+    Emulator {
+        id: "vita3k",
+        name: "Vita3K",
+        consoles: &["vita"],
+        exe: &["Vita3K.exe"],
+        source: Source::GitHub { repo: "Vita3K/Vita3K", tag: Some("continuous"), asset: |n| n.eq_ignore_ascii_case("windows-latest.zip") },
+        args: vita3k_args,
+        installed_in: &["Vita3K"],
+    },
+    // Arcade: a ROM set's zip, opened by its name from its own folder. MAME
+    // plays the sets made for its own version.
+    Emulator {
+        id: "mame",
+        name: "MAME",
+        consoles: &["arcade"],
+        exe: &["mame.exe"],
+        source: Source::GitHub { repo: "mamedev/mame", tag: None, asset: |n| n.starts_with("mame") && n.ends_with("b_x64.exe") },
+        args: mame_args,
+        installed_in: &["MAME"],
+    },
 ];
+
+/// Vita3K opens an installed game by its id: its folder's name (ux0/app/PCSE00000/eboot.bin).
+fn vita3k_args(rom: &Path) -> Vec<String> {
+    let id = rom.parent().and_then(Path::file_name).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
+    vec!["-F".into(), "-r".into(), id]
+}
+
+/// MAME opens a set by its name, looked for in its folder (and MAME's own roms
+/// folder, for the BIOS sets kept there).
+fn mame_args(rom: &Path) -> Vec<String> {
+    let folder = rom.parent().map(path).unwrap_or_default();
+    let set = rom.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default();
+    vec!["-rompath".into(), format!("{folder};roms"), "-skip_gameinfo".into(), set]
+}
 
 pub fn find(id: &str) -> Option<&'static Emulator> {
     ALL.iter().find(|e| e.id == id)
@@ -384,6 +441,21 @@ pub fn folders_in(id: &str, text: &str) -> Vec<String> {
     }
 }
 
+/// Where Vita3K keeps the games installed in it: its portable folder, or the
+/// user's (an older copy keeps ux0 straight in it).
+fn vita3k_apps(exe: &Path) -> Vec<PathBuf> {
+    let mut roots = Vec::new();
+    if let Some(dir) = exe.parent() {
+        roots.push(dir.join("portable").join("fs"));
+        roots.push(dir.to_path_buf());
+    }
+    if let Some(base) = appdata().map(|a| a.join("Vita3K").join("Vita3K")) {
+        roots.push(base.join("fs"));
+        roots.push(base);
+    }
+    roots.into_iter().map(|r| r.join("ux0").join("app")).collect()
+}
+
 /// Every folder the emulators on this PC (RetroArch too) list games from, that exists.
 pub fn game_folders(data: &Path, picked: &BTreeMap<String, PathBuf>, retroarch: Option<&Path>) -> Vec<PathBuf> {
     let mut out: Vec<PathBuf> = Vec::new();
@@ -395,6 +467,16 @@ pub fn game_folders(data: &Path, picked: &BTreeMap<String, PathBuf>, retroarch: 
     }
     for emulator in ALL {
         let exe = locate(data, picked.get(emulator.id).map(PathBuf::as_path), emulator).map(|(p, _)| p);
+        // Vita games live in Vita3K itself, not in a ROM folder.
+        let installed = match (emulator.id, exe.as_deref()) {
+            ("vita3k", Some(exe)) => vita3k_apps(exe),
+            _ => Vec::new(),
+        };
+        for folder in installed {
+            if folder.is_dir() && !out.iter().any(|o| o == &folder) {
+                out.push(folder);
+            }
+        }
         for file in config_files(emulator.id, exe.as_deref()) {
             let Ok(text) = fs::read_to_string(&file) else { continue };
             for folder in folders_in(emulator.id, &text) {
@@ -639,6 +721,10 @@ pub fn player_files(id: &str) -> &'static [&'static str] {
         "snes9x" => &["snes9x.conf", "Saves", "Cheats", "Screenshots", "SPCs", "BIOS", "Movies"],
         "mesen" => &["settings.json", "Saves", "SaveStates", "Screenshots", "Firmware", "Movies", "HdPacks", "Debugger"],
         "ares" => &["settings.bml", "Saves", "Firmware"],
+        "gopher64" => &["portable.txt", "portable_data"],
+        "shadps4" => &["user"],
+        "vita3k" => &["portable", "config.yml"],
+        "mame" => &["mame.ini", "ini", "cfg", "nvram", "sta", "memcard", "hi", "diff", "inp", "snap", "roms"],
         _ => &[],
     }
 }
@@ -694,6 +780,39 @@ fn restore_kept(data: &Path, emulator: &Emulator, base: &Path) {
     let _ = fs::remove_dir(&kept);
 }
 
+/// Where a self-extracting 7-Zip program keeps its archive: the signature
+/// whose start header checks out (the unpacker before it names the signature too).
+fn seven_zip_inside(bytes: &[u8]) -> Option<usize> {
+    const SIGNATURE: &[u8] = b"7z\xBC\xAF\x27\x1C";
+    let mut from = 0;
+    while let Some(found) = bytes.get(from..)?.windows(SIGNATURE.len()).position(|w| w == SIGNATURE) {
+        let at = from + found;
+        // 6 bytes of signature, 2 of version, the start header's CRC, and the 20 bytes it covers.
+        if let (Some(crc), Some(header)) = (bytes.get(at + 8..at + 12), bytes.get(at + 12..at + 32))
+            && u32::from_le_bytes(crc.try_into().ok()?) == crc32fast::hash(header) {
+                return Some(at);
+            }
+        from = at + 1;
+    }
+    None
+}
+
+/// A release that is a program: a self-extracting 7-Zip (MAME's) is unpacked,
+/// any other is the emulator itself, kept under its usual name.
+fn unpack_program(file: &Path, to: &Path, name: &str) -> Result<(), String> {
+    let bytes = fs::read(file).map_err(|e| e.to_string())?;
+    if let Some(at) = seven_zip_inside(&bytes) {
+        let inner = file.with_extension("7z");
+        fs::write(&inner, &bytes[at..]).map_err(|e| e.to_string())?;
+        drop(bytes);
+        let done = crate::recomp::extract_7z(&inner, to);
+        let _ = fs::remove_file(&inner);
+        return done;
+    }
+    fs::create_dir_all(to).map_err(|e| e.to_string())?;
+    fs::copy(file, to.join(name)).map(|_| ()).map_err(|e| e.to_string())
+}
+
 /// Downloads and unpacks an emulator into Cerberus's folder; returns its program.
 pub async fn install(http: &reqwest::Client, data: &Path, emulator: &Emulator, report: impl Fn(u64, u64) + Send) -> Result<PathBuf, String> {
     let asset = latest_asset(http, emulator).await?;
@@ -701,10 +820,18 @@ pub async fn install(http: &reqwest::Client, data: &Path, emulator: &Emulator, r
     let archive = crate::recomp::download_file(http, &asset, &downloads, &crate::recomp::Halt::default(), report).await?;
     let staging = data.join("emulators").join(format!(".{}-new", emulator.id));
     let _ = fs::remove_dir_all(&staging);
-    let seven = asset.name.to_ascii_lowercase().ends_with(".7z");
+    let kind = asset.name.to_ascii_lowercase();
     let unpacked = tokio::task::spawn_blocking({
-        let (archive, staging) = (archive.clone(), staging.clone());
-        move || if seven { crate::recomp::extract_7z(&archive, &staging) } else { crate::recomp::extract_zip(&archive, &staging) }
+        let (archive, staging, name) = (archive.clone(), staging.clone(), emulator.exe[0]);
+        move || {
+            if kind.ends_with(".exe") {
+                unpack_program(&archive, &staging, name)
+            } else if kind.ends_with(".7z") {
+                crate::recomp::extract_7z(&archive, &staging)
+            } else {
+                crate::recomp::extract_zip(&archive, &staging)
+            }
+        }
     })
     .await
     .map_err(|e| e.to_string())?;
@@ -726,6 +853,15 @@ pub async fn install(http: &reqwest::Client, data: &Path, emulator: &Emulator, r
     // Portable mode keeps the emulator's settings and saves in its own folder.
     if let Some(dir) = program_in(&target, emulator.exe, 2).and_then(|p| p.parent().map(Path::to_path_buf)) {
         match emulator.id {
+            "gopher64" => {
+                let _ = fs::write(dir.join("portable.txt"), "");
+            }
+            "shadps4" => {
+                let _ = fs::create_dir_all(dir.join("user"));
+            }
+            "vita3k" => {
+                let _ = fs::create_dir_all(dir.join("portable"));
+            }
             "duckstation" | "pcsx2" | "dolphin" => {
                 let _ = fs::write(dir.join("portable.txt"), "");
             }
@@ -854,6 +990,10 @@ mod tests {
         assert!(pick("rmg", "RMG-Portable-Windows64-v0.9.1.zip") && !pick("rmg", "RMG-Setup-Windows64-v0.9.1.exe"));
         assert!(pick("snes9x", "snes9x-1.63-win32-x64.zip") && !pick("snes9x", "snes9x-1.63-libretro-x64.zip") && !pick("snes9x", "snes9x-1.63-win32.zip"));
         assert!(pick("mesen", "Mesen_2.1.1_Windows.zip") && !pick("mesen", "Mesen_2.1.1_Linux_x64.zip"));
+        assert!(pick("gopher64", "gopher64-windows-x86_64.exe") && !pick("gopher64", "gopher64-windows-aarch64.exe"));
+        assert!(pick("shadps4", "shadps4-win64-sdl-0.21.0.zip") && !pick("shadps4", "shadps4-linux-sdl-0.21.0.zip"));
+        assert!(pick("vita3k", "windows-latest.zip") && !pick("vita3k", "windows-arm64-latest.zip"));
+        assert!(pick("mame", "mame0289b_x64.exe") && !pick("mame", "mame0289b_arm64.exe") && !pick("mame", "mame0289s.exe"));
         assert!(pick("ares", "ares-windows-x64.zip") && !pick("ares", "ares-windows-x64-PDBs.zip") && !pick("ares", "ares-windows-clang-cl-arm64.zip"));
         let release = serde_json::json!({ "assets": [
             { "name": "cemu-2.6-ubuntu-22.04-x64.zip", "browser_download_url": "https://github.com/x/ubuntu.zip", "size": 1 },
@@ -914,6 +1054,29 @@ mod tests {
     }
 
     #[test]
+    fn a_self_extracting_7zip_is_found_past_its_unpacker() {
+        // The unpacker names the signature too; only the archive's header checks out.
+        let header = [0u8; 20];
+        let mut archive = b"7z\xBC\xAF\x27\x1C\x00\x04".to_vec();
+        archive.extend_from_slice(&crc32fast::hash(&header).to_le_bytes());
+        archive.extend_from_slice(&header);
+        let program = [b"MZ stub ".as_slice(), b"7z\xBC\xAF\x27\x1C", b" more code ", &archive].concat();
+        assert_eq!(seven_zip_inside(&program), Some(program.len() - archive.len()));
+        assert_eq!(seven_zip_inside(b"MZ plain program, 7z\xBC\xAF\x27\x1C no archive"), None);
+    }
+
+    #[test]
+    fn vita_and_arcade_games_open_by_their_id_and_set() {
+        let vita = Path::new("C:/Vita3K/portable/fs/ux0/app/PCSE00000/eboot.bin");
+        assert_eq!(vita3k_args(vita), vec!["-F", "-r", "PCSE00000"]);
+        let set = Path::new("D:/Arcade/sf2.zip");
+        let args = mame_args(set);
+        assert_eq!(args[0], "-rompath");
+        assert!(args[1].starts_with("D:") && args[1].ends_with(";roms"));
+        assert_eq!(args.last().unwrap(), "sf2");
+    }
+
+    #[test]
     fn bios_goes_where_each_emulator_looks_and_by_size() {
         let dir = tempfile::tempdir().unwrap();
         let exe = dir.path().join("emu").join("pcsx2-qt.exe");
@@ -954,7 +1117,8 @@ mod tests {
     #[test]
     fn games_open_straight_away_in_each_emulator() {
         let rom = Path::new(r"D:\ROMs\game.iso");
-        for e in ALL {
+        // Vita3K and MAME open a game by its id or set's name instead (tested above).
+        for e in ALL.iter().filter(|e| !matches!(e.id, "vita3k" | "mame")) {
             let args = (e.args)(rom);
             assert_eq!(args.last().map(String::as_str), Some(r"D:\ROMs\game.iso"), "{}", e.id);
         }
