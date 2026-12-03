@@ -3,6 +3,7 @@
 
 mod accounts;
 mod secret;
+mod unplugged;
 mod art_cache;
 mod authenticode;
 mod emulator_saves;
@@ -2007,11 +2008,14 @@ async fn store_games(app: &AppHandle, http: &reqwest::Client) -> Vec<Game> {
         }
     }
     // Scanning library folders touches the disk; keep it off the async runtime.
-    let scan = tauri::async_runtime::spawn_blocking(|| {
+    let data = app.state::<DataDir>().0.clone();
+    let scan = tauri::async_runtime::spawn_blocking(move || {
         let mut found = steam::installed_games();
         found.extend(epic::installed_games());
         found.extend(xbox::installed_games());
-        // Asking an offline network drive can take seconds: done here too.
+        // Games on a drive unplugged since: kept, marked unavailable. Asking an
+        // offline network drive can take seconds: done here too.
+        unplugged::fill(&data, &mut found);
         (found, steam::on_unreachable_libraries())
     });
     let (mut games, unreachable) = scan.await.unwrap_or_default();

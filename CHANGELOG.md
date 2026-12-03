@@ -22,7 +22,7 @@
 
 - O mesmo jogo em duas lojas vira um card só também com acentos, "&" e "The" no nome ("Pokémon"/"Pokemon", "Ratchet & Clank"/"Ratchet and Clank", "The Witcher 3"/"Witcher 3").
 - Ferramentas da Steam (Source SDK, SteamVR, Proton, runtimes do Linux, servidores dedicados) não aparecem mais como jogos.
-- **Disco desconectado:** um jogo da Steam ou da Epic instalado num disco externo ou de rede que não está conectado continua na Biblioteca, em cinza, com o aviso "disco desconectado", em vez de sumir ou aparecer como **Instalar**. O botão **Tentar de novo** confere outra vez e diz qual disco falta. Recomps e jogos adicionados à mão também dizem qual disco falta.
+- **Disco desconectado:** um jogo da Steam, da Epic ou do app Xbox instalado num disco externo ou de rede que não está conectado continua na Biblioteca, em cinza, com o aviso "disco desconectado", em vez de sumir ou aparecer como **Instalar**. O botão **Tentar de novo** confere outra vez e diz qual disco falta. Recomps e jogos adicionados à mão também dizem qual disco falta.
 
 ## 0.12.0 — todas as lojas, conquistas de tudo e mais estável
 
