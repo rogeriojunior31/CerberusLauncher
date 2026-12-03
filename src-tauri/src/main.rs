@@ -2,6 +2,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod accounts;
+mod secret;
 mod art_cache;
 mod authenticode;
 mod emulator_saves;
@@ -4050,6 +4051,8 @@ fn main() {
             if let Some(Err(e)) = data_backup::apply_pending(&data_dir) {
                 eprintln!("restore: {e}");
             }
+            // Keys and tokens saved by earlier versions are sealed to this Windows account.
+            settings::seal_plain_tokens(&data_dir);
             let chosen = settings::load(&data_dir);
             language::apply(chosen.language.as_deref());
             app.manage(LocalLibrary::load(&data_dir));

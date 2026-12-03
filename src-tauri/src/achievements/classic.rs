@@ -251,8 +251,9 @@ mod real {
     #[ignore = "uses this PC's ROMs and RetroAchievements account"]
     fn real_classics_find_their_games() {
         let data = std::path::PathBuf::from(std::env::var("APPDATA").unwrap()).join("app.cerberus.launcher");
-        let s: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(data.join("settings.json")).unwrap()).unwrap();
-        let (user, key) = (s["ra_user"].as_str().unwrap().to_string(), s["ra_key"].as_str().unwrap().to_string());
+        // Through the settings, which open the sealed key.
+        let s = crate::settings::load(&data);
+        let (user, key) = (s.ra_user.unwrap(), s.ra_key.unwrap());
         let dir = tempfile::tempdir().unwrap();
         let http = reqwest::Client::builder().user_agent("CerberusLauncher").build().unwrap();
         for (path, console, title) in [

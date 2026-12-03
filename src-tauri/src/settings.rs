@@ -1,4 +1,5 @@
 //! The player's choices, kept in settings.json in the app's data folder.
+//! Keys and tokens in it are sealed to this Windows account (`secret`).
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -28,7 +29,7 @@ pub struct Settings {
     #[serde(default)]
     pub start_in_tv: bool,
     /// The player's own SteamGridDB API key (free, from their account there).
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub steamgriddb_key: Option<String>,
     /// The page the desktop window opens on: "home", "library" or "discover".
     #[serde(default, skip_serializing_if = "String::is_empty")]
@@ -39,18 +40,18 @@ pub struct Settings {
     /// The Epic Games account signed in: its name, and the refresh token (never a password).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub epic_user: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub epic_refresh: Option<String>,
     /// The Microsoft account behind the Xbox app: its gamertag and Live refresh token.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub xbox_user: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub xbox_refresh: Option<String>,
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub ra_key: Option<String>,
     /// RetroAchievements' connect token, traded once for the password (which is
     /// never kept), written into RetroArch whenever it lacks it.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub ra_token: Option<String>,
     /// The version whose "What's new" was shown; a newer running version shows its notes once.
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -65,7 +66,7 @@ pub struct Settings {
     #[serde(default, skip_serializing_if = "std::collections::BTreeSet::is_empty")]
     pub paused_updates: std::collections::BTreeSet<String>,
     /// Steam's Web API, turned on by the player: their own key and their SteamID64.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub steam_key: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub steam_id: Option<String>,
@@ -168,6 +169,28 @@ pub fn update<R>(data_dir: &Path, change: impl FnOnce(&mut Settings) -> R) -> Re
     crate::state_file::update(&file(data_dir), change)
 }
 
+/// The fields sealed by `secret` (the same ever left out of a data export).
+const SEALED: [&str; 6] = ["steam_key", "ra_key", "ra_token", "steamgriddb_key", "epic_refresh", "xbox_refresh"];
+
+/// Settings from before sealing, once: a token still in plain text, in the file
+/// or in its last copy, is sealed in both (saved twice, so the copy kept as
+/// `.bak` is a sealed one too).
+pub fn seal_plain_tokens(data_dir: &Path) {
+    let path = file(data_dir);
+    if !cfg!(windows) || !path.is_file() {
+        return;
+    }
+    let plain = |p: &Path| {
+        let value: Option<serde_json::Value> = fs::read_to_string(p).ok().and_then(|t| serde_json::from_str(&t).ok());
+        value.is_some_and(|v| SEALED.iter().any(|k| v.get(k).and_then(serde_json::Value::as_str).is_some_and(|s| !s.starts_with("dpapi:"))))
+    };
+    if plain(&path) || plain(&crate::state_file::backup_of(&path)) {
+        for _ in 0..2 {
+            let _ = update(data_dir, |_| ());
+        }
+    }
+}
+
 fn file(data_dir: &Path) -> PathBuf {
     data_dir.join("settings.json")
 }
@@ -245,6 +268,42 @@ mod tests {
         .unwrap();
         renew_token(dir.path(), Account::Epic, "NEW", "NEWER");
         assert!(load(dir.path()).epic_refresh.is_none(), "the account stays signed out");
+    }
+
+    #[test]
+    fn keys_and_tokens_are_never_written_in_plain() {
+        let dir = tempfile::tempdir().unwrap();
+        // A file from before: plain tokens, read as they are.
+        fs::write(dir.path().join("settings.json"), r#"{"setup_done":true,"steam_key":"PLAINKEY","steam_id":"7656"}"#).unwrap();
+        assert_eq!(load(dir.path()).steam_key.as_deref(), Some("PLAINKEY"));
+        let tokens = ["STEAMKEY", "RAKEY", "RATOKEN", "GRIDKEY", "EPICTOKEN", "XBOXTOKEN"];
+        update(dir.path(), |s| {
+            [s.steam_key, s.ra_key, s.ra_token, s.steamgriddb_key, s.epic_refresh, s.xbox_refresh] = tokens.map(|t| Some(t.to_string()));
+        })
+        .unwrap();
+        let on_disk = fs::read_to_string(dir.path().join("settings.json")).unwrap();
+        if cfg!(windows) {
+            for token in tokens {
+                assert!(!on_disk.contains(token), "{token} in {on_disk}");
+            }
+        }
+        assert!(on_disk.contains("7656"), "an id is no secret");
+        let back = load(dir.path());
+        assert_eq!([back.steam_key, back.ra_key, back.ra_token, back.steamgriddb_key, back.epic_refresh, back.xbox_refresh], tokens.map(|t| Some(t.to_string())));
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn old_plain_tokens_are_sealed_in_the_file_and_its_copy() {
+        let dir = tempfile::tempdir().unwrap();
+        fs::write(dir.path().join("settings.json"), r#"{"setup_done":true,"epic_refresh":"PLAINTOKEN"}"#).unwrap();
+        seal_plain_tokens(dir.path());
+        for name in ["settings.json", "settings.json.bak"] {
+            let text = fs::read_to_string(dir.path().join(name)).unwrap();
+            assert!(!text.contains("PLAINTOKEN") && text.contains("dpapi:"), "{name}: {text}");
+        }
+        assert_eq!(load(dir.path()).epic_refresh.as_deref(), Some("PLAINTOKEN"));
+        assert!(load(dir.path()).setup_done);
     }
 
     #[test]
