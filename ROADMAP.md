@@ -681,6 +681,10 @@ Nada aqui precisa de servidor próprio, salvo onde está marcado.
 - [x] mGBA, melonDS, Azahar, Flycast, RMG, Snes9x, Mesen e ares: Game Boy/GBA, DS, 3DS, Dreamcast, N64, SNES, PC Engine,
       32X e Sega CD fora do RetroArch, pelas releases oficiais (03/12/2026, issue #27; os saves deles ainda não entram no backup).
 - [ ] Jogos em pasta: PS4 (shadPS4, `CUSA…/eboot.bin`) e PS3 sem ISO (`PS3_GAME/USRDIR/EBOOT.BIN`); o scanner só acha arquivos. — M
+- [x] Paridade dos emuladores novos (03/12/2026): backup de saves (RMG, Snes9x, Mesen, gopher64, mGBA, Flycast, Azahar,
+      shadPS4, Vita3K, MAME), pastas de jogos (Flycast, Azahar, RMG, shadPS4, Vita3K), RetroAchievements no Flycast,
+      firmware do Vita, ícones. Faltam: saves do melonDS e do ares (ficam ao lado de cada jogo), conquistas no Mesen/ares/
+      RMG/gopher64/Azahar/melonDS (os emuladores não têm), xemu (L5).
 - [x] Emulador personalizado por console (qualquer programa, argumentos com `{rom}`) (03/12/2026, issue #27).
 - [x] Selo de origem na capa (loja, Recomp, emulador e console) e fotos reais dos consoles (25/11/2026).
 

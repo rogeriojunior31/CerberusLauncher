@@ -1235,7 +1235,6 @@
   "O GitHub respondeu algo inesperado.": "GitHub respondió algo inesperado.",
   "O PlayStation 2 precisa da BIOS do seu console. Adicione em Configurações › Emulação › BIOS.": "PlayStation 2 necesita la BIOS de tu consola. Añádela en Configuración › Emulación › BIOS.",
   "O PowerShell não rodou neste PC (pode estar bloqueado). O Cerberus continua aberto; instale a versão nova pelo instalador em {}.": "PowerShell no se ejecutó en este PC (puede estar bloqueado). Cerberus sigue abierto; instala la versión nueva con el instalador en {}.",
-  "O RPCS3 abriu para instalar o firmware. Quando ele terminar, feche a janela dele.": "RPCS3 se abrió para instalar el firmware. Cuando termine, cierra su ventana.",
   "O ReShade ainda não foi baixado. Escolha o filtro de novo na aba Ajustes.": "ReShade todavía no se ha descargado. Vuelve a elegir el filtro en la pestaña Ajustes.",
   "O RetroAchievements não aceitou esse usuário e chave.": "RetroAchievements no aceptó ese usuario y clave.",
   "O RetroAchievements não mandou o código de acesso.": "RetroAchievements no envió el código de acceso.",
@@ -2068,5 +2067,10 @@
   "Programas": "Programas",
   "Qualquer programa que você já usa para esse console": "Cualquier programa que ya uses para esta consola",
   "Seu emulador": "Tu emulador",
-  "Trocar programa": "Cambiar programa"
+  "Trocar programa": "Cambiar programa",
+  "O arquivo de firmware do seu PS Vita (PSVUPDAT.PUP)": "El archivo de firmware de tu PS Vita (PSVUPDAT.PUP)",
+  "O {} abriu para instalar o firmware. Quando ele terminar, feche a janela dele.": "{} se abrió para instalar el firmware. Cuando termine, cierra su ventana.",
+  "Firmware do PS Vita instalado": "Firmware de PS Vita instalado",
+  "Falta o firmware do PS Vita": "Falta el firmware de PS Vita",
+  "O firmware do PS Vita é instalado pelo próprio Vita3K, a partir do arquivo PSVUPDAT.PUP.": "El firmware de PS Vita lo instala el propio Vita3K, a partir del archivo PSVUPDAT.PUP."
 }

@@ -1117,6 +1117,21 @@ pub fn emulator_icon(id: &str) -> Option<&'static str> {
         "rpcs3" => "emulation/icons/rpcs3.png",
         "ppsspp" => "emulation/icons/ppsspp.png",
         "dolphin" => "emulation/icons/dolphin.png",
+        "cemu" => "emulation/icons/cemu.png",
+        "xenia" => "emulation/icons/xenia.png",
+        "xemu" => "emulation/icons/xemu.png",
+        "mgba" => "emulation/icons/mgba.png",
+        "melonds" => "emulation/icons/melonds.png",
+        "azahar" => "emulation/icons/azahar.png",
+        "flycast" => "emulation/icons/flycast.png",
+        "rmg" => "emulation/icons/rmg.png",
+        "snes9x" => "emulation/icons/snes9x.png",
+        "mesen" => "emulation/icons/mesen.png",
+        "ares" => "emulation/icons/ares.png",
+        "gopher64" => "emulation/icons/gopher64.png",
+        "shadps4" => "emulation/icons/shadps4.png",
+        "vita3k" => "emulation/icons/vita3k.png",
+        "mame" => "emulation/icons/mame.png",
         _ => return None,
     })
 }
@@ -1462,7 +1477,12 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                 id => emulator(id).filter(|e| e.exe.is_some()).map(|e| {
                     let bios = e.bios.map(|ok| {
                         let what = if e.firmware {
-                            if ok { tr!("Firmware do PS3 instalado") } else { tr!("Falta o firmware do PS3") }
+                            match (e.id.as_str(), ok) {
+                                ("vita3k", true) => tr!("Firmware do PS Vita instalado"),
+                                ("vita3k", false) => tr!("Falta o firmware do PS Vita"),
+                                (_, true) => tr!("Firmware do PS3 instalado"),
+                                (_, false) => tr!("Falta o firmware do PS3"),
+                            }
                         } else if ok { tr!("BIOS pronta") } else { tr!("Falta a BIOS") };
                         let button = match (e.firmware, ok) { (true, true) => tr!("Reinstalar firmware"), (true, false) => tr!("Instalar firmware"), (false, true) => tr!("Trocar BIOS"), (false, false) => tr!("Adicionar BIOS") };
                         let id = e.id.clone();

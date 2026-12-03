@@ -1093,12 +1093,17 @@ fn standalone_exe(data: &Path, id: &str) -> Result<(&'static standalone::Emulato
 async fn standalone_bios(app: AppHandle, id: String) -> Result<(cerberus_shared::StandaloneStatus, String), String> {
     let data = app.state::<DataDir>().0.clone();
     let (emulator, exe) = standalone_exe(&data, &id)?;
-    if standalone::needs(&id) == Some(standalone::Needs::Ps3Firmware) {
-        let dialog = app.dialog().file().set_title(tr!("O arquivo de firmware do seu PS3 (PS3UPDAT.PUP)")).add_filter("PS3UPDAT.PUP", &["pup", "PUP"]);
+    if let Some(firmware) = standalone::needs(&id).filter(|n| n.is_firmware()) {
+        let (title, file) = if firmware == standalone::Needs::VitaFirmware {
+            (tr!("O arquivo de firmware do seu PS Vita (PSVUPDAT.PUP)"), "PSVUPDAT.PUP")
+        } else {
+            (tr!("O arquivo de firmware do seu PS3 (PS3UPDAT.PUP)"), "PS3UPDAT.PUP")
+        };
+        let dialog = app.dialog().file().set_title(title).add_filter(file, &["pup", "PUP"]);
         let picked = tauri::async_runtime::spawn_blocking(move || dialog.blocking_pick_file()).await.map_err(|e| e.to_string())?;
         let Some(picked) = picked else { return Ok((standalone_status_now(&data), String::new())) };
-        standalone::install_firmware(&exe, &picked.into_path().map_err(|e| e.to_string())?)?;
-        return Ok((standalone_status_now(&data), tr!("O RPCS3 abriu para instalar o firmware. Quando ele terminar, feche a janela dele.").to_string()));
+        standalone::install_firmware(emulator, &exe, &picked.into_path().map_err(|e| e.to_string())?)?;
+        return Ok((standalone_status_now(&data), tr!("O {} abriu para instalar o firmware. Quando ele terminar, feche a janela dele.", emulator.name)));
     }
     let dialog = app.dialog().file().set_title(tr!("Pasta com a BIOS do seu console"));
     let Some(folder) = pick_folder(dialog).await? else { return Ok((standalone_status_now(&data), String::new())) };

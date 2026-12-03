@@ -39,6 +39,16 @@ fn user_dir(id: &str, exe: &Path) -> Option<PathBuf> {
         "dolphin" => existing_or_first([documents.map(|d| d.join("Dolphin Emulator")), env("APPDATA").map(|d| d.join("Dolphin Emulator"))].into_iter().flatten().collect()),
         "ppsspp" if beside.join("memstick").is_dir() => Some(beside.join("memstick").join("PSP")),
         "ppsspp" => documents.map(|d| d.join("PPSSPP").join("PSP")),
+        // RMG and gopher64 keep things beside them only when portable (as installed here).
+        "rmg" if beside.join("portable.txt").is_file() || beside.join("Config").join("mupen64plus.cfg").is_file() => Some(beside),
+        "gopher64" if beside.join("portable.txt").is_file() => Some(beside.join("portable_data").join("data")),
+        // Snes9x and Flycast: always beside the program; MAME: in its folder, where it's opened.
+        "snes9x" | "flycast" | "mame" => Some(beside),
+        "mesen" if beside.join("settings.json").is_file() => Some(beside),
+        "mesen" => documents.map(|d| d.join("Mesen2")),
+        // shadPS4 runs in its own folder: a "user" folder there, else AppData.
+        "shadps4" if beside.join("user").is_dir() => Some(beside.join("user")),
+        "shadps4" => env("APPDATA").map(|d| d.join("shadPS4")),
         _ => None,
     }
 }
@@ -61,6 +71,9 @@ pub fn places(id: &str, exe: &Path) -> Option<Places> {
         "rpcs3" => return rpcs3(exe),
         "cemu" => return cemu(exe),
         "xenia" => return xenia(exe),
+        "azahar" => return azahar(exe),
+        "vita3k" => return vita3k(exe),
+        "mgba" => return mgba(exe),
         _ => {}
     }
     let folders: &[&str] = match id {
@@ -69,6 +82,17 @@ pub fn places(id: &str, exe: &Path) -> Option<Places> {
         // The Wii's game saves (discs and channels), not its system memory.
         "dolphin" => &["GC", "StateSaves", "Wii/title/00010000", "Wii/title/00010004"],
         "ppsspp" => &["SAVEDATA", "PPSSPP_STATE"],
+        "rmg" => &["Save"],
+        "snes9x" => &["Saves"],
+        "mesen" => &["Saves", "SaveStates"],
+        "gopher64" => &["saves", "states"],
+        // The first user's saves; never the system or the games.
+        "shadps4" => &["home/1000/savedata"],
+        // Battery memory, states, settings per game and high scores.
+        "mame" => &["nvram", "sta", "cfg", "hiscore"],
+        // Memory cards and states, beside the BIOS (dc_boot.bin) and the console's
+        // own memory (dc_nvmem.bin), which stay out.
+        "flycast" => &["data/*vmu_save*.bin", "data/*.state"],
         _ => return None,
     };
     Some(Places { root: user_dir(id, exe)?, folders: folders.iter().map(|f| f.to_string()).collect() })
@@ -135,6 +159,54 @@ fn xenia(exe: &Path) -> Option<Places> {
     Some(Places { root, folders })
 }
 
+/// The names of the folders in `dir`, sorted.
+fn subfolders(dir: &Path) -> Vec<String> {
+    let mut names: Vec<String> = std::fs::read_dir(dir).into_iter().flatten().flatten().filter(|e| e.file_type().is_ok_and(|t| t.is_dir())).map(|e| e.file_name().to_string_lossy().into_owned()).collect();
+    names.sort();
+    names
+}
+
+/// Azahar's 3DS games keep their saves in the SD card, in
+/// `title/<high>/<low>/data`, beside the installed games themselves
+/// (`content`), which stay out; and its save states.
+fn azahar(exe: &Path) -> Option<Places> {
+    let beside = exe.parent()?.join("user");
+    let root = if beside.is_dir() { beside } else { std::env::var_os("APPDATA").map(|d| PathBuf::from(d).join("Azahar"))? };
+    let zeros = "0".repeat(32);
+    let titles = format!("sdmc/Nintendo 3DS/{zeros}/{zeros}/title");
+    let mut folders = Vec::new();
+    for high in subfolders(&root.join(&titles)) {
+        for low in subfolders(&root.join(&titles).join(&high)) {
+            if root.join(&titles).join(&high).join(&low).join("data").is_dir() {
+                folders.push(format!("{titles}/{high}/{low}/data"));
+            }
+        }
+    }
+    if root.join("states").is_dir() {
+        folders.push("states".into());
+    }
+    Some(Places { root, folders })
+}
+
+/// Vita3K: the first user's saves in the Vita's ux0, never its system (vs0) or the games.
+fn vita3k(exe: &Path) -> Option<Places> {
+    let fs = crate::standalone::vita3k_fs(exe).into_iter().find(|f| f.join("ux0").is_dir())?;
+    Some(Places { root: fs.join("ux0").join("user").join("00"), folders: vec!["savedata".into()] })
+}
+
+/// mGBA keeps saves beside each game unless its settings name folders (as the
+/// copy Cerberus installs does): only then are they copied.
+fn mgba(exe: &Path) -> Option<Places> {
+    let text = std::fs::read_to_string(exe.parent()?.join("config.ini")).ok()?;
+    let saves = PathBuf::from(setting(&text, "savegamePath=")?);
+    let root = saves.parent()?.to_path_buf();
+    let mut folders = vec![saves.file_name()?.to_string_lossy().into_owned()];
+    if let Some(states) = setting(&text, "savestatePath=").map(PathBuf::from).filter(|s| s.parent() == Some(root.as_path())) {
+        folders.extend(states.file_name().map(|n| n.to_string_lossy().into_owned()));
+    }
+    Some(Places { root, folders })
+}
+
 fn templates(places: &Places) -> Vec<String> {
     places.folders.iter().map(|f| format!("{{install}}/{f}")).collect()
 }
@@ -172,6 +244,84 @@ pub fn restore(data: &Path, id: &str, exe: &Path, name: &str) -> Result<u32, Str
 mod tests {
     use super::*;
     use std::fs;
+
+    /// Every file a backup of `id` would take, relative to its root.
+    fn taken(id: &str, exe: &Path) -> Vec<String> {
+        let data = tempfile::tempdir().unwrap();
+        let Some(made) = backup(data.path(), id, exe, "Depois de jogar").unwrap() else { return Vec::new() };
+        let file = fs::File::open(backups_dir(data.path(), id).join(&made.name)).unwrap();
+        let mut names: Vec<String> = zip::ZipArchive::new(file).unwrap().file_names().filter(|n| !n.ends_with('/') && !n.ends_with(".json")).map(str::to_string).collect();
+        names.sort();
+        names
+    }
+
+    fn touch(path: &Path) {
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, b"x").unwrap();
+    }
+
+    #[test]
+    fn flycast_takes_the_memory_cards_and_states_but_not_the_bios() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = dir.path().join("flycast.exe");
+        touch(&exe);
+        for f in ["data/dc_boot.bin", "data/dc_nvmem.bin", "data/vmu_save_A1.bin", "data/T1234N_vmu_save_A1.bin", "data/Sonic Adventure.state", "data/achievements/x.png"] {
+            touch(&dir.path().join(f));
+        }
+        let names = taken("flycast", &exe);
+        assert!(names.iter().any(|n| n.ends_with("vmu_save_A1.bin")) && names.iter().any(|n| n.ends_with("T1234N_vmu_save_A1.bin")) && names.iter().any(|n| n.ends_with(".state")), "{names:?}");
+        assert!(!names.iter().any(|n| n.contains("dc_boot") || n.contains("dc_nvmem") || n.contains("achievements")), "{names:?}");
+    }
+
+    #[test]
+    fn azahar_takes_each_games_save_but_not_the_installed_games() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = dir.path().join("azahar.exe");
+        touch(&exe);
+        let zeros = "0".repeat(32);
+        let title = dir.path().join(format!("user/sdmc/Nintendo 3DS/{zeros}/{zeros}/title/00040000/00055d00"));
+        touch(&title.join("data/00000001/main"));
+        touch(&title.join("content/00000000.app"));
+        touch(&dir.path().join("user/nand/data/system.bin"));
+        touch(&dir.path().join("user/states/00040000.cst"));
+        let names = taken("azahar", &exe);
+        assert!(names.iter().any(|n| n.ends_with("00000001/main")) && names.iter().any(|n| n.ends_with(".cst")), "{names:?}");
+        assert!(!names.iter().any(|n| n.contains("content") || n.contains("nand")), "{names:?}");
+    }
+
+    #[test]
+    fn vita3k_and_shadps4_take_the_users_saves_only() {
+        let dir = tempfile::tempdir().unwrap();
+        let vita = dir.path().join("vita3k");
+        touch(&vita.join("Vita3K.exe"));
+        touch(&vita.join("portable/fs/ux0/user/00/savedata/PCSE00000/sdslot.dat"));
+        touch(&vita.join("portable/fs/ux0/app/PCSE00000/eboot.bin"));
+        touch(&vita.join("portable/fs/vs0/sys/external/libc.suprx"));
+        let names = taken("vita3k", &vita.join("Vita3K.exe"));
+        assert!(names.iter().any(|n| n.ends_with("sdslot.dat")) && !names.iter().any(|n| n.contains("eboot") || n.contains("suprx")), "{names:?}");
+
+        let ps4 = dir.path().join("shadps4");
+        touch(&ps4.join("shadPS4.exe"));
+        touch(&ps4.join("user/home/1000/savedata/CUSA00900/SPRJ0005/sdmemory/memory.dat"));
+        touch(&ps4.join("user/sys_modules/libSceNgs2.sprx"));
+        let names = taken("shadps4", &ps4.join("shadPS4.exe"));
+        assert!(names.iter().any(|n| n.ends_with("memory.dat")) && !names.iter().any(|n| n.contains("sys_modules")), "{names:?}");
+    }
+
+    #[test]
+    fn mgba_saves_are_copied_only_where_its_settings_put_them() {
+        let dir = tempfile::tempdir().unwrap();
+        let exe = dir.path().join("mGBA.exe");
+        touch(&exe);
+        assert!(places("mgba", &exe).is_none(), "beside each game: not copied");
+        let saves = dir.path().join("saves");
+        let states = dir.path().join("states");
+        fs::write(dir.path().join("config.ini"), format!("[ports.qt]\nsavegamePath={}\nsavestatePath={}\n", saves.display(), states.display())).unwrap();
+        touch(&saves.join("Pokemon Emerald.sav"));
+        touch(&states.join("Pokemon Emerald.ss1"));
+        let names = taken("mgba", &exe);
+        assert_eq!(names.len(), 2, "{names:?}");
+    }
 
     #[test]
     fn a_portable_duckstation_keeps_its_cards_beside_it_and_they_come_back() {

@@ -457,9 +457,51 @@ fn config_files(id: &str, exe: Option<&Path>) -> Vec<PathBuf> {
             add(beside.clone(), "portable/settings.xml");
             add(appdata(), "Cemu/settings.xml");
         }
+        "flycast" => add(beside.clone(), "emu.cfg"),
+        "azahar" => {
+            add(beside.clone(), "user/config/qt-config.ini");
+            add(appdata(), "Azahar/config/qt-config.ini");
+        }
+        "rmg" => add(beside.clone(), "Config/mupen64plus.cfg"),
+        "shadps4" => {
+            add(beside.clone(), "user/config.json");
+            add(appdata(), "shadPS4/config.json");
+        }
         _ => {}
     }
     files
+}
+
+/// Azahar's game folders: `Paths\gamedirs\<n>\path` under `[UI]`, but not its
+/// own storage ("INSTALLED", "SYSTEM").
+fn azahar_paths(text: &str) -> Vec<String> {
+    let mut current = String::new();
+    let mut found = Vec::new();
+    for line in text.lines().map(str::trim) {
+        if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+            current = name.to_string();
+            continue;
+        }
+        let Some((key, value)) = line.split_once('=') else { continue };
+        let key = key.trim().replace('/', "\\");
+        let value = value.trim().trim_matches('"');
+        if current == "UI" && key.starts_with("Paths\\gamedirs\\") && key.ends_with("\\path") && !matches!(value, "INSTALLED" | "SYSTEM" | "") {
+            found.push(value.to_string());
+        }
+    }
+    found
+}
+
+/// shadPS4's game folders: `General.install_dirs` in its config.json, the ones turned on.
+fn shadps4_paths(text: &str) -> Vec<String> {
+    let Ok(json) = serde_json::from_str::<Value>(text) else { return Vec::new() };
+    json.pointer("/General/install_dirs")
+        .and_then(Value::as_array)
+        .into_iter()
+        .flatten()
+        .filter(|d| d.get("enabled").and_then(Value::as_bool) != Some(false))
+        .filter_map(|d| d.get("path").and_then(Value::as_str).map(str::to_string))
+        .collect()
 }
 
 /// The game folders one emulator's settings list.
@@ -470,13 +512,17 @@ pub fn folders_in(id: &str, text: &str) -> Vec<String> {
         "dolphin" => ini_values(text, "General", "ISOPath*").into_iter().filter(|v| !v.chars().all(|c| c.is_ascii_digit())).collect(),
         "cemu" => cemu_paths(text),
         "rpcs3" => rpcs3_paths(text),
+        "flycast" => ini_values(text, "config", "Dreamcast.ContentPath").iter().flat_map(|v| v.split(';')).map(str::trim).filter(|v| !v.is_empty()).map(str::to_string).collect(),
+        "azahar" => azahar_paths(text),
+        "rmg" => ini_values(text, "Rosalie's Mupen GUI RomBrowser", "Directory"),
+        "shadps4" => shadps4_paths(text),
         _ => Vec::new(),
     }
 }
 
-/// Where Vita3K keeps the games installed in it: its portable folder, or the
-/// user's (an older copy keeps ux0 straight in it).
-fn vita3k_apps(exe: &Path) -> Vec<PathBuf> {
+/// Where Vita3K may keep the Vita's storage (ux0, vs0...): its portable
+/// folder, or the user's (an older copy keeps it straight in either).
+pub fn vita3k_fs(exe: &Path) -> Vec<PathBuf> {
     let mut roots = Vec::new();
     if let Some(dir) = exe.parent() {
         roots.push(dir.join("portable").join("fs"));
@@ -486,7 +532,12 @@ fn vita3k_apps(exe: &Path) -> Vec<PathBuf> {
         roots.push(base.join("fs"));
         roots.push(base);
     }
-    roots.into_iter().map(|r| r.join("ux0").join("app")).collect()
+    roots
+}
+
+/// Where Vita3K keeps the games installed in it.
+fn vita3k_apps(exe: &Path) -> Vec<PathBuf> {
+    vita3k_fs(exe).into_iter().map(|r| r.join("ux0").join("app")).collect()
 }
 
 /// Every folder the emulators on this PC (RetroArch too) list games from, that exists.
@@ -536,6 +587,15 @@ pub enum Needs {
     Ps2Bios,
     /// PS3 system software, installed by RPCS3 from the player's PS3UPDAT.PUP.
     Ps3Firmware,
+    /// PS Vita system software, installed by Vita3K from the player's PSVUPDAT.PUP.
+    VitaFirmware,
+}
+
+impl Needs {
+    /// System software the emulator installs from a file, not BIOS files to copy.
+    pub fn is_firmware(self) -> bool {
+        matches!(self, Needs::Ps3Firmware | Needs::VitaFirmware)
+    }
 }
 
 pub fn needs(id: &str) -> Option<Needs> {
@@ -543,6 +603,7 @@ pub fn needs(id: &str) -> Option<Needs> {
         "duckstation" => Some(Needs::Ps1Bios),
         "pcsx2" => Some(Needs::Ps2Bios),
         "rpcs3" => Some(Needs::Ps3Firmware),
+        "vita3k" => Some(Needs::VitaFirmware),
         _ => None,
     }
 }
@@ -560,6 +621,8 @@ pub fn bios_dir(id: &str, exe: &Path) -> Option<PathBuf> {
         "pcsx2" if portable(exe) => Some(beside.join("bios")),
         "pcsx2" => documents().map(|d| d.join("PCSX2").join("bios")),
         "rpcs3" => Some(beside.join("dev_flash").join("sys").join("external")),
+        // The system software's own modules, in the Vita's vs0.
+        "vita3k" => vita3k_fs(exe).into_iter().map(|fs| fs.join("vs0").join("sys").join("external")).find(|d| d.is_dir()).or_else(|| vita3k_fs(exe).into_iter().next().map(|fs| fs.join("vs0").join("sys").join("external"))),
         _ => None,
     }
 }
@@ -578,7 +641,7 @@ pub fn bios_ready(id: &str, exe: &Path) -> Option<bool> {
     Some(match needs(id)? {
         Needs::Ps1Bios => has_bin(&dir, PS1_BIOS),
         Needs::Ps2Bios => has_bin(&dir, PS2_BIOS),
-        Needs::Ps3Firmware => fs::read_dir(&dir).is_ok_and(|mut d| d.next().is_some()),
+        Needs::Ps3Firmware | Needs::VitaFirmware => fs::read_dir(&dir).is_ok_and(|mut d| d.next().is_some()),
     })
 }
 
@@ -591,6 +654,7 @@ pub fn import_bios(id: &str, exe: &Path, from: &Path) -> Result<usize, String> {
         Needs::Ps1Bios => PS1_BIOS,
         Needs::Ps2Bios => PS2_BIOS,
         Needs::Ps3Firmware => return Err(tr!("O firmware do PS3 é instalado pelo próprio RPCS3, a partir do arquivo PS3UPDAT.PUP.").into()),
+        Needs::VitaFirmware => return Err(tr!("O firmware do PS Vita é instalado pelo próprio Vita3K, a partir do arquivo PSVUPDAT.PUP.").into()),
     };
     let entries = fs::read_dir(from).map_err(|e| format!("{}: {e}", from.display()))?;
     let mut copied = 0;
@@ -621,13 +685,13 @@ pub fn import_bios(id: &str, exe: &Path, from: &Path) -> Result<usize, String> {
 }
 
 /// Has RPCS3 install the player's PS3 firmware file, in its own window.
-pub fn install_firmware(exe: &Path, pup: &Path) -> Result<(), String> {
+pub fn install_firmware(emulator: &Emulator, exe: &Path, pup: &Path) -> Result<(), String> {
     let mut command = std::process::Command::new(exe);
-    command.arg("--installfw").arg(pup);
+    command.arg(if emulator.id == "vita3k" { "--firmware" } else { "--installfw" }).arg(pup);
     if let Some(dir) = exe.parent() {
         command.current_dir(dir);
     }
-    command.spawn().map(|_| ()).map_err(|e| tr!("Não foi possível abrir o {}: {}", "RPCS3", e))
+    command.spawn().map(|_| ()).map_err(|e| tr!("Não foi possível abrir o {}: {}", emulator.name, e))
 }
 
 // ---------- RetroArch's own game folders ----------
@@ -746,7 +810,7 @@ pub fn player_files(id: &str) -> &'static [&'static str] {
         "cemu" => &["portable", "mlc01", "settings.xml", "gameProfiles", "graphicPacks", "controllerProfiles", "keys.txt", "otp.bin", "seeprom.bin"],
         "xenia" => &["portable.txt", "content", "xenia-canary.config.toml", "xenia.config.toml"],
         "xemu" => &["xemu.toml", "*.qcow2", "*.bin"],
-        "mgba" => &["portable.ini", "config.ini", "qt.ini", "nointro.dat", "states", "screenshots", "cheats", "*.bin"],
+        "mgba" => &["portable.ini", "config.ini", "qt.ini", "nointro.dat", "saves", "states", "screenshots", "cheats", "*.bin"],
         "melonds" => &["melonDS.toml", "melonDS.ini", "*.bin"],
         "azahar" => &["user"],
         "flycast" => &["emu.cfg", "data", "mappings"],
@@ -898,9 +962,18 @@ pub async fn install(http: &reqwest::Client, data: &Path, emulator: &Emulator, r
             "duckstation" | "pcsx2" | "dolphin" => {
                 let _ = fs::write(dir.join("portable.txt"), "");
             }
-            // mGBA: a portable.ini beside it; Azahar: a "user" folder beside it.
-            "mgba" if !dir.join("portable.ini").exists() => {
-                let _ = fs::write(dir.join("portable.ini"), "");
+            // mGBA: a portable.ini beside it, and its saves in folders of its own
+            // (not beside each game), so they can be backed up.
+            "mgba" => {
+                if !dir.join("portable.ini").exists() {
+                    let _ = fs::write(dir.join("portable.ini"), "");
+                }
+                if !dir.join("config.ini").exists() {
+                    let (saves, states) = (dir.join("saves"), dir.join("states"));
+                    let _ = fs::create_dir_all(&saves);
+                    let _ = fs::create_dir_all(&states);
+                    let _ = fs::write(dir.join("config.ini"), format!("[ports.qt]\nsavegamePath={}\nsavestatePath={}\n", saves.display(), states.display()));
+                }
             }
             "azahar" => {
                 let _ = fs::create_dir_all(dir.join("user"));
@@ -923,7 +996,7 @@ pub fn status(data: &Path, picked: &BTreeMap<String, PathBuf>) -> Vec<Standalone
                 exe: found.as_ref().map(|(p, _)| p.display().to_string()),
                 managed: found.as_ref().is_some_and(|(_, m)| *m),
                 bios: found.as_ref().and_then(|(p, _)| bios_ready(e.id, p)),
-                firmware: needs(e.id) == Some(Needs::Ps3Firmware),
+                firmware: needs(e.id).is_some_and(Needs::is_firmware),
             }
         })
         .collect()
@@ -1096,6 +1169,16 @@ mod tests {
         let program = [b"MZ stub ".as_slice(), b"7z\xBC\xAF\x27\x1C", b" more code ", &archive].concat();
         assert_eq!(seven_zip_inside(&program), Some(program.len() - archive.len()));
         assert_eq!(seven_zip_inside(b"MZ plain program, 7z\xBC\xAF\x27\x1C no archive"), None);
+    }
+
+    #[test]
+    fn game_folders_of_the_newer_emulators() {
+        assert_eq!(folders_in("flycast", "[config]\nDreamcast.ContentPath = D:/DC;E:/More DC\n"), ["D:/DC", "E:/More DC"]);
+        let qt = "[UI]\nPaths\\gamedirs\\size=3\nPaths\\gamedirs\\1\\path=INSTALLED\nPaths\\gamedirs\\2\\path=SYSTEM\nPaths\\gamedirs\\3\\path=D:/3DS\nPaths\\gamedirs\\3\\deep_scan=false\n";
+        assert_eq!(folders_in("azahar", qt), ["D:/3DS"]);
+        assert_eq!(folders_in("rmg", "[Rosalie's Mupen GUI RomBrowser]\nDirectory = \"D:/N64\"\n"), ["D:/N64"]);
+        let json = r#"{"General": {"install_dirs": [{"path": "D:/PS4", "enabled": true}, {"path": "E:/Old", "enabled": false}]}}"#;
+        assert_eq!(folders_in("shadps4", json), ["D:/PS4"]);
     }
 
     #[test]

@@ -30,6 +30,13 @@
   - mGBA (Game Boy, Color e Advance), melonDS (Nintendo DS), Azahar (Nintendo 3DS) e Flycast (Dreamcast);
   - RMG (Nintendo 64), Snes9x (Super Nintendo), Mesen (NES, SNES, Game Boy, Master System, Game Gear e PC Engine) e ares (do NES ao N64, Mega Drive, 32X e Sega CD).
 - Os jogos de DS, 3DS, Dreamcast, PC Engine, 32X e Sega CD, que antes não abriam, agora jogam. Nos outros consoles dá para trocar o RetroArch pelo emulador que você preferir.
+- **Os emuladores novos com os mesmos recursos dos antigos:**
+  - **Backup dos saves** depois de jogar, e restauração em Saves: RMG, Snes9x, Mesen, gopher64, mGBA (instalado pelo Cerberus), Flycast (cartões de memória e estados, sem a BIOS), Azahar (só os saves de cada jogo, sem os jogos instalados), shadPS4, Vita3K e MAME.
+  - **Jogos das pastas que o emulador já conhece:** Flycast, Azahar, RMG e shadPS4, além dos jogos instalados no Vita3K.
+  - **RetroAchievements no Flycast:** entra com a sua conta vinculada, e as conquistas aparecem no Cerberus na hora.
+  - **Firmware do PS Vita:** o Vita3K instala o seu PSVUPDAT.PUP pelo próprio Cerberus, como o RPCS3 faz com o do PS3.
+  - **Ícones** de todos os emuladores, tirados dos projetos.
+  - Emuladores sem backup conhecido não deixam mais um erro no histórico depois de cada partida.
 - **Outro emulador:** em cada console de Configurações › Emulação dá para escolher qualquer programa que você já usa e dizer como ele recebe o jogo (`{rom}` é o caminho). O tempo de jogo e o histórico contam como nos outros.
 - Arquivos `.gdi` são reconhecidos como Dreamcast, e `.pce` como PC Engine, em qualquer pasta. Pedido na [issue #27](https://github.com/rogeriojunior31/CerberusLauncher/issues/27).
 

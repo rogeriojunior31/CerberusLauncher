@@ -25,7 +25,7 @@ Hydra is distributed under the MIT License:
 > CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 The emulator icons are the logos of their own projects (DuckStation, PCSX2, RPCS3, PPSSPP, Dolphin,
-RetroArch), shown only to name the emulator that opens a game. Console names and designs belong to
+RetroArch, and those below), shown only to name the emulator that opens a game. Console names and designs belong to
 their owners.
 
 `nes.png`, `snes.png`, `n64.png`, `gb.png`, `gbc.png`, `gba.png`, `genesis.png`, `sms.png`, `gg.png`
@@ -54,3 +54,25 @@ Wikimedia Commons (background removed, trimmed and scaled down for Cerberus):
 | `gg.png` | [Sega-Game-Gear-FR.jpg](https://commons.wikimedia.org/wiki/File:Sega-Game-Gear-FR.jpg) |
 
 `wiiu.png` is Cerberus's own drawing.
+
+## Emulator icons taken from each project's own repository
+
+Scaled to 96×96 from the icon each project ships (path in its repository):
+
+| Icon | Project | Source |
+|---|---|---|
+| cemu.png | [Cemu](https://github.com/cemu-project/Cemu) | `dist/linux/info.cemu.Cemu.png` |
+| xenia.png | [Xenia Canary](https://github.com/xenia-canary/xenia-canary) | `assets/icon/256.png` |
+| xemu.png | [xemu](https://github.com/xemu-project/xemu) | `ui/icons/xemu_256x256.png` |
+| mgba.png | [mGBA](https://github.com/mgba-emu/mgba) | `res/mgba-256.png` |
+| melonds.png | [melonDS](https://github.com/melonDS-emu/melonDS) | `res/icon/melon_256x256.png` |
+| azahar.png | [Azahar](https://github.com/azahar-emu/azahar) | `dist/azahar.png` |
+| flycast.png | [Flycast](https://github.com/flyinghead/flycast) | `shell/apple/emulator-osx/emulator-osx/Images.xcassets/AppIcon.appiconset/Icon-256.png` |
+| rmg.png | [RMG](https://github.com/Rosalie241/RMG) | `Source/RMG/UserInterface/Resource/RMG.png` |
+| snes9x.png | [Snes9x](https://github.com/snes9xgit/snes9x) | `gtk/data/snes9x_256x256.png` |
+| mesen.png | [Mesen](https://github.com/SourMesen/Mesen2) | `UI/Assets/Icon.ico` |
+| ares.png | [ares](https://github.com/ares-emulator/ares) | `desktop-ui/resource/Assets.xcassets/AppIcon.appiconset/256x256.png` |
+| gopher64.png | [gopher64](https://github.com/gopher64/gopher64) | `data/icon/gopher64_256x256.png` |
+| shadps4.png | [shadPS4](https://github.com/shadps4-emu/shadPS4) | `src/dist/net.shadps4.shadPS4.png` |
+| vita3k.png | [Vita3K](https://github.com/Vita3K/Vita3K) | `vita3k/Vita3K.ico` |
+| mame.png | [MAME](https://github.com/mamedev/mame) | `scripts/resources/windows/mame/mame.ico` |
