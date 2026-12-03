@@ -155,6 +155,47 @@ pub const ALL: &[Emulator] = &[
         args: |rom| vec!["-config".into(), "window:fullscreen=yes".into(), path(rom)],
         installed_in: &["Flycast"],
     },
+    // Nintendo 64: mupen64plus with its own window, the portable build (its
+    // settings and saves beside it).
+    Emulator {
+        id: "rmg",
+        name: "RMG",
+        consoles: &["n64"],
+        exe: &["RMG.exe"],
+        source: Source::GitHub { repo: "Rosalie241/RMG", tag: None, asset: |n| n.starts_with("RMG-Portable-Windows64-") && n.ends_with(".zip") },
+        args: |rom| vec!["-f".into(), "-q".into(), path(rom)],
+        installed_in: &["RMG", "Rosalie's Mupen GUI"],
+    },
+    Emulator {
+        id: "snes9x",
+        name: "Snes9x",
+        consoles: &["snes"],
+        exe: &["snes9x-x64.exe", "snes9x.exe"],
+        source: Source::GitHub { repo: "snes9xgit/snes9x", tag: None, asset: |n| n.starts_with("snes9x-") && n.ends_with("-win32-x64.zip") },
+        args: |rom| vec![path(rom)],
+        installed_in: &["Snes9x"],
+    },
+    // Several consoles in one program, accurate: NES, SNES, the Game Boys, the
+    // Sega 8-bit ones and the PC Engine. The first start asks where to keep its files.
+    Emulator {
+        id: "mesen",
+        name: "Mesen",
+        consoles: &["nes", "snes", "gb", "gbc", "gba", "sms", "gg", "pce"],
+        exe: &["Mesen.exe"],
+        source: Source::GitHub { repo: "SourMesen/Mesen2", tag: None, asset: |n| n.starts_with("Mesen_") && n.ends_with("_Windows.zip") },
+        args: |rom| vec!["--fullscreen".into(), path(rom)],
+        installed_in: &["Mesen"],
+    },
+    // From the NES to the N64, the Mega Drive and its add-ons; tells the console by the file.
+    Emulator {
+        id: "ares",
+        name: "ares",
+        consoles: &["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "32x", "segacd", "sms", "gg", "pce"],
+        exe: &["ares.exe"],
+        source: Source::GitHub { repo: "ares-emulator/ares", tag: None, asset: |n| n.eq_ignore_ascii_case("ares-windows-x64.zip") },
+        args: |rom| vec!["--fullscreen".into(), path(rom)],
+        installed_in: &["ares"],
+    },
 ];
 
 pub fn find(id: &str) -> Option<&'static Emulator> {
@@ -594,6 +635,10 @@ pub fn player_files(id: &str) -> &'static [&'static str] {
         "melonds" => &["melonDS.toml", "melonDS.ini", "*.bin"],
         "azahar" => &["user"],
         "flycast" => &["emu.cfg", "data", "mappings"],
+        "rmg" => &["portable.txt", "Config", "Save", "Screenshots", "Data", "Cache"],
+        "snes9x" => &["snes9x.conf", "Saves", "Cheats", "Screenshots", "SPCs", "BIOS", "Movies"],
+        "mesen" => &["settings.json", "Saves", "SaveStates", "Screenshots", "Firmware", "Movies", "HdPacks", "Debugger"],
+        "ares" => &["settings.bml", "Saves", "Firmware"],
         _ => &[],
     }
 }
@@ -806,6 +851,10 @@ mod tests {
         assert!(pick("melonds", "melonDS-1.1-windows-x86_64.zip") && !pick("melonds", "melonDS-1.1-windows-aarch64.zip"));
         assert!(pick("azahar", "azahar-windows-msvc-2127.1.zip") && !pick("azahar", "azahar-libretro-windows-x86_64-2127.1.zip") && !pick("azahar", "azahar-windows-msvc-2127.1-installer.exe"));
         assert!(pick("flycast", "flycast-win64-2.7.zip") && !pick("flycast", "flycast-x86_64-2.7.AppImage"));
+        assert!(pick("rmg", "RMG-Portable-Windows64-v0.9.1.zip") && !pick("rmg", "RMG-Setup-Windows64-v0.9.1.exe"));
+        assert!(pick("snes9x", "snes9x-1.63-win32-x64.zip") && !pick("snes9x", "snes9x-1.63-libretro-x64.zip") && !pick("snes9x", "snes9x-1.63-win32.zip"));
+        assert!(pick("mesen", "Mesen_2.1.1_Windows.zip") && !pick("mesen", "Mesen_2.1.1_Linux_x64.zip"));
+        assert!(pick("ares", "ares-windows-x64.zip") && !pick("ares", "ares-windows-x64-PDBs.zip") && !pick("ares", "ares-windows-clang-cl-arm64.zip"));
         let release = serde_json::json!({ "assets": [
             { "name": "cemu-2.6-ubuntu-22.04-x64.zip", "browser_download_url": "https://github.com/x/ubuntu.zip", "size": 1 },
             { "name": "cemu-2.6-windows-x64.zip", "browser_download_url": "https://github.com/cemu-project/Cemu/releases/download/v2.6/cemu-2.6-windows-x64.zip", "size": 9, "digest": "sha256:abc" }

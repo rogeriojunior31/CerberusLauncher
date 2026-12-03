@@ -115,6 +115,7 @@ fn cartridge_system(ext: &str) -> Option<&'static str> {
         "32x" => "32x",
         "gg" => "gg",
         "sms" => "sms",
+        "pce" => "pce",
         "xci" | "nsp" => "switch",
         _ => return None,
     };

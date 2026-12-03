@@ -193,6 +193,10 @@ fn from_folders(path: &Path) -> Option<&'static str> {
         ("saturn", "saturn"),
         ("segacd", "segacd"),
         ("megacd", "segacd"),
+        ("pcengine", "pce"),
+        ("pcenginecd", "pce"),
+        ("turbografx16", "pce"),
+        ("turbografxcd", "pce"),
     ];
     // The nearest folder first: "ROMS\Playstation 2\Game (USA)\game.iso".
     for folder in path.ancestors().skip(1).take(4) {

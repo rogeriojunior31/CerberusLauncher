@@ -1067,7 +1067,7 @@ fn console_name(id: &str) -> &'static str {
 
 
 /// The consoles that come on discs, each opened by RetroArch or a standalone emulator.
-const DISC_CONSOLES: [&str; 10] = ["ps1", "ps2", "ps3", "psp", "gc", "wii", "wiiu", "xbox", "x360", "dc"];
+const DISC_CONSOLES: [&str; 11] = ["ps1", "ps2", "ps3", "psp", "gc", "wii", "wiiu", "xbox", "x360", "dc", "segacd"];
 
 /// How a console stands now.
 #[derive(Clone, Copy, PartialEq)]
@@ -1147,7 +1147,7 @@ fn core_of(console: &str) -> Option<&'static str> {
 }
 
 /// The cartridge and handheld consoles, each its own card.
-const CART_CONSOLES: [&str; 11] = ["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "sms", "gg", "ds", "3ds"];
+const CART_CONSOLES: [&str; 13] = ["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "32x", "sms", "gg", "pce", "ds", "3ds"];
 
 /// Emulação: every console as a card with its picture, saying who opens its
 /// games and whether they're ready; the player's consoles first. A card opens

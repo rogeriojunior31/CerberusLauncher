@@ -28,6 +28,10 @@ pub fn console_of(rom: &RomView) -> &'static str {
         "32x" => "32x",
         "sms" => "sms",
         "gg" => "gg",
+        "pce" => "pce",
+        "dc" => "dc",
+        "saturn" => "saturn",
+        "segacd" => "segacd",
         // Read from the disc itself by the scan (SYSTEM.CNF, the GameCube/Wii
         // header): surer than the folder's name.
         "ps1" => "ps1",
@@ -78,6 +82,10 @@ pub fn console_of(rom: &RomView) -> &'static str {
         "dc"
     } else if has("saturn") {
         "saturn"
+    } else if has("sega cd") || has("segacd") || has("mega cd") || has("megacd") {
+        "segacd"
+    } else if has("pc engine") || has("pcengine") || has("turbografx") {
+        "pce"
     } else {
         ""
     }
@@ -89,7 +97,7 @@ const EMULATED: &[&str] = &["nes", "snes", "n64", "gb", "gbc", "gba", "genesis",
 /// Cerberus has some emulator for the console, installed or not (RetroArch,
 /// or one of the standalone ones in Configurações › Emulação).
 fn emulation_exists(console: &str) -> bool {
-    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu" | "xbox" | "x360" | "ds" | "3ds" | "dc")
+    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu" | "xbox" | "x360" | "ds" | "3ds" | "dc" | "32x" | "segacd" | "pce")
 }
 
 /// The console RetroArch would play this copy of a game on, if it plays it at all.
@@ -372,6 +380,8 @@ pub fn console_name(console: &str) -> &'static str {
         "wiiu" => "Wii U",
         "dc" => "Dreamcast",
         "saturn" => "Saturn",
+        "segacd" => "Sega CD",
+        "pce" => "PC Engine",
         _ => tr!("Console"),
     }
 }

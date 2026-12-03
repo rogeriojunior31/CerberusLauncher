@@ -26,7 +26,11 @@
 
 ### Emulação
 
-- **Mais emuladores, das páginas oficiais:** mGBA (Game Boy, Color e Advance), melonDS (Nintendo DS), Azahar (Nintendo 3DS) e Flycast (Dreamcast) instalam com um clique em Configurações › Emulação, ou usam o que você já tem no PC. Os jogos de DS, 3DS e Dreamcast, que antes não abriam, agora jogam; nos de Game Boy dá para escolher o mGBA no lugar do RetroArch. Arquivos `.gdi` são reconhecidos como Dreamcast em qualquer pasta. Pedido na [issue #27](https://github.com/rogeriojunior31/CerberusLauncher/issues/27).
+- **Mais 8 emuladores, das páginas oficiais**, que instalam com um clique em Configurações › Emulação ou usam o que você já tem no PC:
+  - mGBA (Game Boy, Color e Advance), melonDS (Nintendo DS), Azahar (Nintendo 3DS) e Flycast (Dreamcast);
+  - RMG (Nintendo 64), Snes9x (Super Nintendo), Mesen (NES, SNES, Game Boy, Master System, Game Gear e PC Engine) e ares (do NES ao N64, Mega Drive, 32X e Sega CD).
+- Os jogos de DS, 3DS, Dreamcast, PC Engine, 32X e Sega CD, que antes não abriam, agora jogam. Nos outros consoles dá para trocar o RetroArch pelo emulador que você preferir.
+- Arquivos `.gdi` são reconhecidos como Dreamcast, e `.pce` como PC Engine, em qualquer pasta. Pedido na [issue #27](https://github.com/rogeriojunior31/CerberusLauncher/issues/27).
 
 ### Biblioteca
 
