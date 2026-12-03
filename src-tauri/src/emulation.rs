@@ -352,18 +352,19 @@ pub async fn install_core(http: &reqwest::Client, exe: &Path, core: &str) -> Res
     Ok(())
 }
 
+/// The most one support file may unpack to (the biggest are a few dozen MB).
+const MAX_SYSTEM_FILE: u64 = 512 << 20;
+
 /// Unpacks a core's support files into RetroArch's `system` folder.
 async fn install_system_files(http: &reqwest::Client, exe: &Path, pack: &str) -> Result<(), String> {
-    let bytes = http
+    let reply = http
         .get(format!("{SYSTEM_FILES}/{pack}.zip"))
         .timeout(Duration::from_secs(300))
         .send()
         .await
         .and_then(reqwest::Response::error_for_status)
-        .map_err(|e| tr!("Não foi possível baixar os arquivos do núcleo: {}", e))?
-        .bytes()
-        .await
-        .map_err(|e| e.to_string())?;
+        .map_err(|e| tr!("Não foi possível baixar os arquivos do núcleo: {}", e.without_url()))?;
+    let bytes = crate::net::read_limited(reply, 256 << 20).await.map_err(|e| tr!("Não foi possível baixar os arquivos do núcleo: {}", e))?;
     // Where RetroArch reads them, the same folder as the BIOS.
     let system = system_dir(exe);
     let mut zip = zip::ZipArchive::new(std::io::Cursor::new(bytes)).map_err(|_| tr!("Os arquivos do núcleo vieram corrompidos.").to_string())?;
@@ -376,11 +377,21 @@ async fn install_system_files(http: &reqwest::Client, exe: &Path, pack: &str) ->
             fs::create_dir_all(&out).map_err(|e| e.to_string())?;
             continue;
         }
+        // A file already there may be the player's own (a BIOS, a patched
+        // file): it stays. Only what's missing is added.
+        if out.exists() {
+            continue;
+        }
         if let Some(parent) = out.parent() {
             fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
-        let mut file = fs::File::create(&out).map_err(|e| e.to_string())?;
-        std::io::copy(&mut entry, &mut file).map_err(|e| e.to_string())?;
+        // Whole or not at all, and never bigger than a support file can be.
+        let mut data = Vec::new();
+        std::io::Read::read_to_end(&mut std::io::Read::take(&mut entry, MAX_SYSTEM_FILE + 1), &mut data).map_err(|e| e.to_string())?;
+        if data.len() as u64 > MAX_SYSTEM_FILE {
+            return Err(tr!("Os arquivos do núcleo vieram corrompidos.").into());
+        }
+        crate::state_file::write_bytes(&out, &data).map_err(|e| e.to_string())?;
     }
     Ok(())
 }
@@ -409,7 +420,7 @@ pub fn disc_list(data: &Path, rom: &Path, discs: &[PathBuf], console: &str) -> R
     let name = if name.trim().is_empty() { format!("{:08x}", crc32fast::hash(rom.to_string_lossy().as_bytes())) } else { name };
     let list = dir.join(format!("{name}.m3u"));
     let text: String = discs.iter().map(|d| format!("{}\n", d.display())).collect();
-    fs::write(&list, text).map_err(|e| tr!("Não foi possível preparar a lista de discos: {}", e))?;
+    crate::state_file::write_bytes(&list, text.as_bytes()).map_err(|e| tr!("Não foi possível preparar a lista de discos: {}", e))?;
     Ok(list)
 }
 

@@ -16,7 +16,6 @@ use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime};
 
 use cerberus_shared::ModItem;
-use futures_util::StreamExt;
 use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -217,7 +216,8 @@ pub async fn download(client: &Client, file: &ModFile, dir: &Path) -> Result<Pat
     }
     let reply = client
         .get(format!("https://gamebanana.com/dl/{}", file.id))
-        .timeout(Duration::from_secs(60 * 60))
+        // Slow links get there; a stuck one is caught by `next_or_stall`.
+        .timeout(Duration::from_secs(6 * 60 * 60))
         .send()
         .await
         .map_err(|_| tr!("Sem conexão com o GameBanana.").to_string())?;
@@ -235,8 +235,9 @@ pub async fn download(client: &Client, file: &ModFile, dir: &Path) -> Result<Pat
     let mut out = tokio::fs::File::create(&path).await.map_err(|e| e.to_string())?;
     let mut written = 0u64;
     let mut stream = reply.bytes_stream();
-    while let Some(chunk) = stream.next().await {
-        let chunk = chunk.map_err(|_| tr!("A conexão caiu durante o download do mod.").to_string())?;
+    let dropped = || tr!("A conexão caiu durante o download do mod.").to_string();
+    while let Some(chunk) = crate::net::next_or_stall(&mut stream).await.map_err(|_| dropped())? {
+        let chunk = chunk.map_err(|_| dropped())?;
         written += chunk.len() as u64;
         if written > MAX_FILE_BYTES {
             drop(out);

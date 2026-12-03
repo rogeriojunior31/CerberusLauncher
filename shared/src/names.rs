@@ -13,7 +13,8 @@ const ALIASES: &[(&str, &str)] = &[("halomcc", "halothemasterchiefcollection")];
 /// The key: lowercase letters and digits only, with marks, platform words and
 /// edition words at the end left out, and Roman numerals (II to XX) as digits.
 pub fn key(name: &str) -> String {
-    let lower = name.to_lowercase();
+    // "Pokémon" in one store is "Pokemon" in another; "&" is "and".
+    let lower: String = name.to_lowercase().chars().map(without_accent).collect::<String>().replace('&', " and ");
     // Parentheses and brackets about the platform go; others (a year) stay as words.
     let mut text = String::with_capacity(lower.len());
     let mut rest = lower.as_str();
@@ -34,6 +35,10 @@ pub fn key(name: &str) -> String {
     }
     text.push_str(rest);
     let mut words: Vec<&str> = text.split(|c: char| !c.is_alphanumeric()).filter(|w| !w.is_empty()).collect();
+    // "The Witcher 3" is listed as "Witcher 3" too.
+    if words.len() > 1 && words[0] == "the" {
+        words.remove(0);
+    }
     // From the end: "… Standard Edition", "… Game of the Year Edition", "… for Windows", "… Windows 10 Edition", "… PC".
     loop {
         let n = words.len();
@@ -58,6 +63,21 @@ pub fn key(name: &str) -> String {
     }
     let joined: String = words.iter().map(|w| roman(w).map_or_else(|| (*w).to_string(), |n| n.to_string())).collect();
     ALIASES.iter().find(|(short, _)| *short == joined).map_or(joined, |(_, full)| (*full).to_string())
+}
+
+/// A Latin letter without its accent (already lowercase).
+fn without_accent(c: char) -> char {
+    match c {
+        'á' | 'à' | 'â' | 'ã' | 'ä' | 'å' | 'ā' => 'a',
+        'é' | 'è' | 'ê' | 'ë' | 'ē' => 'e',
+        'í' | 'ì' | 'î' | 'ï' | 'ī' => 'i',
+        'ó' | 'ò' | 'ô' | 'õ' | 'ö' | 'ø' | 'ō' => 'o',
+        'ú' | 'ù' | 'û' | 'ü' | 'ū' => 'u',
+        'ç' => 'c',
+        'ñ' => 'n',
+        'ý' | 'ÿ' => 'y',
+        _ => c,
+    }
 }
 
 /// II to XX as a number. "I" and "X" alone stay words ("I Am Bread", "Halo X").
@@ -85,6 +105,10 @@ mod tests {
         assert_eq!(key("Halo MCC"), key("Halo: The Master Chief Collection"));
         assert_eq!(key("Grand Theft Auto V"), key("Grand Theft Auto 5"));
         assert_eq!(key("Final Fantasy XIV"), key("Final Fantasy 14"));
+        assert_eq!(key("Pokémon Legends: Arceus"), key("Pokemon Legends Arceus"));
+        assert_eq!(key("Ratchet & Clank: Rift Apart"), key("Ratchet and Clank: Rift Apart"));
+        assert_eq!(key("The Witcher 3: Wild Hunt"), key("Witcher 3: Wild Hunt"));
+        assert_eq!(key("Ōkami HD"), key("Okami HD"));
     }
 
     #[test]
@@ -95,6 +119,7 @@ mod tests {
         assert_ne!(key("Gold Edition"), key(""), "a name that is only edition words keeps them");
         assert_ne!(key("Baldur's Gate: Enhanced Edition"), key("Baldur's Gate"), "an enhanced edition is not listed: left apart");
         assert_eq!(key("Mass Effect Legendary Edition"), "masseffectlegendaryedition");
+        assert_ne!(key("The"), key(""), "a name that is only 'The' keeps it");
     }
 }
 
@@ -119,7 +144,13 @@ pub fn copies(games: &[crate::Game]) -> Vec<Vec<String>> {
     let mut groups: Vec<Vec<String>> = by_key
         .into_values()
         .filter_map(|mut list| {
-            list.sort_by_key(|g| (g.next_step == NextStep::Install, std::cmp::Reverse(g.last_played.unwrap_or(0)), store(g)));
+            // A copy that plays first; one on a drive not connected now, then one not installed.
+            let reach = |g: &crate::Game| match g.next_step {
+                NextStep::Install => 2,
+                NextStep::Unavailable { .. } => 1,
+                _ => 0,
+            };
+            list.sort_by_key(|g| (reach(g), std::cmp::Reverse(g.last_played.unwrap_or(0)), store(g)));
             // One copy per store: two of the same store are two games.
             let mut seen = std::collections::HashSet::new();
             list.retain(|g| seen.insert(store(g)));

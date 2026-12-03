@@ -63,10 +63,7 @@ pub fn plain(text: &str) -> String {
 
 /// A link from a post that may be opened: https, on Steam.
 pub fn steam_link(url: &str) -> bool {
-    let Some(rest) = url.strip_prefix("https://") else { return false };
-    let host = rest.split(['/', '?', '#']).next().unwrap_or_default();
-    !host.contains(['@', ':'])
-        && ["steampowered.com", "steamcommunity.com", "akamaihd.net", "steamstatic.com"].iter().any(|d| host == *d || host.ends_with(&format!(".{d}")))
+    ["steampowered.com", "steamcommunity.com", "akamaihd.net", "steamstatic.com"].iter().any(|d| crate::net::https_on(url, d))
 }
 
 fn parse(app: u32, name: &str, v: &Value) -> Vec<NewsItem> {

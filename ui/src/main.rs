@@ -239,6 +239,7 @@ pub fn launch_action(game: &Game) -> (&'static str, icons::Icon) {
         NextStep::ChooseInput { .. } => (tr!("Escolher o que falta"), icons::Icon::Folder),
         NextStep::Locate { .. } => (tr!("Localizar programa"), icons::Icon::Search),
         NextStep::Install => (tr!("Instalar"), icons::Icon::Download),
+        NextStep::Unavailable { .. } => (tr!("Tentar de novo"), icons::Icon::Refresh),
     }
 }
 
@@ -274,6 +275,13 @@ pub fn play_game(library: Library, game: Game) {
             NextStep::ChooseInput { label } => {
                 library.toast(tr!("Falta: {}. Escolha em \"O jogo também precisa\".", label));
                 library.go(Route::Game(game.id.clone()));
+                None
+            }
+            // On a drive that isn't connected: Play reads the stores again and says
+            // which drive; the library is listed afresh, so a drive plugged back in shows up.
+            NextStep::Unavailable { .. } => {
+                library.report(api::play(&game, library.route.get_untracked() == Route::BigPicture).await);
+                library.games.refetch();
                 None
             }
             NextStep::Locate { reason } => {

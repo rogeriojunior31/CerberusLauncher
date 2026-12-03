@@ -58,7 +58,17 @@ pub fn installed_games() -> Vec<Game> {
             continue;
         }
         let entry = catalog.get(&install.item_id);
-        if !is_game(&install, entry) || !Path::new(&install.dir).is_dir() {
+        if !is_game(&install, entry) {
+            continue;
+        }
+        if !Path::new(&install.dir).is_dir() {
+            // On a drive that isn't connected: still installed, not playable now.
+            // A folder gone from a drive that is there: uninstalled by hand, left out.
+            if let Some(drive) = crate::disk::missing_root(Path::new(&install.dir)) {
+                let mut game = to_game(install, entry, id);
+                game.next_step = cerberus_shared::NextStep::Unavailable { reason: crate::disk::not_connected(&drive) };
+                games.push(game);
+            }
             continue;
         }
         games.push(to_game(install, entry, id));

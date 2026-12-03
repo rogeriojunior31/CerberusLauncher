@@ -350,6 +350,9 @@ fn blocked_by_windows(code: Option<i32>) -> Option<&'static str> {
         1260 => tr!("Uma política do Windows (da empresa ou do AppLocker) bloqueia programas nessa pasta. Instale os recomps numa pasta permitida, em Configurações › Instalação."),
         // ERROR_ELEVATION_REQUIRED
         740 => tr!("Esse jogo pede para abrir como administrador. O Cerberus não abre jogos como administrador; veja se o projeto tem uma versão que não precise disso."),
+        // ERROR_FILENAME_EXCED_RANGE: Cerberus's own file work takes long paths
+        // (Rust's std does), but starting a program in one is up to Windows.
+        206 => tr!("O caminho da pasta do jogo é longo demais para o Windows. Instale numa pasta com caminho mais curto ou ligue o suporte a caminhos longos do Windows."),
         _ => return None,
     })
 }

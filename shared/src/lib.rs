@@ -347,6 +347,11 @@ pub enum NextStep {
     Locate { reason: String },
     /// A store game the account owns that this PC hasn't installed: the store installs it.
     Install,
+    /// A store game installed on a drive or network folder that isn't connected
+    /// now: still installed, but it can't start until that drive is back.
+    /// Only store games, which are listed afresh and never saved in library.json
+    /// (an older version reading it wouldn't know this step).
+    Unavailable { reason: String },
 }
 
 impl Game {

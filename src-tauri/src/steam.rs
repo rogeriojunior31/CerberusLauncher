@@ -5,8 +5,22 @@ use std::path::{Path, PathBuf};
 
 use cerberus_shared::{Game, Source};
 
-/// Steamworks Common Redistributables: installed with many games, but not playable.
-const NOT_GAMES: &[u32] = &[228980];
+/// Installed through Steam, but not games: Steamworks Common Redistributables,
+/// the Source SDK bases mods need, SteamVR, and the Linux runtimes and Proton
+/// versions (Steam on Linux, or a library shared with it).
+const NOT_GAMES: &[u32] = &[
+    228980, // Steamworks Common Redistributables
+    215, 218, 243730, 243750, // Source SDK Base 2006, 2007, 2013 Singleplayer, 2013 Multiplayer
+    250820, // SteamVR
+    1070560, 1391110, 1628350, // Steam Linux Runtime, Soldier, Sniper
+    930400, 961940, 1113280, 1245040, 1420170, 1580130, 1887720, 2348590, 2805730, // Proton 3.7 to 9.0
+    1493710, 1161040, 1826330, // Proton Experimental, BattlEye and EasyAntiCheat runtimes
+];
+
+/// A server program a game ships apart ("ARK Dedicated Server"): run by hosts, not played.
+fn is_server(name: &str) -> bool {
+    name.trim_end().to_lowercase().ends_with("dedicated server")
+}
 
 /// Put before a DLC's app id in a game's `dlcs` until its name is known
 /// (`main.rs` swaps it for the name, from the store, kept on disk).
@@ -18,6 +32,33 @@ pub fn dlc_ids(manifest: &str) -> Vec<u32> {
     ids.sort_unstable();
     ids.dedup();
     ids
+}
+
+/// Games installed in a Steam library on a drive that isn't connected now (an
+/// external drive unplugged, a network share offline), with that drive ("E:").
+/// Their manifests are on that drive, so they aren't listed as installed; they
+/// aren't "not installed" either. A library folder deleted from a drive that is
+/// there doesn't count: its games really are gone.
+pub fn on_unreachable_libraries() -> std::collections::HashMap<u32, String> {
+    let Some(root) = steam_root() else { return Default::default() };
+    fs::read_to_string(root.join("steamapps").join("libraryfolders.vdf")).map(|text| unreachable_apps(&text, crate::disk::missing_root)).unwrap_or_default()
+}
+
+/// In `libraryfolders.vdf` each folder has its `path` and then, under `apps`,
+/// one line per game: its id and its size.
+fn unreachable_apps(vdf: &str, missing: impl Fn(&Path) -> Option<String>) -> std::collections::HashMap<u32, String> {
+    let mut apps = std::collections::HashMap::new();
+    let mut here_missing = None;
+    for (key, value) in pairs(vdf) {
+        if key == "path" {
+            here_missing = missing(Path::new(&value));
+        } else if let Some(drive) = &here_missing
+            && let (Ok(app), true) = (key.parse::<u32>(), value.chars().all(|c| c.is_ascii_digit()))
+        {
+            apps.insert(app, drive.clone());
+        }
+    }
+    apps
 }
 
 pub fn installed_games() -> Vec<Game> {
@@ -156,6 +197,9 @@ fn read_manifest(path: &Path, library: &Path, covers: &Path) -> Option<Game> {
         }
     }
     let name = first_value(&text, "name")?;
+    if is_server(&name) {
+        return None;
+    }
     let install_dir = first_value(&text, "installdir")?;
     let install_dir = library.join("steamapps").join("common").join(install_dir);
     let cover_url = format!("https://cdn.cloudflare.steamstatic.com/steam/apps/{}/library_600x900.jpg", app_id);
@@ -323,6 +367,54 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn games_on_a_drive_that_is_gone_are_known() {
+        let vdf = r#""libraryfolders"
+{
+	"0"
+	{
+		"path"		"C:\Program Files (x86)\Steam"
+		"contentid"		"123"
+		"apps"
+		{
+			"228980"		"1000"
+		}
+	}
+	"1"
+	{
+		"path"		"E:\SteamLibrary"
+		"totalsize"		"0"
+		"apps"
+		{
+			"620"		"12000000"
+			"1245620"		"50000000"
+		}
+	}
+}"#;
+        let gone = unreachable_apps(vdf, |p| p.starts_with("E:").then(|| "E:".to_string()));
+        assert_eq!(gone, [(620, "E:".to_string()), (1245620, "E:".to_string())].into_iter().collect());
+        assert!(unreachable_apps(vdf, |_| None).is_empty());
+    }
+
+    #[test]
+    fn tools_and_servers_are_not_listed_as_games() {
+        let dir = tempfile::tempdir().unwrap();
+        let manifest = |id: u32, name: &str| {
+            let path = dir.path().join(format!("appmanifest_{id}.acf"));
+            fs::write(&path, format!("\"AppState\"
+{{
+\"appid\" \"{id}\"
+\"name\" \"{name}\"
+\"installdir\" \"x\"
+\"StateFlags\" \"4\"
+}}")).unwrap();
+            read_manifest(&path, dir.path(), dir.path())
+        };
+        assert!(manifest(243730, "Source SDK Base 2013 Singleplayer").is_none());
+        assert!(manifest(376030, "ARK Dedicated Server").is_none());
+        assert!(manifest(620, "Portal 2").is_some());
+    }
 
     #[test]
     fn reads_flat_keys_from_a_manifest() {

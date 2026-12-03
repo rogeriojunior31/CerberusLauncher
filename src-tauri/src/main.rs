@@ -2,6 +2,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 mod accounts;
+mod secret;
+mod unplugged;
 mod art_cache;
 mod authenticode;
 mod emulator_saves;
@@ -1344,8 +1346,8 @@ async fn wiki_about(app: AppHandle, http: State<'_, reqwest::Client>, game: Stri
 /// Opens a Wikipedia article in the browser; only Wikipedia's own links.
 #[tauri::command(async)]
 fn open_wiki(app: AppHandle, url: String) -> Result<(), String> {
-    let host = url.strip_prefix("https://").and_then(|r| r.split('/').next()).unwrap_or_default();
-    if !(host.ends_with(".wikipedia.org") && !host.contains(['@', ':'])) {
+    // A language's own site (pt.wikipedia.org), never the bare domain.
+    if !crate::net::https_host(&url).is_some_and(|h| h.to_ascii_lowercase().ends_with(".wikipedia.org")) {
         return Err(tr!("Esse link não é da Wikipedia.").into());
     }
     app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
@@ -2006,18 +2008,22 @@ async fn store_games(app: &AppHandle, http: &reqwest::Client) -> Vec<Game> {
         }
     }
     // Scanning library folders touches the disk; keep it off the async runtime.
-    let scan = tauri::async_runtime::spawn_blocking(|| {
+    let data = app.state::<DataDir>().0.clone();
+    let scan = tauri::async_runtime::spawn_blocking(move || {
         let mut found = steam::installed_games();
         found.extend(epic::installed_games());
         found.extend(xbox::installed_games());
-        found
+        // Games on a drive unplugged since: kept, marked unavailable. Asking an
+        // offline network drive can take seconds: done here too.
+        unplugged::fill(&data, &mut found);
+        (found, steam::on_unreachable_libraries())
     });
-    let mut games = scan.await.unwrap_or_default();
+    let (mut games, unreachable) = scan.await.unwrap_or_default();
     game_pass(app, http, &mut games);
     epic_library(app, http, &mut games);
     xbox_library(app, http, &mut games);
     xbox_art(app, http, &mut games);
-    owned_not_installed(app, http, &mut games);
+    owned_not_installed(app, http, &mut games, &unreachable);
     *STORES.lock().unwrap_or_else(|p| p.into_inner()) = Some((std::time::Instant::now(), generation, games.clone()));
     games
 }
@@ -2389,14 +2395,14 @@ fn xbox_art(app: &AppHandle, http: &reqwest::Client, games: &mut [Game]) {
 /// With the Steam Web API on: the account's games this PC hasn't installed, from
 /// the list kept on disk (asked of Steam again in the background once it's an
 /// hour old, and the library is listed again when it changes).
-fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>) {
+fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>, unreachable: &std::collections::HashMap<u32, String>) {
     let data = app.state::<DataDir>().0.clone();
     let chosen = settings::load(&data);
     let (Some(key), Some(id)) = (chosen.steam_key, chosen.steam_id) else { return };
     let file = data.join("cache").join("achievements").join("steam-api").join(format!("owned-{id}.json"));
     let owned: Vec<achievements::steam_api::Owned> = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
     let covers = steam::root().map(|r| steam::cover_cache_dir(&r));
-    add_owned(games, &owned, covers.as_deref());
+    add_owned(games, &owned, covers.as_deref(), unreachable);
     let old = fs::metadata(&file).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_none_or(|age| age > Duration::from_secs(3600));
     static ASKING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     if old && !ASKING.swap(true, std::sync::atomic::Ordering::SeqCst) {
@@ -2414,14 +2420,20 @@ fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<
 }
 
 /// The account's Steam games this PC hasn't installed, added once each: one
-/// installed already isn't shown again as not installed.
-fn add_owned(games: &mut Vec<Game>, owned: &[achievements::steam_api::Owned], covers: Option<&Path>) {
+/// installed already isn't shown again as not installed. One installed on a
+/// drive that isn't connected now is shown as installed there, unavailable
+/// (Install would download it all again).
+fn add_owned(games: &mut Vec<Game>, owned: &[achievements::steam_api::Owned], covers: Option<&Path>, unreachable: &std::collections::HashMap<u32, String>) {
     let installed: std::collections::HashSet<String> = games.iter().map(|g| g.id.clone()).collect();
     let mut added = std::collections::HashSet::new();
     for o in owned {
         let game_id = format!("steam:{}", o.app);
         if !installed.contains(&game_id) && !o.name.trim().is_empty() && added.insert(game_id) {
-            games.push(steam::not_installed(o.app, &o.name, covers));
+            let mut game = steam::not_installed(o.app, &o.name, covers);
+            if let Some(drive) = unreachable.get(&o.app) {
+                game.next_step = cerberus_shared::NextStep::Unavailable { reason: disk::not_connected(drive) };
+            }
+            games.push(game);
         }
     }
 }
@@ -3076,6 +3088,12 @@ fn set_tray_games(app: AppHandle, games: Vec<Game>) {
 fn play(app: AppHandle, game: Game, mode: Option<String>, pad: Option<String>) -> Result<(), String> {
     // What a game reading RECOMPLAUNCHER_MODE and _PAD is told: where Play was pressed, and with what.
     recomp::manifest::set_context(mode.as_deref() == Some("bigpicture"), pad.as_deref() == Some("playstation"));
+    // On a drive that isn't connected: the stores are read again (it may be back
+    // now), and the player is told which drive.
+    if let cerberus_shared::NextStep::Unavailable { reason } = &game.next_step {
+        stores_changed();
+        return Err(reason.clone());
+    }
     // Store games go through their own launcher, which handles updates, DRM and
     // overlays; the rest are started, and watched, by us.
     let url = match &game.source {
@@ -4048,6 +4066,8 @@ fn main() {
             if let Some(Err(e)) = data_backup::apply_pending(&data_dir) {
                 eprintln!("restore: {e}");
             }
+            // Keys and tokens saved by earlier versions are sealed to this Windows account.
+            settings::seal_plain_tokens(&data_dir);
             let chosen = settings::load(&data_dir);
             language::apply(chosen.language.as_deref());
             app.manage(LocalLibrary::load(&data_dir));
@@ -4108,15 +4128,24 @@ fn main() {
             let recovering = app.handle().clone();
             std::thread::spawn(move || setup_runner::recover(&recovering));
             let handle = app.handle().clone();
+            // A panic in one round (a bug, a file that breaks a parser) is
+            // that round lost, not the loop: play time keeps being saved.
             std::thread::spawn(move || loop {
                 std::thread::sleep(Duration::from_secs(15));
-                sessions::checkpoint(&handle);
+                let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| sessions::checkpoint(&handle)));
             });
 
+            // Every minute while uploads go through; a cloud folder that keeps
+            // failing (a share offline, OneDrive signed out) is asked less often,
+            // up to every 15 minutes, and again each minute once it answers.
             let cloud = app.handle().clone();
-            std::thread::spawn(move || loop {
-                let _ = recomp::cloud::retry(&cloud.state::<recomp::Folders>());
-                std::thread::sleep(Duration::from_secs(60));
+            std::thread::spawn(move || {
+                let mut wait = Duration::from_secs(60);
+                loop {
+                    let sent = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| recomp::cloud::retry(&cloud.state::<recomp::Folders>())));
+                    wait = if matches!(sent, Ok(Ok(()))) { Duration::from_secs(60) } else { (wait * 2).min(Duration::from_secs(15 * 60)) };
+                    std::thread::sleep(wait);
+                }
             });
 
             // The catalog and the last ROM scan from disk, so the window has them at once.
@@ -4467,7 +4496,7 @@ fn an_owned_steam_game_installed_here_isnt_added_again() {
     let owned = vec![one(1, "Installed"), one(2, "Not here"), one(2, "Not here"), one(3, " ")];
     let mut games = vec![steam::not_installed(1, "Installed", None)];
     games[0].install_dir = r"D:\Steam\common\Installed".into();
-    add_owned(&mut games, &owned, None);
+    add_owned(&mut games, &owned, None, &Default::default());
     let ids: Vec<&str> = games.iter().map(|g| g.id.as_str()).collect();
     assert_eq!(ids, ["steam:1", "steam:2"], "no copy of the installed one, one of a repeated one, none without a name");
 }

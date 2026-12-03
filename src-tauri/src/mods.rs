@@ -261,6 +261,12 @@ pub fn unpack(zip_bytes: &[u8], mods: &Path, mine: &[String]) -> Result<Vec<Stri
         .filter_map(|i| zip.by_index(i).ok().filter(|e| !e.is_dir()).and_then(|e| e.enclosed_name()).and_then(|p| p.file_name().map(|n| n.to_string_lossy().into_owned())))
         .filter(|n| loads_itself(n))
         .collect();
+    // Two files of one name (in different folders of the zip) would land on
+    // each other in the flat mods folder: which one the author meant can't be told.
+    let mut seen = std::collections::HashSet::new();
+    if let Some(twice) = names.iter().find(|n| !seen.insert(n.to_lowercase())) {
+        return Err(tr!("O mod traz dois arquivos chamados {}; nada foi instalado. A página dele explica como instalar.", twice));
+    }
     check_free(mods, &names, mine)?;
     fs::create_dir_all(mods).map_err(|e| e.to_string())?;
     let mut placed = Vec::new();
@@ -276,10 +282,17 @@ pub fn unpack(zip_bytes: &[u8], mods: &Path, mine: &[String]) -> Result<Vec<Stri
         if !loads_itself(&name) {
             continue;
         }
-        let mut bytes = Vec::new();
-        entry.read_to_end(&mut bytes).map_err(|e| e.to_string())?;
+        // Unpacked straight to disk, never more than a mod may be: a small zip
+        // can claim gigabytes once unpacked.
         let temp = mods.join(format!(".{name}.part"));
-        fs::write(&temp, &bytes).map_err(|e| e.to_string())?;
+        let mut out = fs::File::create(&temp).map_err(|e| e.to_string())?;
+        let copied = std::io::copy(&mut (&mut entry).take(MAX_MOD_BYTES + 1), &mut out).map_err(|e| e.to_string());
+        let whole = copied.and_then(|n| if n > MAX_MOD_BYTES { Err(tr!("Esse mod é grande demais para instalar por aqui.").to_string()) } else { out.sync_all().map_err(|e| e.to_string()) });
+        drop(out);
+        if let Err(e) = whole {
+            let _ = fs::remove_file(&temp);
+            return Err(e);
+        }
         fs::rename(&temp, mods.join(&name)).map_err(|e| e.to_string())?;
         placed.push(name);
     }
@@ -294,7 +307,7 @@ pub async fn download(client: &Client, url: &str) -> Result<Vec<u8>, String> {
     if !url.starts_with("https://") {
         return Err(tr!("Endereço de download inválido.").into());
     }
-    let reply = client.get(url).timeout(Duration::from_secs(30 * 60)).send().await.map_err(|_| tr!("Sem conexão com o Thunderstore.").to_string())?;
+    let reply = client.get(url).timeout(Duration::from_secs(6 * 60 * 60)).send().await.map_err(|_| tr!("Sem conexão com o Thunderstore.").to_string())?;
     if !reply.status().is_success() {
         return Err(tr!("O Thunderstore respondeu {}.", reply.status().as_u16()));
     }
@@ -361,6 +374,10 @@ mod tests {
         assert!(mods.join("shared.nrm").exists() && !mods.join("a.nrm").exists());
         // An update may replace its own files.
         assert!(unpack(&zip_of(&[("shared.nrm", "y")]), &mods, &["shared.nrm".into()]).is_ok());
+        // One name in two folders of the zip: neither lands on the other.
+        let twice = unpack(&zip_of(&[("low/tex.rtz", "low"), ("high/TEX.rtz", "high")]), &mods, &[]).unwrap_err();
+        assert!(twice.contains("TEX.rtz"), "{twice}");
+        assert!(!mods.join("tex.rtz").exists());
     }
     use std::io::Write;
 

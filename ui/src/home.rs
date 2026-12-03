@@ -135,7 +135,7 @@ pub fn Home() -> impl IntoView {
         let is_favorite = |g: &Game| g.favorite || library.copies_of(&g.id).iter().any(|id| favorite_ids.contains(id));
         let games: Vec<Game> = everything
             .into_iter()
-            .filter(|g| g.next_step != cerberus_shared::NextStep::Install && !library.is_extra_copy(&g.id))
+            .filter(|g| !matches!(g.next_step, cerberus_shared::NextStep::Install | cerberus_shared::NextStep::Unavailable { .. }) && !library.is_extra_copy(&g.id))
             .collect();
         let recomps = library.recomps.get().and_then(Result::ok).unwrap_or_default();
         let features = features(&games, &recomps);

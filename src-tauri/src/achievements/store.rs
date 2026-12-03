@@ -157,65 +157,71 @@ const MIGRATIONS: &[&str] = &[
 
 impl Store {
 
+    /// Runs `what` in a write transaction that holds the write lock from the
+    /// start (another connection writing meanwhile waits, `busy_timeout`). A
+    /// database still busy after that (a long sync, a slow disk) is tried again
+    /// a few times: what's being kept is never dropped just for that. Every
+    /// write here is an upsert, so running it again changes nothing.
+    fn write(&mut self, what: impl Fn(&rusqlite::Transaction<'_>) -> rusqlite::Result<()>) {
+        for attempt in 0..4u64 {
+            let result = self.0.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate).and_then(|tx| {
+                what(&tx)?;
+                tx.commit()
+            });
+            match result {
+                Ok(()) => return,
+                Err(rusqlite::Error::SqliteFailure(e, _)) if attempt < 3 && matches!(e.code, rusqlite::ErrorCode::DatabaseBusy | rusqlite::ErrorCode::DatabaseLocked) => {
+                    std::thread::sleep(std::time::Duration::from_millis(250 * (attempt + 1)));
+                }
+                Err(e) => {
+                    eprintln!("conquistas: {e}");
+                    return;
+                }
+            }
+        }
+    }
+
     /// Merges games read now: the store's names and art win, progress only grows
     /// (a smaller count read from one place never hides what another showed).
     pub fn keep_games(&mut self, scope: &Scope, games: &[AchievementGame]) {
-        // Immediate: the write lock is taken at the start, so another connection
-        // writing meanwhile waits (busy_timeout) instead of failing halfway.
-        let tx = match self.0.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate) {
-            Ok(tx) => tx,
-            Err(e) => {
-                eprintln!("conquistas: {e}");
-                return;
+        self.write(|tx| {
+            for g in games {
+                let old: Option<AchievementGame> = tx
+                    .query_row("SELECT data FROM games WHERE source=?1 AND account=?2 AND key=?3", params![scope.source.code(), scope.account, g.key], |r| r.get::<_, String>(0))
+                    .optional()
+                    .ok()
+                    .flatten()
+                    .and_then(|t| serde_json::from_str(&t).ok());
+                let merged = match old {
+                    Some(old) => merge(old, g.clone()),
+                    None => g.clone(),
+                };
+                let _ = tx.execute(
+                    "INSERT INTO games(source, account, key, data) VALUES(?1, ?2, ?3, ?4)
+                     ON CONFLICT(source, account, key) DO UPDATE SET data=excluded.data",
+                    params![scope.source.code(), scope.account, g.key, serde_json::to_string(&merged).unwrap_or_default()],
+                );
             }
-        };
-        for g in games {
-            let old: Option<AchievementGame> = tx
-                .query_row("SELECT data FROM games WHERE source=?1 AND account=?2 AND key=?3", params![scope.source.code(), scope.account, g.key], |r| r.get::<_, String>(0))
-                .optional()
-                .ok()
-                .flatten()
-                .and_then(|t| serde_json::from_str(&t).ok());
-            let merged = match old {
-                Some(old) => merge(old, g.clone()),
-                None => g.clone(),
-            };
-            let _ = tx.execute(
-                "INSERT INTO games(source, account, key, data) VALUES(?1, ?2, ?3, ?4)
-                 ON CONFLICT(source, account, key) DO UPDATE SET data=excluded.data",
-                params![scope.source.code(), scope.account, g.key, serde_json::to_string(&merged).unwrap_or_default()],
-            );
-        }
-        if let Err(e) = tx.commit() {
-            eprintln!("conquistas: {e}");
-        }
+            Ok(())
+        });
     }
 
     /// Unlocks seen now; a date already kept stays (the earliest real one wins).
     pub fn keep_unlocks(&mut self, scope: &Scope, game: &str, list: &[Achievement]) {
-        // Immediate: the write lock is taken at the start, so another connection
-        // writing meanwhile waits (busy_timeout) instead of failing halfway.
-        let tx = match self.0.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate) {
-            Ok(tx) => tx,
-            Err(e) => {
-                eprintln!("conquistas: {e}");
-                return;
+        self.write(|tx| {
+            for a in list {
+                let Some(at) = a.unlocked_at else { continue };
+                let _ = tx.execute(
+                    "INSERT INTO unlocks(source, account, game, id, unlocked_at, data) VALUES(?1, ?2, ?3, ?4, ?5, ?6)
+                     ON CONFLICT(source, account, game, id) DO UPDATE SET data=excluded.data,
+                       unlocked_at = CASE WHEN unlocked_at <= 1 THEN excluded.unlocked_at
+                                          WHEN excluded.unlocked_at <= 1 THEN unlocked_at
+                                          ELSE MIN(unlocked_at, excluded.unlocked_at) END",
+                    params![scope.source.code(), scope.account, game, a.id, at as i64, serde_json::to_string(a).unwrap_or_default()],
+                );
             }
-        };
-        for a in list {
-            let Some(at) = a.unlocked_at else { continue };
-            let _ = tx.execute(
-                "INSERT INTO unlocks(source, account, game, id, unlocked_at, data) VALUES(?1, ?2, ?3, ?4, ?5, ?6)
-                 ON CONFLICT(source, account, game, id) DO UPDATE SET data=excluded.data,
-                   unlocked_at = CASE WHEN unlocked_at <= 1 THEN excluded.unlocked_at
-                                      WHEN excluded.unlocked_at <= 1 THEN unlocked_at
-                                      ELSE MIN(unlocked_at, excluded.unlocked_at) END",
-                params![scope.source.code(), scope.account, game, a.id, at as i64, serde_json::to_string(a).unwrap_or_default()],
-            );
-        }
-        if let Err(e) = tx.commit() {
-            eprintln!("conquistas: {e}");
-        }
+            Ok(())
+        });
     }
 
     /// A game's full list, as read when the game had last been played at `played`.
@@ -239,52 +245,45 @@ impl Store {
             return;
         }
         let now = now() as i64;
-        let tx = match self.0.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate) {
-            Ok(tx) => tx,
-            Err(e) => {
-                eprintln!("conquistas: {e}");
-                return;
+        self.write(|tx| {
+            let unlocked: std::collections::HashSet<&str> = list.iter().filter(|a| a.unlocked_at.is_some()).map(|a| a.id.as_str()).collect();
+            let kept: Vec<String> = tx
+                .prepare("SELECT id FROM unlocks WHERE source=?1 AND account=?2 AND game=?3")
+                .and_then(|mut q| q.query_map(params![scope.source.code(), scope.account, game], |r| r.get::<_, String>(0))?.collect())
+                .unwrap_or_default();
+            for id in kept {
+                let _ = if unlocked.contains(id.as_str()) {
+                    tx.execute("UPDATE unlocks SET revoked_at=0 WHERE source=?1 AND account=?2 AND game=?3 AND id=?4", params![scope.source.code(), scope.account, game, id])
+                } else {
+                    tx.execute(
+                        "UPDATE unlocks SET revoked_at=?5 WHERE source=?1 AND account=?2 AND game=?3 AND id=?4 AND revoked_at=0",
+                        params![scope.source.code(), scope.account, game, id, now],
+                    )
+                };
             }
-        };
-        let unlocked: std::collections::HashSet<&str> = list.iter().filter(|a| a.unlocked_at.is_some()).map(|a| a.id.as_str()).collect();
-        let kept: Vec<String> = tx
-            .prepare("SELECT id FROM unlocks WHERE source=?1 AND account=?2 AND game=?3")
-            .and_then(|mut q| q.query_map(params![scope.source.code(), scope.account, game], |r| r.get::<_, String>(0))?.collect())
-            .unwrap_or_default();
-        for id in kept {
-            let _ = if unlocked.contains(id.as_str()) {
-                tx.execute("UPDATE unlocks SET revoked_at=0 WHERE source=?1 AND account=?2 AND game=?3 AND id=?4", params![scope.source.code(), scope.account, game, id])
-            } else {
-                tx.execute(
-                    "UPDATE unlocks SET revoked_at=?5 WHERE source=?1 AND account=?2 AND game=?3 AND id=?4 AND revoked_at=0",
-                    params![scope.source.code(), scope.account, game, id, now],
-                )
-            };
-        }
-        let row: Option<AchievementGame> = tx
-            .query_row("SELECT data FROM games WHERE source=?1 AND account=?2 AND key=?3", params![scope.source.code(), scope.account, game], |r| r.get::<_, String>(0))
-            .optional()
-            .ok()
-            .flatten()
-            .and_then(|t| serde_json::from_str(&t).ok());
-        if let Some(mut g) = row {
-            let before = g.clone();
-            let have = list.iter().filter(|a| a.unlocked_at.is_some());
-            g.total = list.len() as u32;
-            g.unlocked = have.clone().count() as u32;
-            g.hardcore = list.iter().filter(|a| a.hardcore_at.is_some()).count() as u32;
-            g.points = have.map(|a| a.points).sum();
-            g.points_total = g.points_total.max(list.iter().map(|a| a.points).sum());
-            // Unlocks taken back (stats reset): not a platinum anymore; more to get (a DLC): still one.
-            g.completed_at = if g.unlocked < before.unlocked { None } else { first_completion(&before, &g) };
-            let _ = tx.execute(
-                "UPDATE games SET data=?4 WHERE source=?1 AND account=?2 AND key=?3",
-                params![scope.source.code(), scope.account, game, serde_json::to_string(&g).unwrap_or_default()],
-            );
-        }
-        if let Err(e) = tx.commit() {
-            eprintln!("conquistas: {e}");
-        }
+            let row: Option<AchievementGame> = tx
+                .query_row("SELECT data FROM games WHERE source=?1 AND account=?2 AND key=?3", params![scope.source.code(), scope.account, game], |r| r.get::<_, String>(0))
+                .optional()
+                .ok()
+                .flatten()
+                .and_then(|t| serde_json::from_str(&t).ok());
+            if let Some(mut g) = row {
+                let before = g.clone();
+                let have = list.iter().filter(|a| a.unlocked_at.is_some());
+                g.total = list.len() as u32;
+                g.unlocked = have.clone().count() as u32;
+                g.hardcore = list.iter().filter(|a| a.hardcore_at.is_some()).count() as u32;
+                g.points = have.map(|a| a.points).sum();
+                g.points_total = g.points_total.max(list.iter().map(|a| a.points).sum());
+                // Unlocks taken back (stats reset): not a platinum anymore; more to get (a DLC): still one.
+                g.completed_at = if g.unlocked < before.unlocked { None } else { first_completion(&before, &g) };
+                let _ = tx.execute(
+                    "UPDATE games SET data=?4 WHERE source=?1 AND account=?2 AND key=?3",
+                    params![scope.source.code(), scope.account, game, serde_json::to_string(&g).unwrap_or_default()],
+                );
+            }
+            Ok(())
+        });
     }
 
     /// Unlocks the store took back (seen once, not in its list now), the latest first.
@@ -412,25 +411,16 @@ impl Store {
     /// The account's play time per game (seconds, and when last played; 0 when unknown).
     /// Only grows: a smaller answer never takes time away.
     pub fn keep_played(&mut self, scope: &Scope, times: &[(String, u64, u64)]) {
-        // Immediate: the write lock is taken at the start, so another connection
-        // writing meanwhile waits (busy_timeout) instead of failing halfway.
-        let tx = match self.0.transaction_with_behavior(rusqlite::TransactionBehavior::Immediate) {
-            Ok(tx) => tx,
-            Err(e) => {
-                eprintln!("conquistas: {e}");
-                return;
+        self.write(|tx| {
+            for (key, seconds, last) in times {
+                let _ = tx.execute(
+                    "INSERT INTO played(source, account, key, seconds, last) VALUES(?1, ?2, ?3, ?4, ?5)
+                     ON CONFLICT(source, account, key) DO UPDATE SET seconds=MAX(seconds, excluded.seconds), last=MAX(last, excluded.last)",
+                    params![scope.source.code(), scope.account, key, *seconds as i64, *last as i64],
+                );
             }
-        };
-        for (key, seconds, last) in times {
-            let _ = tx.execute(
-                "INSERT INTO played(source, account, key, seconds, last) VALUES(?1, ?2, ?3, ?4, ?5)
-                 ON CONFLICT(source, account, key) DO UPDATE SET seconds=MAX(seconds, excluded.seconds), last=MAX(last, excluded.last)",
-                params![scope.source.code(), scope.account, key, *seconds as i64, *last as i64],
-            );
-        }
-        if let Err(e) = tx.commit() {
-            eprintln!("conquistas: {e}");
-        }
+            Ok(())
+        });
     }
 
     /// Play time per game key, for a store's account.

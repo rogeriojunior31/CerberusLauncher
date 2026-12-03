@@ -93,6 +93,7 @@ pub fn tile(item: Item, key: String, on: impl Fn() -> bool + Copy + Send + Sync 
             }
             match &item {
                 Item::Game(g) if g.next_step == cerberus_shared::NextStep::Install => Some(tr!("Não instalado")),
+                Item::Game(g) if matches!(g.next_step, cerberus_shared::NextStep::Unavailable { .. }) => Some(tr!("Disco desconectado")),
                 Item::Game(g) if g.next_step != cerberus_shared::NextStep::Play => Some(tr!("Configurar")),
                 Item::Entry(e) if e.installed.is_some() => Some(tr!("Instalado")),
                 // Without an emulator ready here: shown, and A says what's missing.
@@ -144,7 +145,7 @@ fn library_games(library: Library) -> Vec<Game> {
 
 /// The games on this PC (Home, updates): not-installed ones have their own tab in the library.
 fn installed_games(library: Library) -> Vec<Game> {
-    library_games(library).into_iter().filter(|g| g.next_step != cerberus_shared::NextStep::Install).collect()
+    library_games(library).into_iter().filter(|g| !matches!(g.next_step, cerberus_shared::NextStep::Install | cerberus_shared::NextStep::Unavailable { .. })).collect()
 }
 
 /// The player's classics, the ones played lately first. Those no emulator here

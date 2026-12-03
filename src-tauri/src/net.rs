@@ -17,13 +17,12 @@ const MOST: Duration = Duration::from_secs(3600);
 /// Reads an answer's body up to `max` bytes, as it arrives: a server that
 /// says nothing about the size (or lies) and never stops can't fill the memory.
 pub async fn read_limited(reply: Response, max: u64) -> Result<Vec<u8>, String> {
-    use futures_util::StreamExt;
     if reply.content_length().is_some_and(|n| n > max) {
         return Err(tr!("A resposta é grande demais.").into());
     }
     let mut body = Vec::new();
     let mut stream = reply.bytes_stream();
-    while let Some(chunk) = stream.next().await {
+    while let Some(chunk) = next_or_stall(&mut stream).await.map_err(|_| tr!("A conexão parou de responder.").to_string())? {
         let chunk = chunk.map_err(|e| e.without_url().to_string())?;
         if body.len() as u64 + chunk.len() as u64 > max {
             return Err(tr!("A resposta é grande demais.").into());
@@ -31,6 +30,39 @@ pub async fn read_limited(reply: Response, max: u64) -> Result<Vec<u8>, String> 
         body.extend_from_slice(&chunk);
     }
     Ok(body)
+}
+
+/// No byte for this long: the connection is stuck (Wi-Fi gone, a proxy, a CDN
+/// that stopped sending), not slow. Downloads have no other limit short of
+/// hours, so without this one a frozen download sits still for that long.
+pub const STALL: Duration = Duration::from_secs(45);
+
+/// A stream's next item, or `Err(Stalled)` when none came for `STALL`.
+pub async fn next_or_stall<S: futures_util::Stream + Unpin>(stream: &mut S) -> Result<Option<S::Item>, Stalled> {
+    use futures_util::StreamExt;
+    tokio::time::timeout(STALL, stream.next()).await.map_err(|_| Stalled)
+}
+
+#[derive(Debug)]
+pub struct Stalled;
+
+/// The host of an `https://` address, when it is a plain host name: letters,
+/// digits, dots and dashes only. Anything a browser could read differently
+/// (`evil.com?.wikipedia.org`, `evil.com\.wikipedia.org`, a user, a port) is refused.
+pub fn https_host(url: &str) -> Option<&str> {
+    let rest = url.strip_prefix("https://")?;
+    let end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+    let host = &rest[..end];
+    let plain = !host.is_empty() && host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-');
+    plain.then_some(host)
+}
+
+/// Whether `url` is `https://` on `domain` or one of its subdomains.
+pub fn https_on(url: &str, domain: &str) -> bool {
+    https_host(url).is_some_and(|host| {
+        let host = host.to_ascii_lowercase();
+        host == domain || host.ends_with(&format!(".{domain}"))
+    })
 }
 
 /// An address over TLS: some stores still hand out `http://` pictures (the
@@ -140,19 +172,35 @@ fn github_limit(reply: &Response) -> Option<Option<Duration>> {
     Some((reset > now).then(|| Duration::from_secs(reset - now)))
 }
 
+/// What a server error rests: the host and the first three parts of the path
+/// (`api.github.com/repos/owner/project`).
+fn resource_of(url: &reqwest::Url) -> String {
+    let path: Vec<&str> = url.path_segments().map(|s| s.filter(|p| !p.is_empty()).take(3).collect()).unwrap_or_default();
+    format!("{}/{}", url.host_str().unwrap_or_default(), path.join("/"))
+}
+
 /// Sends the request unless its site is resting, and notes how the site answered.
 pub async fn send(request: RequestBuilder) -> Result<Response, Failed> {
     let (client, built) = request.build_split();
     // Errors never carry the address: it can hold a key or a token (`?key=`, `access_token=`).
     let request = built.map_err(|e| Failed::Network(e.without_url()))?;
     let host = request.url().host_str().unwrap_or_default().to_string();
-    if let Some(left) = with(|h| h.resting(&host, Instant::now())) {
+    let resource = resource_of(request.url());
+    let resting = with(|h| {
+        let now = Instant::now();
+        h.resting(&host, now).max(h.resting(&resource, now))
+    });
+    if let Some(left) = resting {
         return Err(Failed::Resting(left));
     }
     match client.execute(request).await {
+        // "Too many requests" is about the whole site; a server error is about
+        // what was asked (one repository's releases failing must not stop the
+        // checks of every other recomp on api.github.com).
         Ok(reply) if overloaded(reply.status()) => {
             let asked = retry_after(&reply);
-            with(|h| h.failed(&host, Instant::now(), asked));
+            let key = if reply.status() == StatusCode::TOO_MANY_REQUESTS { &host } else { &resource };
+            with(|h| h.failed(key, Instant::now(), asked));
             Ok(reply)
         }
         Ok(reply) if github_limit(&reply).is_some() => {
@@ -161,7 +209,10 @@ pub async fn send(request: RequestBuilder) -> Result<Response, Failed> {
             Ok(reply)
         }
         Ok(reply) => {
-            with(|h| h.answered(&host));
+            with(|h| {
+                h.answered(&host);
+                h.answered(&resource);
+            });
             Ok(reply)
         }
         Err(e) => {
@@ -177,6 +228,23 @@ pub async fn send(request: RequestBuilder) -> Result<Response, Failed> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_plain_https_host_is_trusted() {
+        assert_eq!(https_host("https://pt.wikipedia.org/wiki/Zelda"), Some("pt.wikipedia.org"));
+        assert!(https_on("https://store.steampowered.com/news/app/1", "steampowered.com"));
+        for tricked in [
+            "https://evil.com?.wikipedia.org/x",
+            "https://evil.com#.wikipedia.org/x",
+            r"https://evil.com\.wikipedia.org/x",
+            "https://user@pt.wikipedia.org/x",
+            "https://pt.wikipedia.org:8443/x",
+            "http://pt.wikipedia.org/x",
+            "https://evilwikipedia.org/x",
+        ] {
+            assert!(!https_on(tricked, "wikipedia.org"), "{tricked}");
+        }
+    }
 
     #[test]
     fn pictures_are_asked_for_over_tls() {
@@ -233,6 +301,21 @@ mod tests {
             Ok(_) => String::new(),
         };
         assert!(!text.contains("SECRET") && !text.contains("TOKEN"), "{text}");
+    }
+
+    #[test]
+    fn a_server_error_rests_only_what_was_asked() {
+        let url = |u: &str| reqwest::Url::parse(u).unwrap();
+        let a = resource_of(&url("https://api.github.com/repos/one/game/releases?per_page=5"));
+        let b = resource_of(&url("https://api.github.com/repos/two/other/releases"));
+        assert_eq!(a, "api.github.com/repos/one/game");
+        assert_ne!(a, b);
+        let mut hosts = Hosts::default();
+        let t = Instant::now();
+        hosts.failed(&a, t, None);
+        assert!(hosts.resting(&a, t).is_some());
+        assert_eq!(hosts.resting(&b, t), None);
+        assert_eq!(hosts.resting("api.github.com", t), None);
     }
 
     #[test]

@@ -2045,5 +2045,15 @@
   "Biblioteca da Epic aberta: nos três pontos de {}, escolha Desinstalar.": "Epic library opened: in the three dots of {}, choose Uninstall.",
   "Nenhum jogo instalado ainda. Os jogos da Steam, Epic e Xbox aparecem aqui sozinhos.": "No games installed yet. Steam, Epic and Xbox games show up here on their own.",
   "Catálogo de recomps desligado. Ligue em Configurações para ver e instalar recomps.": "Recomp catalog turned off. Turn it on in Settings to see and install recomps.",
-  "{} › Fotos": "{} › Screenshots"
+  "{} › Fotos": "{} › Screenshots",
+  "Não foi possível ler a pasta de saves {0}: {1}. Nada foi copiado; feche o que estiver usando os saves e tente de novo.": "Couldn't read the save folder {0}: {1}. Nothing was copied; close whatever is using the saves and try again.",
+  "Não foi possível ler os saves: {}": "Couldn't read the saves: {}",
+  "A conexão parou de responder.": "The connection stopped responding.",
+  "O mod traz dois arquivos chamados {}; nada foi instalado. A página dele explica como instalar.": "The mod has two files named {}; nothing was installed. Its page explains how to install it.",
+  "O jogo já trocou esse arquivo por uma versão própria (uma atualização ou verificação de arquivos); a cópia antiga foi descartada e nada foi mudado.": "The game has already replaced this file with its own version (an update or a file check); the old copy was dropped and nothing was changed.",
+  "O arquivo baixado está corrompido: um item é maior do que diz ({}).": "The downloaded file is damaged: an item is bigger than it says ({}).",
+  "Disco desconectado": "Drive disconnected",
+  "disco desconectado": "drive disconnected",
+  "{} · disco desconectado": "{} · drive disconnected",
+  "Está em {}, que não está conectado agora. Conecte e tente de novo.": "It's on {}, which isn't connected right now. Connect it and try again."
 }

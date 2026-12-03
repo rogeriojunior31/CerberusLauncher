@@ -129,7 +129,13 @@ pub fn matches_pattern(pattern: &str, name: &str) -> bool {
     let pattern = pattern.to_lowercase();
     let name = name.to_lowercase();
     let parts: Vec<&str> = pattern.split('*').collect();
+    if parts.len() < 2 {
+        return pattern == name;
+    }
     let (first, last) = (parts[0], parts[parts.len() - 1]);
+    if name.len() < first.len() + last.len() {
+        return false;
+    }
     if !name.starts_with(first) || !name[first.len()..].ends_with(last) {
         return false;
     }
@@ -144,28 +150,85 @@ pub fn matches_pattern(pattern: &str, name: &str) -> bool {
 }
 
 /// The files a template names, with the folder their paths are relative to.
-fn files_of(template: &str, install: &Path) -> Option<(PathBuf, Vec<PathBuf>)> {
+/// `Ok(None)` for a place this system lacks; a folder that is missing has no
+/// files. Any other failure to read is an error, never "no saves": a backup
+/// before an uninstall must not take an unreadable folder for an empty one.
+fn files_of(template: &str, install: &Path) -> io::Result<Option<(PathBuf, Vec<PathBuf>)>> {
     let Some((folder, pattern)) = split_pattern(template) else {
-        let dir = resolve(template, install)?;
+        let Some(dir) = resolve(template, install) else { return Ok(None) };
         let mut here = Vec::new();
-        walk(&dir, &dir, 0, &mut here);
-        return Some((dir, here));
+        walk(&dir, 0, &mut here)?;
+        return Ok(Some((dir, here)));
     };
-    let dir = resolve(folder, install)?;
-    let entries = fs::read_dir(&dir).ok()?;
-    let mut here: Vec<PathBuf> = entries.flatten().map(|e| e.path()).filter(|p| p.is_file()).collect();
-    here.retain(|p| matches_pattern(pattern, &p.file_name().unwrap_or_default().to_string_lossy()));
+    let Some(dir) = resolve(folder, install) else { return Ok(None) };
+    let mut here = Vec::new();
+    for entry in read_dir_or_empty(&dir)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_file() {
+            continue;
+        }
+        let path = match own_file(&dir, &entry.file_name().to_string_lossy()) {
+            Own::Skip => continue,
+            Own::Recovered(live) => live,
+            Own::Not => entry.path(),
+        };
+        if matches_pattern(pattern, &path.file_name().unwrap_or_default().to_string_lossy()) {
+            here.push(path);
+        }
+    }
     here.sort();
-    Some((dir, here))
+    Ok(Some((dir, here)))
+}
+
+/// A folder's entries; a folder that isn't there has none.
+fn read_dir_or_empty(dir: &Path) -> io::Result<impl Iterator<Item = io::Result<fs::DirEntry>>> {
+    match fs::read_dir(dir) {
+        Ok(entries) => Ok(Some(entries).into_iter().flatten()),
+        Err(e) if e.kind() == io::ErrorKind::NotFound => Ok(None.into_iter().flatten()),
+        Err(e) => Err(e),
+    }
+}
+
+const SET_ASIDE: &str = ".cerberus-before-";
+
+enum Own {
+    /// A file of the player's.
+    Not,
+    /// Cerberus's own: never copied.
+    Skip,
+    /// A save set aside by a restore that never finished, back under its name.
+    Recovered(PathBuf),
+}
+
+/// Cerberus's own files in a save folder. A save a restore set aside
+/// (`.slot.sav.cerberus-before-0`) and never put back, because the app or the
+/// PC stopped halfway, goes back to its name when that name is free; otherwise
+/// the restore had placed the new file (a copy "Antes de restaurar" holds the
+/// old one) and the set-aside copy goes.
+fn own_file(dir: &Path, name: &str) -> Own {
+    if let Some((original, _)) = name.strip_prefix('.').and_then(|n| n.rsplit_once(SET_ASIDE)) {
+        let (aside, live) = (dir.join(name), dir.join(original));
+        if original.is_empty() {
+            return Own::Skip;
+        }
+        if !live.exists() {
+            return if fs::rename(&aside, &live).is_ok() { Own::Recovered(live) } else { Own::Skip };
+        }
+        let _ = fs::remove_file(&aside);
+        return Own::Skip;
+    }
+    if name.starts_with(".cerberus-") && name.ends_with(".tmp") { Own::Skip } else { Own::Not }
 }
 
 /// The files to copy, and whether a guess at the game's folder was too big to
 /// tell its saves apart (then nothing of it is in the list).
-fn collect_checked(templates: &[String], install: &Path) -> (Vec<Found>, bool) {
+fn collect_checked(templates: &[String], install: &Path) -> Result<(Vec<Found>, bool), String> {
     let mut found = Vec::new();
     let mut unsure = false;
     for (place, template) in templates.iter().enumerate() {
-        let Some((dir, mut here)) = files_of(template, install) else {
+        let here = files_of(template, install)
+            .map_err(|e| tr!("Não foi possível ler a pasta de saves {0}: {1}. Nada foi copiado; feche o que estiver usando os saves e tente de novo.", template, e))?;
+        let Some((dir, mut here)) = here else {
             continue;
         };
         let whole_game_folder = template == "{install}";
@@ -186,43 +249,60 @@ fn collect_checked(templates: &[String], install: &Path) -> (Vec<Found>, bool) {
             found.push(Found { place, relative: relative.to_path_buf(), absolute: absolute.clone() });
         }
     }
-    (found, unsure)
+    Ok((found, unsure))
 }
 
+#[cfg(test)]
 fn collect(templates: &[String], install: &Path) -> Vec<Found> {
-    collect_checked(templates, install).0
+    collect_checked(templates, install).unwrap().0
 }
 
-fn walk(root: &Path, dir: &Path, depth: usize, out: &mut Vec<PathBuf>) {
+/// The save files under `dir`. Links and junctions are not followed: one to
+/// another drive would copy what isn't the game's, or the same files twice.
+fn walk(dir: &Path, depth: usize, out: &mut Vec<PathBuf>) -> io::Result<()> {
     if depth > 8 {
-        return;
+        return Ok(());
     }
-    let Ok(entries) = fs::read_dir(dir) else {
-        return;
-    };
-    let mut paths: Vec<PathBuf> = entries.flatten().map(|e| e.path()).collect();
-    paths.sort();
-    for path in paths {
+    let mut entries = read_dir_or_empty(dir)?.collect::<io::Result<Vec<_>>>()?;
+    entries.sort_by_key(fs::DirEntry::path);
+    for entry in entries {
+        let path = match own_file(dir, &entry.file_name().to_string_lossy()) {
+            Own::Skip => continue,
+            Own::Recovered(live) => live,
+            Own::Not => entry.path(),
+        };
         let name = path.file_name().unwrap_or_default().to_string_lossy().to_lowercase();
-        if path.is_dir() {
+        let kind = entry.file_type()?;
+        if kind.is_symlink() {
+            continue;
+        }
+        if kind.is_dir() {
             if !NOT_SAVE_DIRS.contains(&name.as_str()) {
-                walk(root, &path, depth + 1, out);
+                walk(&path, depth + 1, out)?;
             }
             continue;
         }
         let ext = path.extension().unwrap_or_default().to_string_lossy().to_lowercase();
-        let size = fs::metadata(&path).map(|m| m.len()).unwrap_or(u64::MAX);
-        if NOT_SAVES.contains(&ext.as_str()) || size > MAX_FILE || CONSOLE_FILES.contains(&name.as_str()) {
+        if NOT_SAVES.contains(&ext.as_str()) || CONSOLE_FILES.contains(&name.as_str()) {
+            continue;
+        }
+        let size = match fs::metadata(&path) {
+            Ok(meta) => meta.len(),
+            Err(e) if e.kind() == io::ErrorKind::NotFound => continue,
+            Err(e) => return Err(e),
+        };
+        if size > MAX_FILE {
             continue;
         }
         out.push(path);
     }
+    Ok(())
 }
 
 /// Copies the saves into `backups`. `Ok(None)` when there is nothing to copy or
 /// nothing changed since the newest copy.
 pub fn backup(backups: &Path, templates: &[String], install: &Path, reason: &str, cloud: Option<&Path>) -> Result<Option<Backup>, String> {
-    let (found, unsure) = collect_checked(templates, install);
+    let (found, unsure) = collect_checked(templates, install)?;
     // "Nothing to copy" must mean that: before an uninstall or an update, a
     // folder whose saves can't be told apart stops it instead of losing them.
     if found.is_empty() && unsure {
@@ -335,13 +415,15 @@ fn describe(path: &Path) -> Option<Backup> {
     Some(Backup { name, created: manifest.created, reason: manifest.reason, files: manifest.files, bytes: manifest.bytes, in_cloud: None, waiting: false, damaged: false })
 }
 
-/// The fingerprint a backup made now would have; `None` when there are no saves yet.
-pub fn current_fingerprint(templates: &[String], install: &Path) -> Option<String> {
-    let found = collect(templates, install);
+/// The fingerprint a backup made now would have; `None` when there are no saves
+/// yet. A folder that can't be read is an error: taken for "no saves", the
+/// cloud's copy would be brought down over the player's.
+pub fn current_fingerprint(templates: &[String], install: &Path) -> Result<Option<String>, String> {
+    let (found, _) = collect_checked(templates, install)?;
     if found.is_empty() {
-        return None;
+        return Ok(None);
     }
-    fingerprint(&found).ok()
+    fingerprint(&found).map(Some).map_err(|e| tr!("Não foi possível ler os saves: {}", e))
 }
 
 /// The newest backup in `dir`, with the fingerprint of the saves it holds.
@@ -509,6 +591,8 @@ pub(crate) fn restore_open(mut zip: zip::ZipArchive<fs::File>, install: &Path, a
     if allowed_places.is_some_and(|places| manifest.places.iter().any(|p| !places.contains(p))) {
         return Err(tr!("As pastas do backup na nuvem diferem das pastas de saves deste jogo.").into());
     }
+    // What's there now, in the places a restore may make match the backup exactly.
+    let replaceable: Vec<PathBuf> = manifest.places.iter().filter(|t| replaceable(t, install)).filter_map(|t| files_of(t, install).ok().flatten()).flat_map(|(_, files)| files).collect();
     let mut staged = Vec::new();
     for index in 0..zip.len() {
         let mut entry = zip.by_index(index).map_err(|e| e.to_string())?;
@@ -528,8 +612,43 @@ pub(crate) fn restore_open(mut zip: zip::ZipArchive<fs::File>, install: &Path, a
     }
     // Finish reading and checking every ZIP entry before replacing the first live save.
     let written = staged.len() as u32;
+    let restored: std::collections::HashSet<PathBuf> = staged.iter().map(|(_, target)| target.clone()).collect();
     swap_all(staged)?;
+    // The saves become the backup's, not a mix: a slot made after the backup
+    // goes (the copy made before restoring holds it). Best effort: a file that
+    // can't go stays, as with a merge.
+    if written > 0 {
+        for extra in replaceable.iter().filter(|f| !restored.contains(*f)) {
+            let _ = fs::remove_file(extra);
+        }
+    }
     Ok(written)
+}
+
+/// Whether a restore may remove the files of a place that the backup doesn't
+/// have. Only a folder or a pattern named for the saves: never the whole game
+/// folder (the guess) or the recomp's whole data folder, and never a folder
+/// with programs in it, where a file "not in the backup" may be the game's own.
+fn replaceable(template: &str, install: &Path) -> bool {
+    if matches!(template, "{install}" | "{data}") {
+        return false;
+    }
+    let folder = split_pattern(template).map_or(template, |(folder, _)| folder);
+    let Some(dir) = resolve(folder, install) else { return false };
+    let programs = ["exe", "dll", "so", "dylib", "msi", "appimage"];
+    let mut stack = vec![(dir, 0)];
+    while let Some((dir, depth)) = stack.pop() {
+        let Ok(entries) = fs::read_dir(&dir) else { continue };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            match entry.file_type() {
+                Ok(kind) if kind.is_dir() && depth < 8 => stack.push((path, depth + 1)),
+                Ok(kind) if kind.is_file() && path.extension().is_some_and(|e| programs.contains(&e.to_string_lossy().to_lowercase().as_str())) => return false,
+                _ => {}
+            }
+        }
+    }
+    true
 }
 
 /// Puts every staged file in place, or none: each live save is set aside
@@ -736,6 +855,32 @@ mod tests {
         assert_eq!(fs::read_to_string(install.join("Save/file1.sav")).unwrap(), "progress");
     }
 
+    #[test]
+    fn a_restore_replaces_the_saves_but_never_the_games_files() {
+        let dir = tempfile::tempdir().unwrap();
+        let install = dir.path().join("game");
+        let backups = dir.path().join("backups");
+        write(&install.join("Save/slot1.sav"), "old");
+        write(&install.join("slot.cfg"), "guess");
+        let made = backup(&backups, &install_saves(), &install, "Manual", None).unwrap().unwrap();
+        let guessed = backup(&backups, &places(&[]), &install, "Manual", None).unwrap().unwrap();
+        // Played since: a new slot, in the saves folder and beside the game.
+        write(&install.join("Save/slot2.sav"), "newer");
+        write(&install.join("extra.cfg"), "newer");
+        restore(&backups, &made.name, &install).unwrap();
+        assert!(!install.join("Save/slot2.sav").exists(), "the saves folder is as in the backup");
+        assert_eq!(fs::read_to_string(install.join("Save/slot1.sav")).unwrap(), "old");
+        // The guess at the whole game folder only puts files back.
+        restore(&backups, &guessed.name, &install).unwrap();
+        assert!(install.join("extra.cfg").exists());
+
+        // A saves folder with a program in it: nothing is taken out either.
+        write(&install.join("Save/helper.dll"), "program");
+        write(&install.join("Save/slot3.sav"), "newer");
+        restore(&backups, &made.name, &install).unwrap();
+        assert!(install.join("Save/slot3.sav").exists() && install.join("Save/helper.dll").exists());
+    }
+
     #[cfg(windows)]
     #[test]
     fn a_save_held_by_another_program_leaves_every_save_as_it_was() {
@@ -875,6 +1020,60 @@ mod tests {
         assert!(matches_pattern("a*b*c", "a-x-b-y-c"));
         assert!(!matches_pattern("controllerPak*.sav", "controllerPak_header.sav.bak"));
         assert!(!matches_pattern("a*b*c", "a-c-b"));
+    }
+
+    #[test]
+    fn an_unreadable_save_folder_is_an_error_never_nothing_to_copy() {
+        let dir = tempfile::tempdir().unwrap();
+        let install = dir.path().join("game");
+        // "Save" is there but can't be listed (here a file in its place; on a
+        // real PC, a folder the player has no access to, or a drive gone offline).
+        write(&install.join("Save"), "not a folder");
+        let error = backup(&dir.path().join("backups"), &install_saves(), &install, "Antes de desinstalar", None).unwrap_err();
+        assert!(error.contains("Save"), "{error}");
+        assert!(current_fingerprint(&install_saves(), &install).is_err(), "never taken for 'no saves here'");
+        // A folder that simply doesn't exist yet still means "nothing to copy".
+        assert_eq!(current_fingerprint(&["{install}/Other".to_string()], &install), Ok(None));
+    }
+
+    #[test]
+    fn a_save_set_aside_by_an_interrupted_restore_comes_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let install = dir.path().join("game");
+        let save = install.join("Save");
+        // Stopped after setting slot 1 aside, before the new copy took its name.
+        write(&save.join(".slot1.sav.cerberus-before-0"), "progress");
+        // Stopped after slot 2 was replaced, before the old copy was removed.
+        write(&save.join("slot2.sav"), "restored");
+        write(&save.join(".slot2.sav.cerberus-before-1"), "old");
+        write(&save.join(".cerberus-abc.tmp"), "half");
+        let names: Vec<_> = collect(&install_saves(), &install).iter().map(|f| f.relative.to_string_lossy().into_owned()).collect();
+        assert_eq!(names, vec!["slot1.sav", "slot2.sav"]);
+        assert_eq!(fs::read_to_string(save.join("slot1.sav")).unwrap(), "progress");
+        assert!(!save.join(".slot2.sav.cerberus-before-1").exists());
+    }
+
+    #[test]
+    fn a_pattern_without_a_star_matches_only_its_name() {
+        assert!(matches_pattern("slot.sav", "SLOT.sav"));
+        assert!(!matches_pattern("slot.sav", "slot.sav2"));
+        assert!(!matches_pattern("ab*ba", "aba"), "the ends never overlap");
+    }
+
+    #[cfg(windows)]
+    #[test]
+    fn links_inside_a_save_folder_are_not_followed() {
+        let dir = tempfile::tempdir().unwrap();
+        let install = dir.path().join("game");
+        let elsewhere = dir.path().join("elsewhere");
+        write(&elsewhere.join("big.sav"), "not this game's");
+        write(&install.join("Save/slot.sav"), "save");
+        // Needs Developer Mode or admin; without it there's nothing to check.
+        if std::os::windows::fs::symlink_dir(&elsewhere, install.join("Save/link")).is_err() {
+            return;
+        }
+        let names: Vec<_> = collect(&install_saves(), &install).iter().map(|f| f.relative.to_string_lossy().into_owned()).collect();
+        assert_eq!(names, vec!["slot.sav"]);
     }
 
     #[test]

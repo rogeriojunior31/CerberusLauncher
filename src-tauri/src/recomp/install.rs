@@ -9,7 +9,6 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use futures_util::StreamExt;
 use reqwest::{Client, StatusCode, header};
 use sha2::{Digest, Sha256};
 use tokio::io::AsyncWriteExt;
@@ -115,7 +114,14 @@ pub async fn download_with(
     let mut tries = 0;
     loop {
         tries += 1;
-        match fetch_into(client, asset, options, &part, &mut hash, &mut done, &mut total, cancel, &report).await {
+        let before = done;
+        let result = fetch_into(client, asset, options, &part, &mut hash, &mut done, &mut total, cancel, &report).await;
+        // A long download on a shaky connection may stop many times: only
+        // failures in a row, with nothing gained between them, use up the tries.
+        if done > before {
+            tries = 1;
+        }
+        match result {
             Ok(()) => break,
             Err(Stop::Cancelled) if cancel.keep.load(Ordering::Relaxed) => return Err(PAUSED.into()),
             Err(Stop::Cancelled) => {
@@ -303,7 +309,8 @@ async fn fetch_into(
 
     let mut stream = reply.bytes_stream();
     let mut pace = super::throttle::Pace::default();
-    while let Some(chunk) = until_cancelled(stream.next(), cancel).await? {
+    // A connection that stops sending without closing is retried (from where it stopped), not waited on for hours.
+    while let Some(chunk) = until_cancelled(crate::net::next_or_stall(&mut stream), cancel).await?.map_err(|_| dropped())? {
         let chunk = chunk.map_err(|_| dropped())?;
         if response_end > 0 && chunk.len() as u64 > response_end.saturating_sub(*done) {
             return Err(Stop::Fatal(tr!("A resposta excede o tamanho anunciado pela release.").into()));
@@ -394,6 +401,12 @@ pub(super) fn unzip(file: &Path, to: &Path) -> Result<(), String> {
     let broken = |e: zip::result::ZipError| tr!("O arquivo baixado está corrompido: {}", e);
     let reader = fs::File::open(file).map_err(|e| e.to_string())?;
     let mut archive = zip::ZipArchive::new(reader).map_err(broken)?;
+    // Every name checked first, as for 7z: nothing is written from an archive
+    // with one bad name (`..`, a drive, CON, `file:stream`).
+    let names: Vec<String> = archive.file_names().map(str::to_string).collect();
+    if let Some(bad) = names.iter().find(|n| !crate::disk::safe_path(n.trim_end_matches(['/', '\\']))) {
+        return Err(tr!("O arquivo baixado tem um caminho inseguro ({}); nada foi extraído.", bad));
+    }
     if let Some(size) = archive.decompressed_size() {
         crate::disk::require(to, u64::try_from(size).unwrap_or(u64::MAX))?;
     }
@@ -403,6 +416,9 @@ pub(super) fn unzip(file: &Path, to: &Path) -> Result<(), String> {
         let Some(relative) = entry.enclosed_name() else {
             return Err(tr!("O arquivo tem um caminho inseguro: {}", entry.name()));
         };
+        // The sizes above came from the archive's own header: an entry never
+        // unpacks to more than it declared, so the disk check holds.
+        let declared = entry.size();
         let path = to.join(relative);
         if entry.is_dir() {
             fs::create_dir_all(&path).map_err(|e| e.to_string())?;
@@ -412,7 +428,12 @@ pub(super) fn unzip(file: &Path, to: &Path) -> Result<(), String> {
             fs::create_dir_all(parent).map_err(|e| e.to_string())?;
         }
         let mut out = fs::File::create(&path).map_err(|e| e.to_string())?;
-        io::copy(&mut entry, &mut out).map_err(|e| e.to_string())?;
+        let written = io::copy(&mut (&mut entry).take(declared.saturating_add(1)), &mut out).map_err(|e| e.to_string())?;
+        if written > declared {
+            drop(out);
+            let _ = fs::remove_file(&path);
+            return Err(tr!("O arquivo baixado está corrompido: um item é maior do que diz ({}).", entry.name()));
+        }
         #[cfg(unix)]
         if let Some(mode) = entry.unix_mode() {
             use std::os::unix::fs::PermissionsExt;
@@ -929,6 +950,19 @@ pub(super) mod tests {
         let error = unpack_over(&archive, &dir.join("staging"), &installed, &portable("Game.exe")).unwrap_err();
         assert!(error.contains("inseguro"), "{error}");
         assert!(!dir.join("escape.txt").exists() && !dir.join("staging").join("..").join("escape.txt").exists());
+    }
+
+    #[test]
+    fn a_zip_with_a_device_or_stream_name_writes_nothing() {
+        for bad in ["Game/CON", "Game/save.dat:hidden", "Game/trailing."] {
+            let dir = tempfile::tempdir().unwrap();
+            let zip = dir.path().join("evil.zip");
+            make_zip(&zip, &[("Game/ok.txt", "x"), (bad, "x")]);
+            let to = dir.path().join("out");
+            let error = unzip(&zip, &to).unwrap_err();
+            assert!(error.contains("inseguro"), "{bad}: {error}");
+            assert!(!to.join("Game/ok.txt").exists(), "{bad}: checked before anything is written");
+        }
     }
 
     #[test]

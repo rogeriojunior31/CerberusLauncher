@@ -53,7 +53,12 @@ fn plain_name(name: &str) -> bool {
 
 /// Writes the copy to `out`; returns how many files went in.
 pub fn export(data: &Path, out: &Path) -> Result<usize, String> {
-    let file = fs::File::create(out).map_err(|e| tr!("Não foi possível criar a cópia: {}", e))?;
+    // Written beside it and given its name only when whole: a cut (a full
+    // disk, a USB drive pulled) never leaves a half copy that looks good.
+    let folder = out.parent().filter(|p| !p.as_os_str().is_empty()).unwrap_or(Path::new("."));
+    let temp = tempfile::Builder::new().prefix(".cerberus-").suffix(".tmp").tempfile_in(folder)
+        .map_err(|e| tr!("Não foi possível criar a cópia: {}", e))?;
+    let file = temp.as_file().try_clone().map_err(|e| tr!("Não foi possível criar a cópia: {}", e))?;
     let mut zip = zip::ZipWriter::new(file);
     let options = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
     let mut count = 0;
@@ -97,7 +102,8 @@ pub fn export(data: &Path, out: &Path) -> Result<usize, String> {
         }
         let _ = fs::remove_file(&copy);
     }
-    zip.finish().map_err(|e| e.to_string())?;
+    zip.finish().map_err(|e| e.to_string())?.sync_all().map_err(|e| e.to_string())?;
+    temp.persist(out).map_err(|e| tr!("Não foi possível criar a cópia: {}", e.error))?;
     // The mark doesn't count as one of the player's files.
     Ok(count - 1)
 }
