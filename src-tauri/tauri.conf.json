@@ -51,14 +51,14 @@
       "webviewInstallMode": { "type": "embedBootstrapper" },
       "nsis": {
         "installMode": "currentUser",
-        "languages": ["English", "PortugueseBR"],
+        "languages": ["English", "PortugueseBR", "Spanish"],
         "displayLanguageSelector": false,
         "installerIcon": "icons/icon.ico",
         "headerImage": "installer/header.bmp",
         "sidebarImage": "installer/sidebar.bmp",
         "startMenuFolder": "Cerberus Launcher",
         "installerHooks": "installer/hooks.nsh",
-        "customLanguageFiles": { "English": "installer/English.nsh", "PortugueseBR": "installer/PortugueseBR.nsh" }
+        "customLanguageFiles": { "English": "installer/English.nsh", "PortugueseBR": "installer/PortugueseBR.nsh", "Spanish": "installer/Spanish.nsh" }
       }
     }
   }

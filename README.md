@@ -13,7 +13,7 @@
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows)
 ![Built with Rust](https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%20%2B%20Leptos-orange?logo=rust)
 
-**English** · [Português (Brasil)](README.pt-BR.md)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
 [Download](https://github.com/rogeriojunior31/CerberusLauncher/releases/latest) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
@@ -36,7 +36,7 @@ Cerberus is a free, open-source game launcher for Windows, written entirely in R
 > Every recomp and every classic needs a copy of the game that you own. Hydra sources you add may offer HTTP(S) downloads, fetched only when you ask. Use only sources you trust.
 
 > [!NOTE]
-> Cerberus speaks **English** and **Brazilian Portuguese**. It follows your Windows language, and you can pick one in **Settings → Appearance → Language**. More languages are on the way.
+> Cerberus speaks **English**, **Brazilian Portuguese** and **Spanish**. It follows your Windows language, and you can pick one in the first-run setup or in **Settings → Appearance → Language**.
 
 ## Features
 
@@ -66,7 +66,7 @@ Cerberus is a free, open-source game launcher for Windows, written entirely in R
 - **Multi-disc classics:** games on several discs show up as one game, and you swap discs from RetroArch's menu.
 - **Windows integration:** tray icon, start with Windows, notifications you choose one by one, and only one copy of Cerberus running at a time.
 - **Controllers:** **Settings → Controllers** lists the connected controllers (Xbox, PlayStation, Nintendo) and lets you test every button.
-- **Languages:** English and Brazilian Portuguese, following Windows or picked in the settings. The installer speaks both too.
+- **Languages:** English, Brazilian Portuguese and Spanish, following Windows or picked in the settings. The installer speaks all three too.
 
 ## Download and install
 
@@ -90,7 +90,7 @@ The first time Cerberus opens, a short setup guide asks a few questions. You can
 
 <img src="docs/screenshots/first-run.jpg" alt="First-run setup" width="700" />
 
-1. **Language:** automatic (follows Windows), Português (Brasil) or English.
+1. **Language:** automatic (follows Windows), Português (Brasil), English or Español.
 2. **How you play:** at a desk, or on a TV. If you pick TV, Cerberus starts straight in Big Picture Mode.
 3. **Your ROM folders:** Cerberus scans them and shows which of your games already have a recomp.
 4. **Where recomps are installed,** with the free space on each drive.

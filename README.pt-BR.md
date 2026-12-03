@@ -13,7 +13,7 @@
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows)
 ![Feito em Rust](https://img.shields.io/badge/feito%20em-Rust%20%2B%20Tauri%20%2B%20Leptos-orange?logo=rust)
 
-[English](README.md) · **Português (Brasil)**
+[English](README.md) · **Português (Brasil)** · [Español](README.es.md)
 
 [Baixar](https://github.com/rogeriojunior31/CerberusLauncher/releases/latest) · [Documentação](docs/README.md) · [Novidades](CHANGELOG.md) · [Contribuindo](CONTRIBUTING.pt-BR.md)
 
@@ -66,7 +66,7 @@ O Cerberus é um launcher de jogos para Windows, gratuito, de código aberto e f
 - **Clássicos com vários discos** aparecem como um jogo só. A troca de disco fica no menu do RetroArch.
 - **Integração com o Windows:** ícone na bandeja, abrir com o Windows, avisos que você escolhe um por um e uma janela só, mesmo se você abrir de novo.
 - **Controles:** **Configurações → Controles** mostra os controles conectados (Xbox, PlayStation, Nintendo) e testa cada botão.
-- **Idiomas:** português do Brasil e inglês. Segue o idioma do Windows, ou você escolhe em **Configurações → Aparência → Idioma**. O instalador também fala os dois.
+- **Idiomas:** português do Brasil, inglês e espanhol. Segue o idioma do Windows, ou você escolhe na configuração inicial ou em **Configurações → Aparência → Idioma**. O instalador também fala os três.
 
 ## Baixar e instalar
 
@@ -91,7 +91,7 @@ Na primeira vez, uma configuração rápida pergunta algumas coisas. Tudo pode s
 
 <img src="docs/screenshots/first-run.jpg" alt="Configuração inicial" width="700" />
 
-1. **Idioma:** automático (segue o Windows), Português (Brasil) ou English.
+1. **Idioma:** automático (segue o Windows), Português (Brasil), English ou Español.
 2. **Como você joga:** na mesa ou na TV. Quem escolhe TV abre direto no Big Picture Mode.
 3. **Suas pastas de ROMs:** o Cerberus procura nelas e mostra quais dos seus jogos já têm recomp.
 4. **Onde instalar os recomps**, com o espaço livre de cada disco.
