@@ -29,7 +29,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 8467
+    "stars": 8469
   },
   {
     "id": "s2arm",
@@ -61,7 +61,7 @@
       }
     },
     "size_text": "289 MB",
-    "stars": 4233
+    "stars": 4285
   },
   {
     "id": "xbox2windows",
@@ -93,7 +93,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 2091
+    "stars": 2095
   },
   {
     "id": "kartpad",
@@ -125,7 +125,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 777
+    "stars": 778
   },
   {
     "id": "ps3recomp",
@@ -204,38 +204,6 @@
     "stars": 701
   },
   {
-    "id": "leonida",
-    "title": "leonida",
-    "name": "leonida",
-    "repo": "ProjectLeonidaL/leonida",
-    "about": "Continuation of Project Leonida, aiming to bring GTA VI from Xbox to PC through static recompilation.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "build-858",
-    "released": "2026-12-01",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "leonida-windows-x64.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "leonida-windows-x64.zip",
-        "sha256": "e423e6f91679d3ef85d48dc1816adc1d064a410514fafde64697f68bcb4b7c9d"
-      }
-    },
-    "size_text": "5 MB",
-    "stars": 664
-  },
-  {
     "id": "fefw-recomp",
     "title": "fefw-recomp",
     "name": "fefw recomp",
@@ -250,8 +218,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.6.0",
-    "released": "2026-11-30",
+    "tag": "v0.6.1",
+    "released": "2026-12-03",
     "systems": [
       "windows",
       "linux"
@@ -262,16 +230,16 @@
     },
     "files": {
       "windows": {
-        "name": "fefw-recomp-0.6.0-win64.zip",
-        "sha256": "c0f3241c247e2cc6691e95b4b99429f79d395a48fc5784cf69ec8758e9ecd4b2"
+        "name": "fefw-recomp-0.6.1-win64.zip",
+        "sha256": "e3f25e892bd3dd820e2c696d32274cb6890c4020c02f1c10064dd652bce2d6bd"
       },
       "linux": {
-        "name": "fefw-recomp-0.6.0-linux-x64.tar.gz",
-        "sha256": "37d1f12ae0d1eecb1932bc9554f04b5fe99b2d8deaff9e3209773e4bedc5fb37"
+        "name": "fefw-recomp-0.6.1-linux-x64.tar.gz",
+        "sha256": "4861eb6b5410da8d2dca7abeb2d5031b6afdfd671ca3c14f26a59abb7b72f6f7"
       }
     },
     "size_text": "159 MB",
-    "stars": 573
+    "stars": 583
   },
   {
     "id": "gb-recompiled",
@@ -326,8 +294,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.14",
-    "released": "2026-11-27",
+    "tag": "v0.1.15",
+    "released": "2026-12-02",
     "systems": [
       "windows",
       "linux"
@@ -338,16 +306,16 @@
     },
     "files": {
       "windows": {
-        "name": "XC2-Setup-0.1.14-windows.zip",
-        "sha256": "14f022bebca44f7bd0321ec3946ac445198c49888d7628ceb0c430420e478407"
+        "name": "XC2-Setup-0.1.15-windows.zip",
+        "sha256": "2447234a6887f8cc2f6c8a13cee6d91e6376f37827ebe8aa694c6196ce357387"
       },
       "linux": {
-        "name": "XC2-Setup-0.1.14-linux.AppImage",
-        "sha256": "b622d06f19f0dd78f5f7743b81b58a1d10ff48c61ecb6ba00588a2a15e0d0d95"
+        "name": "XC2-Setup-0.1.15-linux.AppImage",
+        "sha256": "8d513fb2dfd185a191394a151e5f86600e0421214d0ed132e11172418de784c1"
       }
     },
     "size_text": "183 MB",
-    "stars": 426
+    "stars": 429
   },
   {
     "id": "recompstore",
@@ -379,7 +347,7 @@
       }
     },
     "size_text": "25 MB",
-    "stars": 425
+    "stars": 428
   },
   {
     "id": "nfsu2recomp",
@@ -396,8 +364,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.7-2026.11.30",
-    "released": "2026-11-30",
+    "tag": "v2.8-2026.12.02",
+    "released": "2026-12-02",
     "systems": [
       "windows"
     ],
@@ -407,11 +375,11 @@
     "files": {
       "windows": {
         "name": "NFSU2.zip",
-        "sha256": "5a55892aa2d08fc3b4103463ad648a9329a8cfea4b2ab5f202f8c0acecaff659"
+        "sha256": "3b91fc6c66828f956ef91bf23099c8f6dd5212e0b1ba11ff7b06e8c004ee0362"
       }
     },
     "size_text": "95 MB",
-    "stars": 354
+    "stars": 361
   },
   {
     "id": "mk8-online",
@@ -428,28 +396,28 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.6.4",
-    "released": "2026-12-01",
+    "tag": "v0.6.5",
+    "released": "2026-12-02",
     "systems": [
       "windows",
       "linux"
     ],
     "assets": {
-      "windows": "MK8-online-*-portable.zip",
+      "windows": "MK8-online-*-windows-x64-portable.zip",
       "linux": "MK8-online-*-linux-x86_64.AppImage"
     },
     "files": {
       "windows": {
-        "name": "MK8-online-0.6.4-portable.zip",
-        "sha256": "40669398b2ab773a7ca7a40da278fcd02c09b86f0a710bea81a18ab91637752f"
+        "name": "MK8-online-0.6.5-windows-x64-portable.zip",
+        "sha256": "00a4a511e407cfa166b44b5f1a9c72dae1e7175bf840e5e5fd04366eebd751a5"
       },
       "linux": {
-        "name": "MK8-online-0.6.4-linux-x86_64.AppImage",
-        "sha256": "167b811f56fceb1269bf510dd2df010849e5a3f61850b76404c114b0ca1ef39c"
+        "name": "MK8-online-0.6.5-linux-x86_64.AppImage",
+        "sha256": "37f4f1573711c35560d1be6ecb38add6e827fe6ad18157ee617e55f463b402cb"
       }
     },
     "size_text": "50 MB",
-    "stars": 334
+    "stars": 342
   },
   {
     "id": "decomp-buddy",
@@ -466,8 +434,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.36.1",
-    "released": "2026-12-01",
+    "tag": "v0.37.1",
+    "released": "2026-12-02",
     "systems": [
       "windows",
       "linux",
@@ -480,20 +448,20 @@
     },
     "files": {
       "windows": {
-        "name": "Decomp.Buddy.0.36.1.Portable.exe",
-        "sha256": "9f2718541addc98e5eea72cfb9c7397be2032bd94f5da02e5eb970c31210c0b1"
+        "name": "Decomp.Buddy.0.37.1.Portable.exe",
+        "sha256": "4d55f5a00232fe02b3d3fd848551bb8bc7a6ff1bca0a8fe5a90d4717f6495801"
       },
       "linux": {
-        "name": "Decomp.Buddy-0.36.1.AppImage",
-        "sha256": "071f71d44b2668ff38614804c7225744a1ddcc7858f30728598f98637f1b2fba"
+        "name": "Decomp.Buddy-0.37.1.AppImage",
+        "sha256": "7765c3b5258f43c16116c922ce3b0b6156fc1874edbd9658a57d465d4ac07f15"
       },
       "macos": {
-        "name": "Decomp.Buddy-0.36.1-x64-mac.zip",
-        "sha256": "d7a608122ac2081463397dc0a035acc01df3e2b35cda5d396921c5243ed67c89"
+        "name": "Decomp.Buddy-0.37.1-x64-mac.zip",
+        "sha256": "02361b6d0493df8ac2865a68590c88df808f3a395c19414d3c512928d4a8e628"
       }
     },
-    "size_text": "121 MB",
-    "stars": 328
+    "size_text": "122 MB",
+    "stars": 340
   },
   {
     "id": "switchwakerhd",
@@ -537,7 +505,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 295
+    "stars": 299
   },
   {
     "id": "bo2-mac",
@@ -640,7 +608,7 @@
     "title": "uprisingrecompiled",
     "name": "UprisingRecompiled",
     "repo": "Angle-Brackets/UprisingRecompiled",
-    "about": "Kid Icarus: Uprising Recompiled — Native self-bootstrapping AOT & Vulkan port for Windows, macOS (Apple Silicon), Linux/Steam Deck & Nintendo Switch. Compiles from your own decrypted USA ROM.",
+    "about": "Kid Icarus: Uprising Recompiled — Native self-bootstrapping AOT & Vulkan port for Windows, macOS (Apple Silicon), Linux/Steam Deck & Nintendo Switch. Compiles from your own decrypted USA/EU ROM.",
     "license": "NOASSERTION",
     "game": "",
     "console": "",
@@ -650,8 +618,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.3.4",
-    "released": "2026-12-02",
+    "tag": "v0.3.5",
+    "released": "2026-12-03",
     "systems": [
       "windows",
       "linux"
@@ -663,47 +631,15 @@
     "files": {
       "windows": {
         "name": "uprising-recompiled-windows-x64.zip",
-        "sha256": "50ab134aaeb901045890ea1ddcb44d1166839f2d3672d7175c81806291851429"
+        "sha256": "585d67da4485d759aff9b5d6bcc77e9d5381faef123fa7012c2dbe85b4f3a3f3"
       },
       "linux": {
         "name": "uprising-recompiled-linux-x64.tar.gz",
-        "sha256": "607a3e877881cf66d0540d5e059e50e6abdb0bd73ae2bbd9cd505dee80b3fd29"
+        "sha256": "34250b6ad1652bc751da287c2cb58b7190f6014ac540ab61f018b1785eeca731"
       }
     },
     "size_text": "11 MB",
-    "stars": 102
-  },
-  {
-    "id": "gta-stories-recompiled",
-    "title": "gta-stories-recompiled",
-    "name": "gta stories recompiled",
-    "repo": "batinium/gta-stories-recompiled",
-    "about": "GTA Liberty City Stories and Vice City Stories recompiled for PC (Windows, Mac) and Android, joined into one world, with a mod loader. Unofficial fan project: bring your own discs.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.3.2",
-    "released": "2026-11-22",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "GTA-Stories-Recompiled-*-windows.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "GTA-Stories-Recompiled-0.3.2-windows.zip",
-        "sha256": "fccbaa7a6e0ef9c61adf94e78240504e1a4b3565c104ff90e8d3ad1c4e525760"
-      }
-    },
-    "size_text": "97 MB",
-    "stars": 96
+    "stars": 115
   },
   {
     "id": "yakuza-kenzan-recomp",
@@ -741,39 +677,7 @@
       }
     },
     "size_text": "699 MB",
-    "stars": 82
-  },
-  {
-    "id": "opentm2",
-    "title": "opentm2",
-    "name": "OpenTM2",
-    "repo": "Tokatta007/OpenTM2",
-    "about": "A PC port of Twisted Metal 2 (PlayStation, 1996)",
-    "license": "NOASSERTION",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v1.1.5",
-    "released": "2026-12-02",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "OpenTM2-*-Windows-x64.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "OpenTM2-v1.1.5-Windows-x64.zip",
-        "sha256": "ccea8f67882e10be5c13f9c9e6995ce96a12898d796154c18aec070259edebf4"
-      }
-    },
-    "size_text": "18 MB",
-    "stars": 68
+    "stars": 83
   },
   {
     "id": "grand-theft-auto-2-recompiled",
@@ -790,8 +694,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.9.3",
-    "released": "2026-12-01",
+    "tag": "v1.0.0",
+    "released": "2026-12-03",
     "systems": [
       "windows",
       "linux"
@@ -803,14 +707,46 @@
     "files": {
       "windows": {
         "name": "GTA2-windows-x86_64.zip",
-        "sha256": "fb260856ca2e3f6325f14673547e85e2f2bea3bbc0542d088b9eb4fbc66b718b"
+        "sha256": "fb57dee23b6f72043aeb9dd224b4e99794e243a93a4fc0545fcb03b6eaf06d96"
       },
       "linux": {
         "name": "GTA2-linux-x86_64.tar.gz",
-        "sha256": "b5b6d547a50a161947d05cabb1162fe3f761ec34b85928cb338783fda17c98d0"
+        "sha256": "961a0be19340e59b9b38c6f6525158b897602f02d133d8493a020bf58b1dbb4b"
       }
     },
     "size_text": "97 MB",
+    "stars": 69
+  },
+  {
+    "id": "opentm2",
+    "title": "opentm2",
+    "name": "OpenTM2",
+    "repo": "Tokatta007/OpenTM2",
+    "about": "A PC port of Twisted Metal 2 (PlayStation, 1996)",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.1.6",
+    "released": "2026-12-02",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "OpenTM2-*-Windows-x64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "OpenTM2-v1.1.6-Windows-x64.zip",
+        "sha256": "1ceb1ce1d4b58f24cd189a94ffda45fa3e7d5b53f19c595db47a59ae015ba6c5"
+      }
+    },
+    "size_text": "18 MB",
     "stars": 67
   },
   {
@@ -855,7 +791,45 @@
       }
     },
     "size_text": "24 MB",
-    "stars": 60
+    "stars": 62
+  },
+  {
+    "id": "smrpg-recompiled",
+    "title": "smrpg-recompiled",
+    "name": "smrpg recompiled",
+    "repo": "ElKiro1311/smrpg-recompiled",
+    "about": "SMRPG Recomp: an unofficial static recompilation of Super Mario RPG (Switch, 2023) for Windows, built on LASRecomp. No game files included.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "0.59.1-beta",
+    "released": "2026-12-03",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "SMRPG-Recomp-*-Windows-x64.zip",
+      "linux": "SMRPG-Recomp-*-Linux-x64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "SMRPG-Recomp-0.59.1-beta-Windows-x64.zip",
+        "sha256": "933133681552c11ff8405d804660888bff62dc0e61c0c83fec3db8b890db5edd"
+      },
+      "linux": {
+        "name": "SMRPG-Recomp-0.59.1-beta-Linux-x64.AppImage",
+        "sha256": "3d6c378407af5152dd84e77c7c39a650adf1ea205b811e2f639efa2c6a718a33"
+      }
+    },
+    "size_text": "170 MB",
+    "stars": 52
   },
   {
     "id": "thpsource2",
@@ -887,7 +861,7 @@
       }
     },
     "size_text": "9 MB",
-    "stars": 48
+    "stars": 49
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -952,5 +926,43 @@
     },
     "size_text": "12 MB",
     "stars": 28
+  },
+  {
+    "id": "xenogears-pc",
+    "title": "xenogears-pc",
+    "name": "xenogears pc",
+    "repo": "EtherAura/xenogears-pc",
+    "about": "Native Xenogears port from matching C. Android, FreeBSD, Linux, and Windows releases.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2026.12.02.1",
+    "released": "2026-12-02",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "xenogears-pc-*-windows-x64.zip",
+      "linux": "xenogears-pc-*-linux-x86_64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "xenogears-pc-2026.12.02.1-windows-x64.zip",
+        "sha256": "d105c62ca3a272ef01821bff6cf79e9bc38c62a1d14081a495d83a384abbab11"
+      },
+      "linux": {
+        "name": "xenogears-pc-2026.12.02.1-linux-x86_64.tar.gz",
+        "sha256": "2e0cdca90a52aaefd07df091edb51b8f16b5310caa9066171f1095854b7b57c3"
+      }
+    },
+    "size_text": "23 MB",
+    "stars": 20
   }
 ]
