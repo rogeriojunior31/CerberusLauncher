@@ -6,6 +6,7 @@
 
 - **Saves:** uma pasta de saves que não pode ser lida (sem permissão, em uso, drive de rede fora do ar) agora para o desinstalar, o atualizar e o trazer da nuvem, em vez de ser tratada como vazia. Antes, o backup "dava certo" sem os saves, e a nuvem podia ser trazida por cima dos seus.
 - Uma restauração interrompida (o app fechado ou o PC desligado no meio) devolve o save ao lugar na próxima vez. Atalhos e junções dentro da pasta de saves não são seguidos.
+- **Restaurar um backup substitui os saves**, como o botão promete: um slot criado depois do backup sai (ele fica na cópia feita antes de restaurar). Pastas com arquivos do jogo, ou a pasta inteira do jogo, nunca perdem arquivos numa restauração.
 - **Nuvem:** cópias pela metade deixadas na pasta sincronizada são apagadas; trocar a pasta da nuvem não espera mais o envio terminar.
 - **Tokens e chaves** (Steam, RetroAchievements, SteamGridDB, Epic e Xbox) ficam cifrados para a sua conta do Windows no `settings.json` e na cópia `.bak`. Uma cópia do arquivo em outro PC não serve para entrar nas suas contas. Voltar para uma versão anterior pede para entrar de novo.
 - **DLSS:** depois que o jogo traz uma DLL mais nova (atualização ou verificação de arquivos), "Voltar à original" não instala mais a antiga por cima.

@@ -591,6 +591,8 @@ pub(crate) fn restore_open(mut zip: zip::ZipArchive<fs::File>, install: &Path, a
     if allowed_places.is_some_and(|places| manifest.places.iter().any(|p| !places.contains(p))) {
         return Err(tr!("As pastas do backup na nuvem diferem das pastas de saves deste jogo.").into());
     }
+    // What's there now, in the places a restore may make match the backup exactly.
+    let replaceable: Vec<PathBuf> = manifest.places.iter().filter(|t| replaceable(t, install)).filter_map(|t| files_of(t, install).ok().flatten()).flat_map(|(_, files)| files).collect();
     let mut staged = Vec::new();
     for index in 0..zip.len() {
         let mut entry = zip.by_index(index).map_err(|e| e.to_string())?;
@@ -610,8 +612,43 @@ pub(crate) fn restore_open(mut zip: zip::ZipArchive<fs::File>, install: &Path, a
     }
     // Finish reading and checking every ZIP entry before replacing the first live save.
     let written = staged.len() as u32;
+    let restored: std::collections::HashSet<PathBuf> = staged.iter().map(|(_, target)| target.clone()).collect();
     swap_all(staged)?;
+    // The saves become the backup's, not a mix: a slot made after the backup
+    // goes (the copy made before restoring holds it). Best effort: a file that
+    // can't go stays, as with a merge.
+    if written > 0 {
+        for extra in replaceable.iter().filter(|f| !restored.contains(*f)) {
+            let _ = fs::remove_file(extra);
+        }
+    }
     Ok(written)
+}
+
+/// Whether a restore may remove the files of a place that the backup doesn't
+/// have. Only a folder or a pattern named for the saves: never the whole game
+/// folder (the guess) or the recomp's whole data folder, and never a folder
+/// with programs in it, where a file "not in the backup" may be the game's own.
+fn replaceable(template: &str, install: &Path) -> bool {
+    if matches!(template, "{install}" | "{data}") {
+        return false;
+    }
+    let folder = split_pattern(template).map_or(template, |(folder, _)| folder);
+    let Some(dir) = resolve(folder, install) else { return false };
+    let programs = ["exe", "dll", "so", "dylib", "msi", "appimage"];
+    let mut stack = vec![(dir, 0)];
+    while let Some((dir, depth)) = stack.pop() {
+        let Ok(entries) = fs::read_dir(&dir) else { continue };
+        for entry in entries.flatten() {
+            let path = entry.path();
+            match entry.file_type() {
+                Ok(kind) if kind.is_dir() && depth < 8 => stack.push((path, depth + 1)),
+                Ok(kind) if kind.is_file() && path.extension().is_some_and(|e| programs.contains(&e.to_string_lossy().to_lowercase().as_str())) => return false,
+                _ => {}
+            }
+        }
+    }
+    true
 }
 
 /// Puts every staged file in place, or none: each live save is set aside
@@ -816,6 +853,32 @@ mod tests {
         write(&install.join("Save/file1.sav"), "lost");
         restore(&backups, &made.name, &install).unwrap();
         assert_eq!(fs::read_to_string(install.join("Save/file1.sav")).unwrap(), "progress");
+    }
+
+    #[test]
+    fn a_restore_replaces_the_saves_but_never_the_games_files() {
+        let dir = tempfile::tempdir().unwrap();
+        let install = dir.path().join("game");
+        let backups = dir.path().join("backups");
+        write(&install.join("Save/slot1.sav"), "old");
+        write(&install.join("slot.cfg"), "guess");
+        let made = backup(&backups, &install_saves(), &install, "Manual", None).unwrap().unwrap();
+        let guessed = backup(&backups, &places(&[]), &install, "Manual", None).unwrap().unwrap();
+        // Played since: a new slot, in the saves folder and beside the game.
+        write(&install.join("Save/slot2.sav"), "newer");
+        write(&install.join("extra.cfg"), "newer");
+        restore(&backups, &made.name, &install).unwrap();
+        assert!(!install.join("Save/slot2.sav").exists(), "the saves folder is as in the backup");
+        assert_eq!(fs::read_to_string(install.join("Save/slot1.sav")).unwrap(), "old");
+        // The guess at the whole game folder only puts files back.
+        restore(&backups, &guessed.name, &install).unwrap();
+        assert!(install.join("extra.cfg").exists());
+
+        // A saves folder with a program in it: nothing is taken out either.
+        write(&install.join("Save/helper.dll"), "program");
+        write(&install.join("Save/slot3.sav"), "newer");
+        restore(&backups, &made.name, &install).unwrap();
+        assert!(install.join("Save/slot3.sav").exists() && install.join("Save/helper.dll").exists());
     }
 
     #[cfg(windows)]
