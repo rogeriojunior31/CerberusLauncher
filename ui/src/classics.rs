@@ -68,6 +68,10 @@ pub fn console_of(rom: &RomView) -> &'static str {
         "x360"
     } else if has("xbox") {
         "xbox"
+    } else if has("playstation 4") || has("ps4") {
+        "ps4"
+    } else if has("playstation vita") || has("psvita") || has("ps vita") || has("vita") {
+        "vita"
     } else if has("playstation 3") || has("ps3") {
         "ps3"
     } else if has("playstation 2") || has("ps2") {
@@ -90,18 +94,22 @@ pub fn console_of(rom: &RomView) -> &'static str {
         "segacd"
     } else if has("pc engine") || has("pcengine") || has("turbografx") {
         "pce"
+    } else if has("32x") {
+        "32x"
+    } else if has("arcade") || has("mame") || has("fbneo") {
+        "arcade"
     } else {
         ""
     }
 }
 
 /// Consoles RetroArch plays in Cerberus (cores in Configurações › Emulação).
-const EMULATED: &[&str] = &["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "sms", "gg", "ps1", "ps2", "psp", "gc", "wii"];
+const EMULATED: &[&str] = &["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "sms", "gg", "ps1", "ps2", "psp", "gc", "wii", "ds", "32x", "pce", "dc", "saturn", "arcade"];
 
 /// Cerberus has some emulator for the console, installed or not (RetroArch,
 /// or one of the standalone ones in Configurações › Emulação).
 fn emulation_exists(console: &str) -> bool {
-    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu" | "xbox" | "x360" | "ds" | "3ds" | "dc" | "32x" | "segacd" | "pce" | "ps4" | "vita" | "arcade")
+    EMULATED.contains(&console) || matches!(console, "ps3" | "wiiu" | "xbox" | "x360" | "3ds" | "segacd" | "ps4" | "vita")
 }
 
 /// The console RetroArch would play this copy of a game on, if it plays it at all.
@@ -349,6 +357,10 @@ pub fn console_short(console: &str) -> String {
     match console {
         "gc" => "GC".into(),
         "dc" => "DC".into(),
+        "vita" => "Vita".into(),
+        "segacd" => "SCD".into(),
+        "saturn" => "SAT".into(),
+        "arcade" => "Arcade".into(),
         "genesis" => "MD".into(),
         "x360" => "360".into(),
         "wiiu" => "Wii U".into(),
@@ -417,6 +429,12 @@ fn thumbnails_repo(console: &str) -> Option<&'static str> {
         "x360" => "Microsoft_-_Xbox_360",
         "dc" => "Sega_-_Dreamcast",
         "saturn" => "Sega_-_Saturn",
+        "segacd" => "Sega_-_Mega-CD_-_Sega_CD",
+        "pce" => "NEC_-_PC_Engine_-_TurboGrafx_16",
+        "ps3" => "Sony_-_PlayStation_3",
+        "ps4" => "Sony_-_PlayStation_4",
+        "vita" => "Sony_-_PlayStation_Vita",
+        "wiiu" => "Nintendo_-_Wii_U",
         _ => return None,
     })
 }
@@ -425,6 +443,10 @@ fn thumbnails_repo(console: &str) -> Option<&'static str> {
 /// "Monster Hunter Generations (USA)", the name libretro's art goes by.
 fn file_name(rom: &RomView) -> String {
     let base = rom.path.rsplit(['\\', '/']).next().unwrap_or(&rom.path);
+    // A game kept as a folder (PS3, PS4, Vita) is its EBOOT.BIN: its name is the one its PARAM.SFO gives.
+    if base.eq_ignore_ascii_case("eboot.bin") && !rom.title.is_empty() {
+        return rom.title.clone();
+    }
     base.rsplit_once('.').map_or(base, |(stem, _)| stem).to_string()
 }
 
@@ -545,6 +567,11 @@ mod tests {
         assert_eq!(console_of(&rom("D:\\PCSX2 e PSX\\Crash (USA).cue", "")), "ps1", "psx, not the ps2 in PCSX2");
         assert_eq!(console_of(&rom("D:\\ROMS\\Playstation 2\\Okami (USA).iso", "")), "ps2");
         assert_eq!(console_of(&rom("D:\\ROMS\\Wii U\\x.wua", "")), "wiiu");
+        assert_eq!(console_of(&rom("D:\\ROMS\\Playstation 4\\x.iso", "")), "ps4", "not the PlayStation");
+        assert_eq!(console_of(&rom("D:\\ROMS\\PS Vita\\x.iso", "")), "vita");
+        let mut folder_game = rom("D:/PS3/BLUS30443/PS3_GAME/USRDIR/EBOOT.BIN", "ps3");
+        folder_game.title = "Demon's Souls".into();
+        assert_eq!(display_name(&folder_game), "Demon's Souls", "named by its PARAM.SFO, not EBOOT");
         assert_eq!(display_name(&rom("D:/x/Monster Hunter Generations (USA).3ds", "3ds")), "Monster Hunter Generations");
         assert_eq!(display_name(&rom("D:/x/Dragon Ball Z - Budokai Tenkaichi 3 (USA).iso", "ps2")), "Dragon Ball Z: Budokai Tenkaichi 3");
         assert_eq!(display_name(&rom("D:/x/Legend of Zelda, The - Ocarina of Time (USA).z64", "n64")), "The Legend of Zelda: Ocarina of Time");

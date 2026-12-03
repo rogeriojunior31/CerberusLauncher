@@ -26,10 +26,15 @@
 
 ### Emulação
 
-- **Mais 8 emuladores, das páginas oficiais**, que instalam com um clique em Configurações › Emulação ou usam o que você já tem no PC:
+- **Mais 12 emuladores, das páginas oficiais**, que instalam com um clique em Configurações › Emulação ou usam o que você já tem no PC:
   - mGBA (Game Boy, Color e Advance), melonDS (Nintendo DS), Azahar (Nintendo 3DS) e Flycast (Dreamcast);
-  - RMG (Nintendo 64), Snes9x (Super Nintendo), Mesen (NES, SNES, Game Boy, Master System, Game Gear e PC Engine) e ares (do NES ao N64, Mega Drive, 32X e Sega CD).
-- Os jogos de DS, 3DS, Dreamcast, PC Engine, 32X e Sega CD, que antes não abriam, agora jogam. Nos outros consoles dá para trocar o RetroArch pelo emulador que você preferir.
+  - RMG e gopher64 (Nintendo 64), Snes9x (Super Nintendo), Mesen (NES, SNES, Game Boy, Master System, Game Gear e PC Engine) e ares (do NES ao N64, Mega Drive, 32X e Sega CD);
+  - shadPS4 (PlayStation 4), Vita3K (PS Vita) e MAME (arcade).
+- Os jogos de DS, 3DS, Dreamcast, Saturn, PC Engine, 32X, Sega CD, PS4, PS Vita e arcade, que antes não abriam, agora jogam. Nos outros consoles dá para trocar o RetroArch pelo emulador que você preferir.
+- **O RetroArch também joga DS, 32X, PC Engine, Dreamcast, Saturn e arcade**, com os núcleos melonDS DS, PicoDrive, Beetle PCE Fast, Flycast, Yabause e FinalBurn Neo, instalados em Configurações › Emulação. Se o RetroArch ainda não tem o núcleo e você já tem um emulador para o console, o Cerberus abre o jogo nesse emulador.
+- **Jogos guardados em pasta** (PS3 sem ISO, PS4 e Vita) aparecem com o nome do jogo, lido do próprio jogo. Atualizações e DLCs ficam de fora.
+- **Fotos dos consoles novos** em Configurações › Emulação: PS4, PS Vita, Dreamcast, Saturn, Sega CD, 32X, PC Engine e um gabinete de arcade. As capas de Sega CD, PC Engine, PS3, PS4, Vita e Wii U também vêm do libretro.
+- As conquistas de jogos de PC Engine, Sega CD e arcade aparecem na página do jogo.
 - **Os emuladores novos com os mesmos recursos dos antigos:**
   - **Backup dos saves** depois de jogar, e restauração em Saves: RMG, Snes9x, Mesen, gopher64, mGBA (instalado pelo Cerberus), Flycast (cartões de memória e estados, sem a BIOS), Azahar (só os saves de cada jogo, sem os jogos instalados), shadPS4, Vita3K e MAME.
   - **Jogos das pastas que o emulador já conhece:** Flycast, Azahar, RMG e shadPS4, além dos jogos instalados no Vita3K.

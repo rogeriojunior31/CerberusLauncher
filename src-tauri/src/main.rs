@@ -672,7 +672,7 @@ fn play_classic(app: AppHandle, path: String, console: String, disc: Option<usiz
         };
     }
     let retroarch = emulation::retroarch(&data, picked.as_deref());
-    if let Some((emulator, exe)) = standalone_for(&data, &chosen, &console, retroarch.is_some()) {
+    if let Some((emulator, exe)) = standalone_for(&data, &chosen, &console, retroarch.as_deref()) {
         // DuckStation and Dolphin swap discs from a list too: all of them, not disc 1 alone.
         let rom = match emulator.id {
             "duckstation" | "dolphin" => emulation::disc_list(&data, &rom, &discs, &console)?,
@@ -819,12 +819,13 @@ async fn announce(app: &AppHandle, unlock: cheevos::Unlock) {
 
 /// The standalone emulator that opens a console's games, when it's not RetroArch:
 /// the one the player chose, or the only way to play a console RetroArch can't.
-fn standalone_for(data: &Path, chosen: &settings::Settings, console: &str, have_retroarch: bool) -> Option<(&'static standalone::Emulator, PathBuf)> {
+fn standalone_for(data: &Path, chosen: &settings::Settings, console: &str, retroarch: Option<&Path>) -> Option<(&'static standalone::Emulator, PathBuf)> {
     let found = |e: &'static standalone::Emulator| standalone::locate(data, chosen.emulators.get(e.id).map(PathBuf::as_path), e).map(|(p, _)| (e, p));
     match chosen.play_with.get(console).map(String::as_str) {
         Some("retroarch") => None,
         Some(id) => standalone::find(id).filter(|e| e.consoles.contains(&console)).and_then(found),
-        None if have_retroarch && emulation::core_for(console).is_some() => None,
+        // RetroArch when it has the core; else an emulator already here does better than a core to install.
+        None if retroarch.is_some_and(|ra| emulation::has_core(ra, console)) => None,
         None => standalone::for_console(console).find_map(found),
     }
 }
@@ -862,7 +863,7 @@ fn classic_players(app: AppHandle) -> Vec<cerberus_shared::ClassicPlayer> {
                     Some(c) if c.exe.is_file() => (Some(custom_name(&c.exe)), None),
                     _ => (None, Some(tr!("O programa escolhido para esse console não foi encontrado. Escolha outro em Configurações › Emulação.").to_string())),
                 }
-            } else if let Some((emulator, _)) = standalone_for(&data, &chosen, console, retroarch.is_some()) {
+            } else if let Some((emulator, _)) = standalone_for(&data, &chosen, console, retroarch.as_deref()) {
                 (Some(emulator.name.to_string()), None)
             } else {
                 match (&retroarch, emulation::core_for(console)) {
@@ -922,15 +923,15 @@ fn play_standalone(app: AppHandle, path: String, rom: PathBuf, emulator: &'stati
 
 fn standalone_status_now(data: &Path) -> cerberus_shared::StandaloneStatus {
     let chosen = settings::load(data);
-    // Every console a standalone emulator plays, RetroArch's own ones included.
-    let mut consoles: Vec<&str> = standalone::ALL.iter().flat_map(|e| e.consoles.iter().copied()).collect();
+    // Every console Cerberus plays: the standalone emulators' and RetroArch's.
+    let mut consoles: Vec<&str> = standalone::ALL.iter().flat_map(|e| e.consoles.iter().copied()).chain(emulation::CORES.iter().map(|(c, _, _)| *c)).collect();
     consoles.sort_unstable();
     consoles.dedup();
-    let retroarch = emulation::retroarch(data, chosen.retroarch.as_deref()).is_some();
+    let retroarch = emulation::retroarch(data, chosen.retroarch.as_deref());
     let play_with = consoles
         .iter()
         .map(|c| {
-            let who = match standalone_for(data, &chosen, c, retroarch) {
+            let who = match standalone_for(data, &chosen, c, retroarch.as_deref()) {
                 Some((e, _)) => e.id.to_string(),
                 None if emulation::core_for(c).is_some() => "retroarch".to_string(),
                 None => String::new(),

@@ -679,8 +679,12 @@ Nada aqui precisa de servidor próprio, salvo onde está marcado.
       - [x] Backup e restauração dos memory cards e estados dos emuladores (`emulator_saves.rs`, 24/11/2026).
 - [x] Xenia e xemu para os clássicos de Xbox 360 e Xbox (24/11/2026).
 - [x] mGBA, melonDS, Azahar, Flycast, RMG, Snes9x, Mesen e ares: Game Boy/GBA, DS, 3DS, Dreamcast, N64, SNES, PC Engine,
-      32X e Sega CD fora do RetroArch, pelas releases oficiais (03/12/2026, issue #27; os saves deles ainda não entram no backup).
-- [ ] Jogos em pasta: PS4 (shadPS4, `CUSA…/eboot.bin`) e PS3 sem ISO (`PS3_GAME/USRDIR/EBOOT.BIN`); o scanner só acha arquivos. — M
+      32X e Sega CD fora do RetroArch, pelas releases oficiais (03/12/2026, issue #27).
+- [x] gopher64, shadPS4 (PS4), Vita3K (PS Vita) e MAME (arcade) (03/12/2026).
+- [x] Jogos em pasta: PS4 (`CUSA…/eboot.bin`), Vita e PS3 sem ISO (`PS3_GAME/USRDIR/EBOOT.BIN`), com o nome do PARAM.SFO (03/12/2026).
+- [x] Núcleos do RetroArch para DS, 32X, PC Engine, Dreamcast, Saturn e arcade; fotos dos consoles novos; conquistas
+      de PC Engine, Sega CD e arcade na página do jogo (03/12/2026).
+- [ ] Sega CD e PC Engine CD pedem a BIOS do console (no ares e nos núcleos): importar como a do PS1/PS2. — P
 - [x] Paridade dos emuladores novos (03/12/2026): backup de saves (RMG, Snes9x, Mesen, gopher64, mGBA, Flycast, Azahar,
       shadPS4, Vita3K, MAME), pastas de jogos (Flycast, Azahar, RMG, shadPS4, Vita3K), RetroAchievements no Flycast,
       firmware do Vita, ícones. Faltam: saves do melonDS e do ares (ficam ao lado de cada jogo), conquistas no Mesen/ares/

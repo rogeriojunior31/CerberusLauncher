@@ -26,6 +26,8 @@ pub fn console_id(console: &str) -> Option<u32> {
         "gba" => 5,
         "gbc" => 6,
         "nes" => 7,
+        "pce" => 8,
+        "segacd" => 9,
         "32x" => 10,
         "sms" => 11,
         "ps1" => 12,
@@ -33,6 +35,7 @@ pub fn console_id(console: &str) -> Option<u32> {
         "gc" => 16,
         "ds" => 18,
         "ps2" => 21,
+        "arcade" => 27,
         "saturn" => 39,
         "dc" => 40,
         "psp" => 41,
@@ -42,7 +45,7 @@ pub fn console_id(console: &str) -> Option<u32> {
 
 /// Consoles whose ROM is hashed whole (after the fixes below), as RetroAchievements does.
 fn hashed_whole(console: &str) -> bool {
-    matches!(console, "nes" | "snes" | "n64" | "gb" | "gbc" | "gba" | "genesis" | "32x" | "sms" | "gg")
+    matches!(console, "nes" | "snes" | "n64" | "gb" | "gbc" | "gba" | "genesis" | "32x" | "sms" | "gg" | "pce")
 }
 
 /// The ROM's bytes as RetroAchievements hashes them.
@@ -53,7 +56,7 @@ pub fn hash_bytes(console: &str, mut data: Vec<u8>) -> String {
             data.drain(..16);
         }
         // A copier header: 512 extra bytes.
-        "snes" if data.len() % 1024 == 512 => {
+        "snes" | "pce" if data.len() % 1024 == 512 => {
             data.drain(..512);
         }
         "n64" if data.len() >= 4 => match data[..4] {
@@ -186,7 +189,10 @@ pub async fn game_for(http: &reqwest::Client, data_dir: &Path, user: &str, key: 
     }
     let Some(ra_console) = console_id(console) else { return Ok(None) };
     let list = game_list(http, data_dir, user, key, ra_console).await?;
-    let hash = if hashed_whole(console) && fs::metadata(path).map(|m| m.len()).unwrap_or(u64::MAX) <= 64 * 1024 * 1024 {
+    // An arcade game is known by its set's name ("sf2" for sf2.zip), as RetroAchievements hashes it.
+    let hash = if console == "arcade" {
+        path.file_stem().map(|stem| format!("{:x}", Md5::digest(stem.to_string_lossy().as_bytes())))
+    } else if hashed_whole(console) && fs::metadata(path).map(|m| m.len()).unwrap_or(u64::MAX) <= 64 * 1024 * 1024 {
         let path = path.to_path_buf();
         let console = console.to_string();
         tauri::async_runtime::spawn_blocking(move || {
@@ -220,6 +226,10 @@ mod tests {
         nes.extend([0u8; 12]);
         nes.extend(&body);
         assert_eq!(hash_bytes("nes", nes), hash_bytes("gb", body.clone()));
+        let hucard = vec![7u8; 1024];
+        let mut with_header = vec![0u8; 512];
+        with_header.extend(&hucard);
+        assert_eq!(hash_bytes("pce", with_header), hash_bytes("pce", hucard));
         let z64 = vec![0x80, 0x37, 0x12, 0x40, 9, 10, 11, 12];
         let v64 = vec![0x37, 0x80, 0x40, 0x12, 10, 9, 12, 11];
         let n64 = vec![0x40, 0x12, 0x37, 0x80, 12, 11, 10, 9];

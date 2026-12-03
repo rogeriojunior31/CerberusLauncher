@@ -52,8 +52,15 @@ Wikimedia Commons (background removed, trimmed and scaled down for Cerberus):
 | `xbox.png` | [Xbox-Console-Set.png](https://commons.wikimedia.org/wiki/File:Xbox-Console-Set.png) |
 | `x360.png` | [Xbox-360-S-and-E.png](https://commons.wikimedia.org/wiki/File:Xbox-360-S-and-E.png) (the first console only) |
 | `gg.png` | [Sega-Game-Gear-FR.jpg](https://commons.wikimedia.org/wiki/File:Sega-Game-Gear-FR.jpg) |
+| `ps4.png` | [PS4-Console-wDS4.png](https://commons.wikimedia.org/wiki/File:PS4-Console-wDS4.png) |
+| `vita.png` | [PlayStation-Vita-1101-FL.png](https://commons.wikimedia.org/wiki/File:PlayStation-Vita-1101-FL.png) |
+| `dreamcast.png` | [Sega-Dreamcast-Console-FL.png](https://commons.wikimedia.org/wiki/File:Sega-Dreamcast-Console-FL.png) |
+| `saturn.png` | [Sega-Saturn-Console-Set-Mk1.png](https://commons.wikimedia.org/wiki/File:Sega-Saturn-Console-Set-Mk1.png) |
+| `segacd.png` | [Sega-CD-Model2-Set.png](https://commons.wikimedia.org/wiki/File:Sega-CD-Model2-Set.png) |
+| `32x.png` | [Sega-Genesis-Model2-32X.png](https://commons.wikimedia.org/wiki/File:Sega-Genesis-Model2-32X.png) |
+| `pce.png` | [PC-Engine-Console-Set.png](https://commons.wikimedia.org/wiki/File:PC-Engine-Console-Set.png) |
 
-`wiiu.png` is Cerberus's own drawing.
+`wiiu.png` and `arcade.png` (a generic cabinet, no brand) are Cerberus's own drawings.
 
 ## Emulator icons taken from each project's own repository
 

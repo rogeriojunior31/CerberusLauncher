@@ -1067,7 +1067,7 @@ fn console_name(id: &str) -> &'static str {
 
 
 /// The consoles that come on discs, each opened by RetroArch or a standalone emulator.
-const DISC_CONSOLES: [&str; 12] = ["ps1", "ps2", "ps3", "ps4", "psp", "gc", "wii", "wiiu", "xbox", "x360", "dc", "segacd"];
+const DISC_CONSOLES: [&str; 13] = ["ps1", "ps2", "ps3", "ps4", "psp", "gc", "wii", "wiiu", "xbox", "x360", "dc", "saturn", "segacd"];
 
 /// How a console stands now.
 #[derive(Clone, Copy, PartialEq)]
@@ -1104,6 +1104,14 @@ pub fn console_art(id: &str) -> Option<&'static str> {
         "3ds" => "emulation/3ds.png?v=2",
         "xbox" => "emulation/xbox.png?v=2",
         "x360" => "emulation/x360.png?v=2",
+        "ps4" => "emulation/ps4.png",
+        "vita" => "emulation/vita.png",
+        "dc" => "emulation/dreamcast.png",
+        "saturn" => "emulation/saturn.png",
+        "segacd" => "emulation/segacd.png",
+        "32x" => "emulation/32x.png",
+        "pce" => "emulation/pce.png",
+        "arcade" => "emulation/arcade.png",
         _ => return None,
     })
 }
@@ -1157,6 +1165,12 @@ fn core_of(console: &str) -> Option<&'static str> {
         "psp" => "ppsspp",
         "gc" | "wii" => "dolphin",
         "ps2" => "pcsx2",
+        "ds" => "melondsds",
+        "32x" => "picodrive",
+        "pce" => "mednafen_pce_fast",
+        "dc" => "flycast",
+        "saturn" => "yabause",
+        "arcade" => "fbneo",
         _ => return None,
     })
 }
@@ -1251,7 +1265,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
             if !picked.is_empty() {
                 return picked;
             }
-            if has_ra && core_of(console).is_some() {
+            if has_ra && core_ok(console) {
                 return "retroarch".to_string();
             }
             s.emulators.iter().find(|e| e.exe.is_some() && e.consoles.iter().any(|c| c == console)).map(|e| e.id.clone())
