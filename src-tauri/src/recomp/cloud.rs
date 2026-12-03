@@ -24,9 +24,17 @@ fn entries(dir: &Path) -> io::Result<impl Iterator<Item = io::Result<fs::DirEntr
     Ok(list.into_iter().flatten())
 }
 
+/// A copy on its way into a synced folder. Written there (a rename is only
+/// whole within one folder) under a name every PC knows as ours.
+const PARTIAL_PREFIX: &str = ".cerberus-";
+const PARTIAL_SUFFIX: &str = ".part";
+/// A partial copy this old was left by a Cerberus that stopped (a crash, a power
+/// cut) on some PC: no save upload takes that long.
+const PARTIAL_STALE: std::time::Duration = std::time::Duration::from_secs(6 * 60 * 60);
+
 pub(super) fn stage(mut source: impl io::Read, dir: &Path) -> io::Result<NamedTempFile> {
     fs::create_dir_all(dir)?;
-    let mut temp = NamedTempFile::new_in(dir)?;
+    let mut temp = tempfile::Builder::new().prefix(PARTIAL_PREFIX).suffix(PARTIAL_SUFFIX).tempfile_in(dir)?;
     io::copy(&mut source, temp.as_file_mut())?;
     temp.as_file().sync_all()?;
     Ok(temp)
@@ -49,14 +57,34 @@ pub(super) fn publish(temp: NamedTempFile, target: &Path) -> io::Result<()> {
     }
 }
 
+/// Partial copies left in a synced folder by a Cerberus that never finished:
+/// otherwise they stay there, and on every PC, for good.
+fn sweep_partials(dir: &Path, older_than: std::time::Duration) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().into_owned();
+        if !(name.starts_with(PARTIAL_PREFIX) && name.ends_with(PARTIAL_SUFFIX)) {
+            continue;
+        }
+        let age = entry.metadata().and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok());
+        if age.is_some_and(|age| age > older_than) {
+            let _ = fs::remove_file(entry.path());
+        }
+    }
+}
+
 fn send(archive: &Path, root: &Path, destination: &Path, folders: &Folders) -> io::Result<()> {
     // A missing sync root can be an unmounted drive.
     if !root.is_dir() { return Err(io::ErrorKind::NotFound.into()); }
     let name = archive.file_name().ok_or(io::ErrorKind::InvalidInput)?;
+    sweep_partials(destination, PARTIAL_STALE);
     let temp = stage(fs::File::open(archive)?, destination)?;
     // Disabling or switching sync while the copy ran cancels its publication.
-    let current = folders.cloud.read().unwrap_or_else(|p| p.into_inner());
-    if current.as_deref() == Some(root) {
+    // Only checked here, not held: the publication below is I/O in a folder
+    // that can be slow (a network drive, OneDrive), and choosing another
+    // folder in Settings waits for this lock.
+    let current = folders.cloud.read().unwrap_or_else(|p| p.into_inner()).as_deref() == Some(root);
+    if current {
         publish(temp, &destination.join(name))?;
         super::saves::prune_cloud(destination, &name.to_string_lossy());
         // Sent: this is now the version this PC and the cloud agree on.
@@ -87,7 +115,16 @@ fn pending(backups: &Path, destination: &Path) -> io::Result<Vec<PathBuf>> {
             continue;
         };
         let archive = marker.with_extension("zip");
-        if queued == destination && archive.try_exists()? { pending.push(archive); }
+        if !archive.try_exists()? {
+            // Its copy is gone (removed by hand): nothing left to send. A new
+            // marker is written just before its copy takes its name, so only an old one goes.
+            let age = fs::metadata(&marker).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok());
+            if age.is_some_and(|age| age > PARTIAL_STALE) {
+                let _ = fs::remove_file(&marker);
+            }
+            continue;
+        }
+        if queued == destination { pending.push(archive); }
     }
     Ok(pending)
 }
@@ -160,5 +197,21 @@ mod tests {
         assert!(publish(stage(&b"other"[..], dir.path()).unwrap(), &target).is_err());
         assert_eq!(fs::read(&target).unwrap(), b"complete");
         assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 1);
+    }
+
+    #[test]
+    fn a_partial_copy_left_by_a_crash_is_swept_and_nothing_else() {
+        let dir = tempfile::tempdir().unwrap();
+        // A Cerberus killed mid-copy never runs the temp file's cleanup.
+        let left = stage(&b"half"[..], dir.path()).unwrap().into_temp_path().keep().unwrap();
+        let name = left.file_name().unwrap().to_string_lossy().into_owned();
+        assert!(name.starts_with(PARTIAL_PREFIX) && name.ends_with(PARTIAL_SUFFIX), "{name}");
+        fs::write(dir.path().join("1-desktop.zip"), b"a backup").unwrap();
+        fs::write(dir.path().join(".cerberus-notes.txt"), b"not ours to sweep").unwrap();
+        sweep_partials(dir.path(), std::time::Duration::from_secs(3600));
+        assert!(left.exists(), "one being written right now stays");
+        sweep_partials(dir.path(), std::time::Duration::ZERO);
+        assert!(!left.exists());
+        assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 2);
     }
 }

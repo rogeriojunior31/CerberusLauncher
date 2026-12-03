@@ -2045,5 +2045,8 @@
   "Biblioteca da Epic aberta: nos três pontos de {}, escolha Desinstalar.": "Epic library opened: in the three dots of {}, choose Uninstall.",
   "Nenhum jogo instalado ainda. Os jogos da Steam, Epic e Xbox aparecem aqui sozinhos.": "No games installed yet. Steam, Epic and Xbox games show up here on their own.",
   "Catálogo de recomps desligado. Ligue em Configurações para ver e instalar recomps.": "Recomp catalog turned off. Turn it on in Settings to see and install recomps.",
-  "{} › Fotos": "{} › Screenshots"
+  "{} › Fotos": "{} › Screenshots",
+  "Não foi possível ler a pasta de saves {0}: {1}. Nada foi copiado; feche o que estiver usando os saves e tente de novo.": "Couldn't read the save folder {0}: {1}. Nothing was copied; close whatever is using the saves and try again.",
+  "Não foi possível ler os saves: {}": "Couldn't read the saves: {}",
+  "A conexão parou de responder.": "The connection stopped responding."
 }

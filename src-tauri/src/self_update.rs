@@ -13,7 +13,6 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 use cerberus_shared::{AppUpdate, tr};
-use futures_util::StreamExt;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 use tauri::{AppHandle, Emitter, Manager};
@@ -109,7 +108,8 @@ pub async fn fetch_checked(http: &reqwest::Client, target: &Path, update: &AppUp
     }
     let reply = http
         .get(&update.url)
-        .timeout(Duration::from_secs(600))
+        // Slow links get there; a stuck one is caught by `next_or_stall`.
+        .timeout(Duration::from_secs(6 * 60 * 60))
         .send()
         .await
         .and_then(|r| r.error_for_status())
@@ -121,15 +121,24 @@ pub async fn fetch_checked(http: &reqwest::Client, target: &Path, update: &AppUp
     let mut hasher = Sha256::new();
     let mut done = 0u64;
     let mut stream = reply.bytes_stream();
-    while let Some(chunk) = stream.next().await {
-        let chunk = chunk.map_err(|_| tr!("A conexão caiu durante o download da atualização.").to_string())?;
-        hasher.update(&chunk);
-        file.write_all(&chunk).map_err(|e| e.to_string())?;
-        done += chunk.len() as u64;
-        progress(done, total);
+    let received: Result<(), String> = async {
+        let dropped = || tr!("A conexão caiu durante o download da atualização.").to_string();
+        while let Some(chunk) = crate::net::next_or_stall(&mut stream).await.map_err(|_| dropped())? {
+            let chunk = chunk.map_err(|_| dropped())?;
+            hasher.update(&chunk);
+            file.write_all(&chunk).map_err(|e| e.to_string())?;
+            done += chunk.len() as u64;
+            progress(done, total);
+        }
+        file.sync_all().map_err(|e| e.to_string())
     }
-    file.sync_all().map_err(|e| e.to_string())?;
+    .await;
     drop(file);
+    // A cut download leaves nothing behind (an installer is ~100 MB).
+    if let Err(e) = received {
+        let _ = std::fs::remove_file(&part);
+        return Err(e);
+    }
     let digest = format!("{:x}", hasher.finalize());
     let size_ok = update.size == 0 || done == update.size;
     // No published checksum, no install: a file that can't be checked is never run.

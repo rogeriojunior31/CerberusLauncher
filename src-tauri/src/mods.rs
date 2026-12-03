@@ -294,7 +294,7 @@ pub async fn download(client: &Client, url: &str) -> Result<Vec<u8>, String> {
     if !url.starts_with("https://") {
         return Err(tr!("Endereço de download inválido.").into());
     }
-    let reply = client.get(url).timeout(Duration::from_secs(30 * 60)).send().await.map_err(|_| tr!("Sem conexão com o Thunderstore.").to_string())?;
+    let reply = client.get(url).timeout(Duration::from_secs(6 * 60 * 60)).send().await.map_err(|_| tr!("Sem conexão com o Thunderstore.").to_string())?;
     if !reply.status().is_success() {
         return Err(tr!("O Thunderstore respondeu {}.", reply.status().as_u16()));
     }

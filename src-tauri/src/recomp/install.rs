@@ -9,7 +9,6 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
-use futures_util::StreamExt;
 use reqwest::{Client, StatusCode, header};
 use sha2::{Digest, Sha256};
 use tokio::io::AsyncWriteExt;
@@ -115,7 +114,14 @@ pub async fn download_with(
     let mut tries = 0;
     loop {
         tries += 1;
-        match fetch_into(client, asset, options, &part, &mut hash, &mut done, &mut total, cancel, &report).await {
+        let before = done;
+        let result = fetch_into(client, asset, options, &part, &mut hash, &mut done, &mut total, cancel, &report).await;
+        // A long download on a shaky connection may stop many times: only
+        // failures in a row, with nothing gained between them, use up the tries.
+        if done > before {
+            tries = 1;
+        }
+        match result {
             Ok(()) => break,
             Err(Stop::Cancelled) if cancel.keep.load(Ordering::Relaxed) => return Err(PAUSED.into()),
             Err(Stop::Cancelled) => {
@@ -303,7 +309,8 @@ async fn fetch_into(
 
     let mut stream = reply.bytes_stream();
     let mut pace = super::throttle::Pace::default();
-    while let Some(chunk) = until_cancelled(stream.next(), cancel).await? {
+    // A connection that stops sending without closing is retried (from where it stopped), not waited on for hours.
+    while let Some(chunk) = until_cancelled(crate::net::next_or_stall(&mut stream), cancel).await?.map_err(|_| dropped())? {
         let chunk = chunk.map_err(|_| dropped())?;
         if response_end > 0 && chunk.len() as u64 > response_end.saturating_sub(*done) {
             return Err(Stop::Fatal(tr!("A resposta excede o tamanho anunciado pela release.").into()));

@@ -17,13 +17,12 @@ const MOST: Duration = Duration::from_secs(3600);
 /// Reads an answer's body up to `max` bytes, as it arrives: a server that
 /// says nothing about the size (or lies) and never stops can't fill the memory.
 pub async fn read_limited(reply: Response, max: u64) -> Result<Vec<u8>, String> {
-    use futures_util::StreamExt;
     if reply.content_length().is_some_and(|n| n > max) {
         return Err(tr!("A resposta é grande demais.").into());
     }
     let mut body = Vec::new();
     let mut stream = reply.bytes_stream();
-    while let Some(chunk) = stream.next().await {
+    while let Some(chunk) = next_or_stall(&mut stream).await.map_err(|_| tr!("A conexão parou de responder.").to_string())? {
         let chunk = chunk.map_err(|e| e.without_url().to_string())?;
         if body.len() as u64 + chunk.len() as u64 > max {
             return Err(tr!("A resposta é grande demais.").into());
@@ -32,6 +31,20 @@ pub async fn read_limited(reply: Response, max: u64) -> Result<Vec<u8>, String> 
     }
     Ok(body)
 }
+
+/// No byte for this long: the connection is stuck (Wi-Fi gone, a proxy, a CDN
+/// that stopped sending), not slow. Downloads have no other limit short of
+/// hours, so without this one a frozen download sits still for that long.
+pub const STALL: Duration = Duration::from_secs(45);
+
+/// A stream's next item, or `Err(Stalled)` when none came for `STALL`.
+pub async fn next_or_stall<S: futures_util::Stream + Unpin>(stream: &mut S) -> Result<Option<S::Item>, Stalled> {
+    use futures_util::StreamExt;
+    tokio::time::timeout(STALL, stream.next()).await.map_err(|_| Stalled)
+}
+
+#[derive(Debug)]
+pub struct Stalled;
 
 /// An address over TLS: some stores still hand out `http://` pictures (the
 /// Xbox's store-images), which the window's CSP doesn't load.

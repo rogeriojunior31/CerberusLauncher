@@ -279,7 +279,7 @@ pub fn pull_from_cloud(folders: &Folders, recomp_id: &str, install_dir: &Path) -
     let entry = entry_at(recomp_id, install_dir).ok_or(tr!("Esse recomp não está no catálogo."))?;
     let places = saves::places(&entry.saves);
     let local_dir = folders.backups_dir(recomp_id);
-    let here = saves::current_fingerprint(&places, install_dir);
+    let here = saves::current_fingerprint(&places, install_dir)?;
     // No saves here (reinstalled, or a new PC): nothing to lose, the cloud's come
     // down. Otherwise the game would start empty and that save would win upstairs.
     if here.is_none() {
