@@ -34,24 +34,28 @@ pub fn dlc_ids(manifest: &str) -> Vec<u32> {
     ids
 }
 
-/// Games installed in a Steam library this PC can't reach now (an external
-/// drive unplugged, a network share offline). Their manifests are on that
-/// drive, so they aren't listed as installed; they aren't "not installed" either.
-pub fn on_unreachable_libraries() -> std::collections::HashSet<u32> {
+/// Games installed in a Steam library on a drive that isn't connected now (an
+/// external drive unplugged, a network share offline), with that drive ("E:").
+/// Their manifests are on that drive, so they aren't listed as installed; they
+/// aren't "not installed" either. A library folder deleted from a drive that is
+/// there doesn't count: its games really are gone.
+pub fn on_unreachable_libraries() -> std::collections::HashMap<u32, String> {
     let Some(root) = steam_root() else { return Default::default() };
-    fs::read_to_string(root.join("steamapps").join("libraryfolders.vdf")).map(|text| unreachable_apps(&text, |p| p.join("steamapps").is_dir())).unwrap_or_default()
+    fs::read_to_string(root.join("steamapps").join("libraryfolders.vdf")).map(|text| unreachable_apps(&text, crate::disk::missing_root)).unwrap_or_default()
 }
 
 /// In `libraryfolders.vdf` each folder has its `path` and then, under `apps`,
 /// one line per game: its id and its size.
-fn unreachable_apps(vdf: &str, reachable: impl Fn(&Path) -> bool) -> std::collections::HashSet<u32> {
-    let mut apps = std::collections::HashSet::new();
-    let mut here_reachable = true;
+fn unreachable_apps(vdf: &str, missing: impl Fn(&Path) -> Option<String>) -> std::collections::HashMap<u32, String> {
+    let mut apps = std::collections::HashMap::new();
+    let mut here_missing = None;
     for (key, value) in pairs(vdf) {
         if key == "path" {
-            here_reachable = reachable(Path::new(&value));
-        } else if !here_reachable && let (Ok(app), true) = (key.parse::<u32>(), value.chars().all(|c| c.is_ascii_digit())) {
-            apps.insert(app);
+            here_missing = missing(Path::new(&value));
+        } else if let Some(drive) = &here_missing
+            && let (Ok(app), true) = (key.parse::<u32>(), value.chars().all(|c| c.is_ascii_digit()))
+        {
+            apps.insert(app, drive.clone());
         }
     }
     apps
@@ -388,9 +392,9 @@ mod tests {
 		}
 	}
 }"#;
-        let gone = unreachable_apps(vdf, |p| !p.starts_with("E:"));
-        assert_eq!(gone, [620, 1245620].into_iter().collect());
-        assert!(unreachable_apps(vdf, |_| true).is_empty());
+        let gone = unreachable_apps(vdf, |p| p.starts_with("E:").then(|| "E:".to_string()));
+        assert_eq!(gone, [(620, "E:".to_string()), (1245620, "E:".to_string())].into_iter().collect());
+        assert!(unreachable_apps(vdf, |_| None).is_empty());
     }
 
     #[test]

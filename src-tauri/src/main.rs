@@ -2391,7 +2391,7 @@ fn xbox_art(app: &AppHandle, http: &reqwest::Client, games: &mut [Game]) {
 /// With the Steam Web API on: the account's games this PC hasn't installed, from
 /// the list kept on disk (asked of Steam again in the background once it's an
 /// hour old, and the library is listed again when it changes).
-fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>, unreachable: &std::collections::HashSet<u32>) {
+fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>, unreachable: &std::collections::HashMap<u32, String>) {
     let data = app.state::<DataDir>().0.clone();
     let chosen = settings::load(&data);
     let (Some(key), Some(id)) = (chosen.steam_key, chosen.steam_id) else { return };
@@ -2416,15 +2416,20 @@ fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<
 }
 
 /// The account's Steam games this PC hasn't installed, added once each: one
-/// installed already isn't shown again as not installed, nor one installed on
-/// a drive that isn't connected now (Install would download it all again).
-fn add_owned(games: &mut Vec<Game>, owned: &[achievements::steam_api::Owned], covers: Option<&Path>, unreachable: &std::collections::HashSet<u32>) {
+/// installed already isn't shown again as not installed. One installed on a
+/// drive that isn't connected now is shown as installed there, unavailable
+/// (Install would download it all again).
+fn add_owned(games: &mut Vec<Game>, owned: &[achievements::steam_api::Owned], covers: Option<&Path>, unreachable: &std::collections::HashMap<u32, String>) {
     let installed: std::collections::HashSet<String> = games.iter().map(|g| g.id.clone()).collect();
     let mut added = std::collections::HashSet::new();
     for o in owned {
         let game_id = format!("steam:{}", o.app);
-        if !installed.contains(&game_id) && !unreachable.contains(&o.app) && !o.name.trim().is_empty() && added.insert(game_id) {
-            games.push(steam::not_installed(o.app, &o.name, covers));
+        if !installed.contains(&game_id) && !o.name.trim().is_empty() && added.insert(game_id) {
+            let mut game = steam::not_installed(o.app, &o.name, covers);
+            if let Some(drive) = unreachable.get(&o.app) {
+                game.next_step = cerberus_shared::NextStep::Unavailable { reason: disk::not_connected(drive) };
+            }
+            games.push(game);
         }
     }
 }
@@ -3079,6 +3084,12 @@ fn set_tray_games(app: AppHandle, games: Vec<Game>) {
 fn play(app: AppHandle, game: Game, mode: Option<String>, pad: Option<String>) -> Result<(), String> {
     // What a game reading RECOMPLAUNCHER_MODE and _PAD is told: where Play was pressed, and with what.
     recomp::manifest::set_context(mode.as_deref() == Some("bigpicture"), pad.as_deref() == Some("playstation"));
+    // On a drive that isn't connected: the stores are read again (it may be back
+    // now), and the player is told which drive.
+    if let cerberus_shared::NextStep::Unavailable { reason } = &game.next_step {
+        stores_changed();
+        return Err(reason.clone());
+    }
     // Store games go through their own launcher, which handles updates, DRM and
     // overlays; the rest are started, and watched, by us.
     let url = match &game.source {

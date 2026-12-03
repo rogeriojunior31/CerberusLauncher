@@ -163,6 +163,7 @@ pub fn game_tile(game: &Game, library: Library) -> TileInfo {
         _ if running => tr!("Jogando agora").to_string(),
         // Not on this PC: said plainly, where it comes from (installs from there).
         _ if game.next_step == cerberus_shared::NextStep::Install => tr!("{} · não instalado", source_name(&game.source)),
+        _ if matches!(game.next_step, cerberus_shared::NextStep::Unavailable { .. }) => tr!("{} · disco desconectado", source_name(&game.source)),
         Some(when) => tr!("Jogado {}", format::ago(when)),
         None => source_name(&game.source).to_string(),
     };
@@ -193,7 +194,7 @@ pub fn game_tile(game: &Game, library: Library) -> TileInfo {
         game: Some(game.clone()),
         open: Route::Game(game.id.clone()),
         recomp_id: None,
-        absent: game.next_step == cerberus_shared::NextStep::Install,
+        absent: matches!(game.next_step, cerberus_shared::NextStep::Install | cerberus_shared::NextStep::Unavailable { .. }),
         progress: None,
         marks: copies_marks(game, library),
     }
@@ -343,7 +344,7 @@ pub fn Tile(info: TileInfo) -> impl IntoView {
         (badge, bar)
     };
     // Play (or Install) right on the cover, without opening the page first.
-    let quick = info.game.clone().filter(|g| !matches!(g.next_step, cerberus_shared::NextStep::ChooseCopy { .. } | cerberus_shared::NextStep::Locate { .. })).map(|g| {
+    let quick = info.game.clone().filter(|g| !matches!(g.next_step, cerberus_shared::NextStep::ChooseCopy { .. } | cerberus_shared::NextStep::Locate { .. } | cerberus_shared::NextStep::Unavailable { .. })).map(|g| {
         let (label, icon) = crate::launch_action(&g);
         let label = format!("{label} · {}", g.name);
         view! {
@@ -464,7 +465,7 @@ fn step_hint(game: &Game, library: Library) -> Option<String> {
         }
         cerberus_shared::NextStep::ChooseInput { label } => Some(tr!("Falta: {}. Abra o jogo para escolher.", label)),
         cerberus_shared::NextStep::RunInstaller => Some(tr!("O instalador do recomp ainda não rodou: abra o jogo para terminar.").to_string()),
-        cerberus_shared::NextStep::Locate { reason } => Some(reason.clone()),
+        cerberus_shared::NextStep::Locate { reason } | cerberus_shared::NextStep::Unavailable { reason } => Some(reason.clone()),
         _ => None,
     }
 }
@@ -479,5 +480,6 @@ fn waiting_for(game: &Game) -> Option<&'static str> {
         cerberus_shared::NextStep::Locate { .. } => Some(tr!("Programa não encontrado")),
         // Dimmed already, and under its own filter: no chip on every cover.
         cerberus_shared::NextStep::Install => None,
+        cerberus_shared::NextStep::Unavailable { .. } => Some(tr!("Disco desconectado")),
     }
 }

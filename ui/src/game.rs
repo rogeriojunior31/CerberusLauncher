@@ -524,7 +524,11 @@ fn store_choice(library: Library, id: &str) -> Option<impl IntoView + use<>> {
         .map(|g| {
             let on = g.id == here;
             let store = crate::tiles::source_name(&g.source);
-            let state = if g.next_step == cerberus_shared::NextStep::Install { tr!("não instalado") } else { tr!("instalado") };
+            let state = match g.next_step {
+                cerberus_shared::NextStep::Install => tr!("não instalado"),
+                cerberus_shared::NextStep::Unavailable { .. } => tr!("disco desconectado"),
+                _ => tr!("instalado"),
+            };
             let title = tr!("{} · {}", store, state);
             let logo = crate::tiles::source_marks(&g.source).into_iter().next().and_then(|m| match m.mark {
                 crate::tiles::Mark::Store(name) => Some(view! { <i class=format!("store-logo {name}") aria-hidden="true"></i> }),

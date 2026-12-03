@@ -144,7 +144,13 @@ pub fn copies(games: &[crate::Game]) -> Vec<Vec<String>> {
     let mut groups: Vec<Vec<String>> = by_key
         .into_values()
         .filter_map(|mut list| {
-            list.sort_by_key(|g| (g.next_step == NextStep::Install, std::cmp::Reverse(g.last_played.unwrap_or(0)), store(g)));
+            // A copy that plays first; one on a drive not connected now, then one not installed.
+            let reach = |g: &crate::Game| match g.next_step {
+                NextStep::Install => 2,
+                NextStep::Unavailable { .. } => 1,
+                _ => 0,
+            };
+            list.sort_by_key(|g| (reach(g), std::cmp::Reverse(g.last_played.unwrap_or(0)), store(g)));
             // One copy per store: two of the same store are two games.
             let mut seen = std::collections::HashSet::new();
             list.retain(|g| seen.insert(store(g)));

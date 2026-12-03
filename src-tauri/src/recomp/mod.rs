@@ -930,6 +930,10 @@ fn next_step_with(game: &Game, handoff: Option<&CopyHandoff>, found: Option<&Str
         _ => return NextStep::Play,
     };
     if !exe.is_file() {
+        // On a drive that isn't connected: said, rather than "it's gone".
+        if let Some(drive) = crate::disk::missing_root(exe) {
+            return NextStep::Locate { reason: crate::disk::not_connected(&drive) };
+        }
         let what = if game.setup_pending { tr!("O instalador") } else { tr!("O programa do jogo") };
         return NextStep::Locate { reason: tr!("{1} não está mais em {0}.", exe.display(), what) };
     }
