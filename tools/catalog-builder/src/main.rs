@@ -10,6 +10,8 @@
 //!
 //! `discover` never adds to the catalog itself: it writes `catalog/candidates.json`,
 //! which a person reviews (the weekly Action opens a pull request with it).
+//! Repositories already in the catalog, or listed in `catalog/rejected.json` after
+//! a review, are left out, so a rejected project does not come back the next day.
 
 mod assets;
 mod github;
@@ -24,6 +26,8 @@ use github::GitHub;
 
 const CATALOG: &str = "src-tauri/catalog/recomps.json";
 const CANDIDATES: &str = "src-tauri/catalog/candidates.json";
+/// Repositories a person already reviewed and turned down. `discover` skips them.
+const REJECTED: &str = "src-tauri/catalog/rejected.json";
 
 /// Searches that find recompilations, decompilation ports and native PC ports.
 const SEARCHES: &[&str] = &[
@@ -175,6 +179,26 @@ fn candidate(repo: &github::Repo, fields: Map<String, Value>) -> Value {
     value
 }
 
+/// `owner/name` values from `rejected.json`, compared without regard to letter case.
+fn rejected_repos(root: &Path) -> Result<Vec<String>, String> {
+    let path = root.join(REJECTED);
+    let list = read_list(&path)?;
+    let mut repos = Vec::new();
+    for entry in &list {
+        let Some(repo) = entry.get("repo").and_then(Value::as_str).map(str::trim).filter(|s| !s.is_empty()) else {
+            return Err(format!("{}: entrada sem repo", path.display()));
+        };
+        repos.push(repo.to_lowercase());
+    }
+    Ok(repos)
+}
+
+/// True when this repository is already in the catalog or was reviewed and rejected.
+fn already_reviewed(repo: &str, known: &[String], rejected: &[String]) -> bool {
+    let key = repo.to_lowercase();
+    known.contains(&key) || rejected.contains(&key)
+}
+
 fn discover(root: &Path) -> Result<(), String> {
     let gh = GitHub::new();
     if !gh.has_token() {
@@ -182,6 +206,7 @@ fn discover(root: &Path) -> Result<(), String> {
     }
     let catalog = read_list(&root.join(CATALOG))?;
     let known: Vec<String> = catalog.iter().filter_map(|e| e.get("repo")?.as_str().map(str::to_lowercase)).collect();
+    let rejected = rejected_repos(root)?;
     let mut seen: Vec<String> = Vec::new();
     let mut candidates = Vec::new();
     for query in SEARCHES {
@@ -194,7 +219,7 @@ fn discover(root: &Path) -> Result<(), String> {
         };
         for repo in repos {
             let key = repo.full_name.to_lowercase();
-            if known.contains(&key) || seen.contains(&key) || repo.fork || repo.archived || repo.stargazers_count < MIN_STARS {
+            if already_reviewed(&key, &known, &rejected) || seen.contains(&key) || repo.fork || repo.archived || repo.stargazers_count < MIN_STARS {
                 continue;
             }
             seen.push(key);
@@ -235,6 +260,38 @@ mod tests {
         assert_eq!(entry["tag"], "v2");
         assert_eq!(entry["about"], "Escrito à mão");
         assert_eq!(entry["saves"][0], "{local}/X/saves");
+    }
+
+    #[test]
+    fn a_reviewed_repo_is_not_discovered_again() {
+        let known = vec!["zelda64recomp/zelda64recomp".to_string()];
+        let rejected = vec!["n64recomp/n64recomp".to_string()];
+        assert!(already_reviewed("Zelda64Recomp/Zelda64Recomp", &known, &rejected));
+        assert!(already_reviewed("N64Recomp/N64Recomp", &known, &rejected));
+        assert!(!already_reviewed("dev/Cool-Game-Recomp", &known, &rejected));
+    }
+
+    #[test]
+    fn the_rejected_list_names_a_repo_a_reason_and_a_date() {
+        let list = read_list(&workspace_root().join(REJECTED)).expect("rejected.json");
+        assert!(!list.is_empty());
+        for entry in &list {
+            let repo = entry.get("repo").and_then(Value::as_str).unwrap_or("");
+            assert!(repo.contains('/'), "{repo}");
+            assert!(!entry.get("reason").and_then(Value::as_str).unwrap_or("").trim().is_empty(), "{repo}");
+            assert_eq!(entry.get("date").and_then(Value::as_str).unwrap_or("").len(), 10, "{repo}");
+        }
+    }
+
+    #[test]
+    fn candidates_are_not_already_in_the_catalog_or_rejected() {
+        let root = workspace_root();
+        let known: Vec<String> = read_list(&root.join(CATALOG)).unwrap().iter().filter_map(|e| e.get("repo")?.as_str().map(|s| s.to_lowercase())).collect();
+        let rejected = rejected_repos(&root).unwrap();
+        for entry in read_list(&root.join(CANDIDATES)).unwrap() {
+            let repo = entry.get("repo").and_then(Value::as_str).unwrap_or("");
+            assert!(!already_reviewed(repo, &known, &rejected), "{repo} já foi revisado");
+        }
     }
 
     #[test]
