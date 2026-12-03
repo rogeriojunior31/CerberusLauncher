@@ -2050,5 +2050,6 @@
   "Não foi possível ler os saves: {}": "Couldn't read the saves: {}",
   "A conexão parou de responder.": "The connection stopped responding.",
   "O mod traz dois arquivos chamados {}; nada foi instalado. A página dele explica como instalar.": "The mod has two files named {}; nothing was installed. Its page explains how to install it.",
-  "O jogo já trocou esse arquivo por uma versão própria (uma atualização ou verificação de arquivos); a cópia antiga foi descartada e nada foi mudado.": "The game has already replaced this file with its own version (an update or a file check); the old copy was dropped and nothing was changed."
+  "O jogo já trocou esse arquivo por uma versão própria (uma atualização ou verificação de arquivos); a cópia antiga foi descartada e nada foi mudado.": "The game has already replaced this file with its own version (an update or a file check); the old copy was dropped and nothing was changed.",
+  "O arquivo baixado está corrompido: um item é maior do que diz ({}).": "The downloaded file is damaged: an item is bigger than it says ({})."
 }

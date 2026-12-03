@@ -172,19 +172,35 @@ fn github_limit(reply: &Response) -> Option<Option<Duration>> {
     Some((reset > now).then(|| Duration::from_secs(reset - now)))
 }
 
+/// What a server error rests: the host and the first three parts of the path
+/// (`api.github.com/repos/owner/project`).
+fn resource_of(url: &reqwest::Url) -> String {
+    let path: Vec<&str> = url.path_segments().map(|s| s.filter(|p| !p.is_empty()).take(3).collect()).unwrap_or_default();
+    format!("{}/{}", url.host_str().unwrap_or_default(), path.join("/"))
+}
+
 /// Sends the request unless its site is resting, and notes how the site answered.
 pub async fn send(request: RequestBuilder) -> Result<Response, Failed> {
     let (client, built) = request.build_split();
     // Errors never carry the address: it can hold a key or a token (`?key=`, `access_token=`).
     let request = built.map_err(|e| Failed::Network(e.without_url()))?;
     let host = request.url().host_str().unwrap_or_default().to_string();
-    if let Some(left) = with(|h| h.resting(&host, Instant::now())) {
+    let resource = resource_of(request.url());
+    let resting = with(|h| {
+        let now = Instant::now();
+        h.resting(&host, now).max(h.resting(&resource, now))
+    });
+    if let Some(left) = resting {
         return Err(Failed::Resting(left));
     }
     match client.execute(request).await {
+        // "Too many requests" is about the whole site; a server error is about
+        // what was asked (one repository's releases failing must not stop the
+        // checks of every other recomp on api.github.com).
         Ok(reply) if overloaded(reply.status()) => {
             let asked = retry_after(&reply);
-            with(|h| h.failed(&host, Instant::now(), asked));
+            let key = if reply.status() == StatusCode::TOO_MANY_REQUESTS { &host } else { &resource };
+            with(|h| h.failed(key, Instant::now(), asked));
             Ok(reply)
         }
         Ok(reply) if github_limit(&reply).is_some() => {
@@ -193,7 +209,10 @@ pub async fn send(request: RequestBuilder) -> Result<Response, Failed> {
             Ok(reply)
         }
         Ok(reply) => {
-            with(|h| h.answered(&host));
+            with(|h| {
+                h.answered(&host);
+                h.answered(&resource);
+            });
             Ok(reply)
         }
         Err(e) => {
@@ -282,6 +301,21 @@ mod tests {
             Ok(_) => String::new(),
         };
         assert!(!text.contains("SECRET") && !text.contains("TOKEN"), "{text}");
+    }
+
+    #[test]
+    fn a_server_error_rests_only_what_was_asked() {
+        let url = |u: &str| reqwest::Url::parse(u).unwrap();
+        let a = resource_of(&url("https://api.github.com/repos/one/game/releases?per_page=5"));
+        let b = resource_of(&url("https://api.github.com/repos/two/other/releases"));
+        assert_eq!(a, "api.github.com/repos/one/game");
+        assert_ne!(a, b);
+        let mut hosts = Hosts::default();
+        let t = Instant::now();
+        hosts.failed(&a, t, None);
+        assert!(hosts.resting(&a, t).is_some());
+        assert_eq!(hosts.resting(&b, t), None);
+        assert_eq!(hosts.resting("api.github.com", t), None);
     }
 
     #[test]

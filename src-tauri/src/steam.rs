@@ -5,8 +5,22 @@ use std::path::{Path, PathBuf};
 
 use cerberus_shared::{Game, Source};
 
-/// Steamworks Common Redistributables: installed with many games, but not playable.
-const NOT_GAMES: &[u32] = &[228980];
+/// Installed through Steam, but not games: Steamworks Common Redistributables,
+/// the Source SDK bases mods need, SteamVR, and the Linux runtimes and Proton
+/// versions (Steam on Linux, or a library shared with it).
+const NOT_GAMES: &[u32] = &[
+    228980, // Steamworks Common Redistributables
+    215, 218, 243730, 243750, // Source SDK Base 2006, 2007, 2013 Singleplayer, 2013 Multiplayer
+    250820, // SteamVR
+    1070560, 1391110, 1628350, // Steam Linux Runtime, Soldier, Sniper
+    930400, 961940, 1113280, 1245040, 1420170, 1580130, 1887720, 2348590, 2805730, // Proton 3.7 to 9.0
+    1493710, 1161040, 1826330, // Proton Experimental, BattlEye and EasyAntiCheat runtimes
+];
+
+/// A server program a game ships apart ("ARK Dedicated Server"): run by hosts, not played.
+fn is_server(name: &str) -> bool {
+    name.trim_end().to_lowercase().ends_with("dedicated server")
+}
 
 /// Put before a DLC's app id in a game's `dlcs` until its name is known
 /// (`main.rs` swaps it for the name, from the store, kept on disk).
@@ -156,6 +170,9 @@ fn read_manifest(path: &Path, library: &Path, covers: &Path) -> Option<Game> {
         }
     }
     let name = first_value(&text, "name")?;
+    if is_server(&name) {
+        return None;
+    }
     let install_dir = first_value(&text, "installdir")?;
     let install_dir = library.join("steamapps").join("common").join(install_dir);
     let cover_url = format!("https://cdn.cloudflare.steamstatic.com/steam/apps/{}/library_600x900.jpg", app_id);
@@ -323,6 +340,25 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn tools_and_servers_are_not_listed_as_games() {
+        let dir = tempfile::tempdir().unwrap();
+        let manifest = |id: u32, name: &str| {
+            let path = dir.path().join(format!("appmanifest_{id}.acf"));
+            fs::write(&path, format!("\"AppState\"
+{{
+\"appid\" \"{id}\"
+\"name\" \"{name}\"
+\"installdir\" \"x\"
+\"StateFlags\" \"4\"
+}}")).unwrap();
+            read_manifest(&path, dir.path(), dir.path())
+        };
+        assert!(manifest(243730, "Source SDK Base 2013 Singleplayer").is_none());
+        assert!(manifest(376030, "ARK Dedicated Server").is_none());
+        assert!(manifest(620, "Portal 2").is_some());
+    }
 
     #[test]
     fn reads_flat_keys_from_a_manifest() {
