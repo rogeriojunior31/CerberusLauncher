@@ -621,8 +621,8 @@ pub fn bios_dir(id: &str, exe: &Path) -> Option<PathBuf> {
         "pcsx2" if portable(exe) => Some(beside.join("bios")),
         "pcsx2" => documents().map(|d| d.join("PCSX2").join("bios")),
         "rpcs3" => Some(beside.join("dev_flash").join("sys").join("external")),
-        // The system software's own modules, in the Vita's vs0.
-        "vita3k" => vita3k_fs(exe).into_iter().map(|fs| fs.join("vs0").join("sys").join("external")).find(|d| d.is_dir()).or_else(|| vita3k_fs(exe).into_iter().next().map(|fs| fs.join("vs0").join("sys").join("external"))),
+        // The Vita's system partition, vs0: Vita3K counts its firmware installed when it isn't empty.
+        "vita3k" => vita3k_fs(exe).into_iter().map(|fs| fs.join("vs0")).find(|d| d.is_dir()).or_else(|| vita3k_fs(exe).into_iter().next().map(|fs| fs.join("vs0"))),
         _ => None,
     }
 }
