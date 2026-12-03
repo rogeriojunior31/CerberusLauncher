@@ -1249,6 +1249,8 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                 "retroarch" if console == "ps2" && !v.ps2_bios => Ready::NeedsBios,
                 "retroarch" => Ready::Yes,
                 "" => Ready::NoEmulator,
+                "custom" if s.custom.iter().any(|c| c.console == console && c.found) => Ready::Yes,
+                "custom" => Ready::NoEmulator,
                 id => match emulator(id) {
                     Some(e) if e.exe.is_none() => Ready::NoEmulator,
                     Some(e) if e.bios == Some(false) => Ready::NeedsBios,
@@ -1359,6 +1361,64 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                     </div>
                 }
             }).collect_view();
+
+            // Any other program the player already uses, with how it takes the game.
+            let custom_card = {
+                let (c_pick, c_use, c_forget) = (console.clone(), console.clone(), console.clone());
+                let pick = move |_| {
+                    let console = c_pick.clone();
+                    act("custom", Box::pin(async move { api::pick_custom_emulator(&console).await.map(|_| String::new()) }));
+                };
+                match s.custom.iter().find(|c| c.console == console).cloned() {
+                    Some(c) => {
+                        let chosen = who == "custom";
+                        let c_args = console.clone();
+                        let status = if !c.found { tr!("Programa não encontrado").to_string() } else if chosen { tr!("Abre os seus jogos · seu emulador").to_string() } else { tr!("Seu emulador").to_string() };
+                        view! {
+                            <div class="who-card custom" class:on=chosen && c.found class:installed=c.found>
+                                {emulator_badge("custom", &c.name)}
+                                <div class="who-t">
+                                    <b>{c.name.clone()}</b>
+                                    <small title=c.exe.clone()>{status}</small>
+                                </div>
+                                <div class="row">
+                                    {(!chosen && c.found).then(|| view! {
+                                        <button type="button" class="btn sm" disabled=disabled on:click=move |_| {
+                                            let console = c_use.clone();
+                                            act("who", Box::pin(async move { api::set_play_with(&console, "custom").await.map(|_| String::new()) }));
+                                        }>{tr!("Usar este")}</button>
+                                    })}
+                                    <button type="button" class="btn sm" disabled=disabled on:click=pick>{tr!("Trocar programa")}</button>
+                                    <button type="button" class="btn sm" disabled=disabled on:click=move |_| {
+                                        let console = c_forget.clone();
+                                        act("custom", Box::pin(async move { api::forget_custom_emulator(&console).await.map(|_| String::new()) }));
+                                    }>{tr!("Remover")}</button>
+                                </div>
+                                {(chosen && c.found).then(|| view! { <span class="who-check" aria-label=tr!("Em uso")><Svg icon=Icon::Check size=14 /></span> })}
+                                <label class="custom-args">
+                                    <span>{tr!("Argumentos: {rom} é onde entra o caminho do jogo")}</span>
+                                    <input type="text" spellcheck="false" prop:value=c.args.clone() disabled=disabled on:change=move |e| {
+                                        let (console, args) = (c_args.clone(), event_target_value(&e));
+                                        act("custom-args", Box::pin(async move { api::set_custom_args(&console, &args).await.map(|_| tr!("Argumentos salvos.").to_string()) }));
+                                    } />
+                                </label>
+                            </div>
+                        }.into_any()
+                    }
+                    None => view! {
+                        <div class="who-card custom">
+                            <span class="emu-ico letter" aria-hidden="true">"+"</span>
+                            <div class="who-t">
+                                <b>{tr!("Outro emulador")}</b>
+                                <small>{tr!("Qualquer programa que você já usa para esse console")}</small>
+                            </div>
+                            <div class="row">
+                                <button type="button" class="btn sm" disabled=disabled on:click=pick><Svg icon=Icon::Folder size=16 />{tr!("Escolher programa")}</button>
+                            </div>
+                        </div>
+                    }.into_any(),
+                }
+            };
 
             // What the chosen emulator still needs from the player's console.
             let needs = match who.as_str() {
@@ -1481,7 +1541,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                         } else {
                             tr!("Cada emulador vem da página oficial do projeto, sem BIOS nem firmware: esses arquivos são do seu console.")
                         }}</p>
-                        <div class="who-grid">{cards}</div>
+                        <div class="who-grid">{cards}{custom_card}</div>
                     </section>
                     {needs.map(|n| {
                         let heading = match (ready, who.as_str()) {
@@ -1512,6 +1572,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
             let who_name = match who.as_str() {
                 "" => None,
                 "retroarch" => Some("RetroArch".to_string()),
+                "custom" => s.custom.iter().find(|c| c.console == console).map(|c| c.name.clone()),
                 id => emulator(id).map(|e| e.name),
             };
             let n = mine(console);

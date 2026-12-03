@@ -681,7 +681,7 @@ Nada aqui precisa de servidor próprio, salvo onde está marcado.
 - [x] mGBA, melonDS, Azahar, Flycast, RMG, Snes9x, Mesen e ares: Game Boy/GBA, DS, 3DS, Dreamcast, N64, SNES, PC Engine,
       32X e Sega CD fora do RetroArch, pelas releases oficiais (03/12/2026, issue #27; os saves deles ainda não entram no backup).
 - [ ] Jogos em pasta: PS4 (shadPS4, `CUSA…/eboot.bin`) e PS3 sem ISO (`PS3_GAME/USRDIR/EBOOT.BIN`); o scanner só acha arquivos. — M
-- [ ] Emulador personalizado por console (qualquer programa, argumentos com `{rom}`). — P
+- [x] Emulador personalizado por console (qualquer programa, argumentos com `{rom}`) (03/12/2026, issue #27).
 - [x] Selo de origem na capa (loja, Recomp, emulador e console) e fotos reais dos consoles (25/11/2026).
 
 ### 6.6 Big Picture (prioridade 6)

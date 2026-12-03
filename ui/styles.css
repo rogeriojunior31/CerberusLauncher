@@ -2031,6 +2031,9 @@ body:has(.tv) .toast { font-size: 1.3vw; padding: 1vw 1.4vw; border-radius: 1vw;
 .who-card .who-t small { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .who-card .row { gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .who-card.on .who-t b { color: #86efac; }
+.who-card.custom { flex-wrap: wrap; }
+.who-card .custom-args { flex-basis: 100%; display: flex; flex-direction: column; gap: 4px; padding-left: 48px; font-size: 12px; color: var(--muted); }
+.who-card .custom-args input { width: 100%; font-family: ui-monospace, Consolas, monospace; }
 .who-check { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #4ade80; color: #04140b; flex: none; }
 @media (max-width: 760px) { .cd-head { flex-direction: column; align-items: flex-start; } .cd-art { width: 160px; } }
 .cd-sec .emu-line > .row { margin-left: auto; gap: 8px; } .cd-sec .emu-line > .row .btn { margin-left: 0; }

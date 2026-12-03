@@ -973,10 +973,26 @@ pub struct StandaloneView {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct StandaloneStatus {
     pub emulators: Vec<StandaloneView>,
+    /// The player's own emulators, by console.
+    #[serde(default)]
+    pub custom: Vec<CustomEmulatorView>,
     /// Console → "retroarch" or an emulator id: who opens its games now.
     pub play_with: Vec<(String, String)>,
     pub use_folders: bool,
     pub folders: Vec<String>,
+}
+
+/// A program the player picked as a console's emulator.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CustomEmulatorView {
+    pub console: String,
+    /// As its program is called ("bsnes").
+    pub name: String,
+    pub exe: String,
+    /// `{rom}` is where the game's path goes.
+    pub args: String,
+    /// The program is still there.
+    pub found: bool,
 }
 
 /// Emulation as Configurações shows it.

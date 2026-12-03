@@ -241,6 +241,39 @@ pub const ALL: &[Emulator] = &[
     },
 ];
 
+/// A custom emulator's arguments: words split at spaces, a quoted part kept
+/// whole, `{rom}` replaced by the game's path (added at the end when missing).
+pub fn custom_args(template: &str, rom: &Path) -> Vec<String> {
+    let rom = path(rom);
+    let mut words: Vec<String> = Vec::new();
+    let (mut word, mut quoted, mut started) = (String::new(), false, false);
+    for c in template.chars() {
+        match c {
+            '"' => {
+                quoted = !quoted;
+                started = true;
+            }
+            c if c.is_whitespace() && !quoted => {
+                if started {
+                    words.push(std::mem::take(&mut word));
+                    started = false;
+                }
+            }
+            c => {
+                word.push(c);
+                started = true;
+            }
+        }
+    }
+    if started {
+        words.push(word);
+    }
+    if !words.iter().any(|w| w.contains("{rom}")) {
+        words.push("{rom}".to_string());
+    }
+    words.into_iter().map(|w| w.replace("{rom}", &rom)).collect()
+}
+
 /// Vita3K opens an installed game by its id: its folder's name (ux0/app/PCSE00000/eboot.bin).
 fn vita3k_args(rom: &Path) -> Vec<String> {
     let id = rom.parent().and_then(Path::file_name).map(|n| n.to_string_lossy().into_owned()).unwrap_or_default();
@@ -1063,6 +1096,17 @@ mod tests {
         let program = [b"MZ stub ".as_slice(), b"7z\xBC\xAF\x27\x1C", b" more code ", &archive].concat();
         assert_eq!(seven_zip_inside(&program), Some(program.len() - archive.len()));
         assert_eq!(seven_zip_inside(b"MZ plain program, 7z\xBC\xAF\x27\x1C no archive"), None);
+    }
+
+    #[test]
+    fn custom_arguments_put_the_game_where_asked() {
+        let rom = Path::new(r"D:\My Games\Sonic.md");
+        assert_eq!(custom_args(r#""{rom}""#, rom), vec![r"D:\My Games\Sonic.md"]);
+        assert_eq!(custom_args(r#"-f --load "{rom}" -x"#, rom), vec!["-f", "--load", r"D:\My Games\Sonic.md", "-x"]);
+        assert_eq!(custom_args("--rom={rom}", rom), vec![r"--rom=D:\My Games\Sonic.md"]);
+        assert_eq!(custom_args("  -fullscreen  ", rom), vec!["-fullscreen", r"D:\My Games\Sonic.md"]);
+        assert_eq!(custom_args("", rom), vec![r"D:\My Games\Sonic.md"]);
+        assert_eq!(custom_args(r#"-title "" {rom}"#, rom), vec!["-title", "", r"D:\My Games\Sonic.md"]);
     }
 
     #[test]

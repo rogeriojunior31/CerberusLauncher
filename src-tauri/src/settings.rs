@@ -6,6 +6,19 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
+/// An emulator Cerberus doesn't know, picked by the player for one console.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CustomEmulator {
+    pub exe: PathBuf,
+    /// What it's opened with; `{rom}` is where the game's path goes.
+    #[serde(default = "rom_alone")]
+    pub args: String,
+}
+
+pub fn rom_alone() -> String {
+    "\"{rom}\"".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Settings {
     /// Where new recomps are installed; `None` for the default inside the data folder.
@@ -101,7 +114,10 @@ pub struct Settings {
     /// Standalone emulators the player pointed at, by id ("pcsx2" → its program).
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub emulators: std::collections::BTreeMap<String, PathBuf>,
-    /// Which emulator plays each console ("retroarch" or a standalone id); unset: the usual one.
+    /// The player's own emulator for a console: any program, and how it takes the game.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub custom_emulators: std::collections::BTreeMap<String, CustomEmulator>,
+    /// Which emulator plays each console ("retroarch", a standalone id or "custom"); unset: the usual one.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub play_with: std::collections::BTreeMap<String, String>,
     /// The folders the emulators already list games from are looked through too.

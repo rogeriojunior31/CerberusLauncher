@@ -2057,5 +2057,16 @@
   "Está em {}, que não está conectado agora. Conecte e tente de novo.": "Está en {}, que no está conectado ahora. Conéctalo e inténtalo de nuevo.",
   "Saves e estados salvos em {}. Os 10 backups mais recentes ficam guardados.": "Partidas guardadas y estados guardados en {}. Se conservan las 10 copias de seguridad más recientes.",
   "O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.": "Cerberus aún no copia las partidas guardadas de {}. Haz una copia desde el propio emulador.",
-  "Instale o {} em Configurações › Emulação para jogar os jogos desse console.": "Instala {} en Configuración › Emulación para jugar los juegos de esta consola."
+  "Instale o {} em Configurações › Emulação para jogar os jogos desse console.": "Instala {} en Configuración › Emulación para jugar los juegos de esta consola.",
+  "Abre os seus jogos · seu emulador": "Abre tus juegos · tu emulador",
+  "Argumentos salvos.": "Argumentos guardados.",
+  "Argumentos: {rom} é onde entra o caminho do jogo": "Argumentos: {rom} es donde va la ruta del juego",
+  "Escolher programa": "Elegir programa",
+  "O programa escolhido para esse console não foi encontrado. Escolha outro em Configurações › Emulação.": "No se encontró el programa elegido para esta consola. Elige otro en Configuración › Emulación.",
+  "Outro emulador": "Otro emulador",
+  "Programa do emulador": "Programa del emulador",
+  "Programas": "Programas",
+  "Qualquer programa que você já usa para esse console": "Cualquier programa que ya uses para esta consola",
+  "Seu emulador": "Tu emulador",
+  "Trocar programa": "Cambiar programa"
 }

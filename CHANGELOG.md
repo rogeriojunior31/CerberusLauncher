@@ -30,6 +30,7 @@
   - mGBA (Game Boy, Color e Advance), melonDS (Nintendo DS), Azahar (Nintendo 3DS) e Flycast (Dreamcast);
   - RMG (Nintendo 64), Snes9x (Super Nintendo), Mesen (NES, SNES, Game Boy, Master System, Game Gear e PC Engine) e ares (do NES ao N64, Mega Drive, 32X e Sega CD).
 - Os jogos de DS, 3DS, Dreamcast, PC Engine, 32X e Sega CD, que antes não abriam, agora jogam. Nos outros consoles dá para trocar o RetroArch pelo emulador que você preferir.
+- **Outro emulador:** em cada console de Configurações › Emulação dá para escolher qualquer programa que você já usa e dizer como ele recebe o jogo (`{rom}` é o caminho). O tempo de jogo e o histórico contam como nos outros.
 - Arquivos `.gdi` são reconhecidos como Dreamcast, e `.pce` como PC Engine, em qualquer pasta. Pedido na [issue #27](https://github.com/rogeriojunior31/CerberusLauncher/issues/27).
 
 ### Biblioteca

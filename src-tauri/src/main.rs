@@ -664,6 +664,13 @@ fn play_classic(app: AppHandle, path: String, console: String, disc: Option<usiz
     // header) wins over what the page guessed from folder names.
     let console = console_for(&known.system, console);
     let chosen = settings::load(&data);
+    if chosen.play_with.get(&console).is_some_and(|w| w == "custom") {
+        let custom = chosen.custom_emulators.get(&console).filter(|c| c.exe.is_file()).cloned();
+        return match custom {
+            Some(custom) => play_custom(app, path, rom, custom),
+            None => Err(tr!("O programa escolhido para esse console não foi encontrado. Escolha outro em Configurações › Emulação.").into()),
+        };
+    }
     let retroarch = emulation::retroarch(&data, picked.as_deref());
     if let Some((emulator, exe)) = standalone_for(&data, &chosen, &console, retroarch.is_some()) {
         // DuckStation and Dolphin swap discs from a list too: all of them, not disc 1 alone.
@@ -751,9 +758,12 @@ fn watch_classic(app: AppHandle, path: String, mut child: std::process::Child, s
         play_log::record(&data, &id, seconds, now);
         trail::note(&app, &id, tk!("Partida"), &saved.map(|_| if seconds < 60 { tr!("Menos de 1 min jogado").to_string() } else { sessions::played_text(seconds / 60 * 60) }));
         // The emulator's saves (memory cards, states), copied as the recomps' are.
+        // Only where Cerberus knows where they are: the others aren't a failure after every game.
         let (emulator_id, emulator_exe) = &emulator;
-        let copied = emulator_saves::backup(&data, emulator_id, emulator_exe, tk!("Depois de jogar"));
-        trail::note(&app, &id, tk!("Backup depois de jogar"), &sessions::backup_outcome(&copied));
+        if emulator_saves::places(emulator_id, emulator_exe).is_some() {
+            let copied = emulator_saves::backup(&data, emulator_id, emulator_exe, tk!("Depois de jogar"));
+            trail::note(&app, &id, tk!("Backup depois de jogar"), &sessions::backup_outcome(&copied));
+        }
         let _ = app.emit("catalog-changed", ());
         background::classic_ended(&app);
     });
@@ -840,12 +850,19 @@ fn classic_players(app: AppHandle) -> Vec<cerberus_shared::ClassicPlayer> {
     for emulator in standalone::ALL {
         consoles.extend(emulator.consoles.iter().copied());
     }
+    consoles.extend(chosen.custom_emulators.keys().map(String::as_str));
     consoles.sort_unstable();
     consoles.dedup();
     consoles
         .into_iter()
         .map(|console| {
-            let (name, problem) = if let Some((emulator, _)) = standalone_for(&data, &chosen, console, retroarch.is_some()) {
+            let custom = chosen.play_with.get(console).is_some_and(|w| w == "custom");
+            let (name, problem) = if custom {
+                match chosen.custom_emulators.get(console) {
+                    Some(c) if c.exe.is_file() => (Some(custom_name(&c.exe)), None),
+                    _ => (None, Some(tr!("O programa escolhido para esse console não foi encontrado. Escolha outro em Configurações › Emulação.").to_string())),
+                }
+            } else if let Some((emulator, _)) = standalone_for(&data, &chosen, console, retroarch.is_some()) {
                 (Some(emulator.name.to_string()), None)
             } else {
                 match (&retroarch, emulation::core_for(console)) {
@@ -858,6 +875,27 @@ fn classic_players(app: AppHandle) -> Vec<cerberus_shared::ClassicPlayer> {
             cerberus_shared::ClassicPlayer { console: console.to_string(), name, problem }
         })
         .collect()
+}
+
+/// A custom emulator's name, as its program is called ("bsnes" for bsnes.exe).
+fn custom_name(exe: &Path) -> String {
+    exe.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
+}
+
+/// Plays a classic in the player's own emulator: play time and history, no achievements.
+fn play_custom(app: AppHandle, path: String, rom: PathBuf, custom: settings::CustomEmulator) -> Result<(), String> {
+    let name = custom_name(&custom.exe);
+    let mut command = std::process::Command::new(&custom.exe);
+    command.args(standalone::custom_args(&custom.args, &rom));
+    if let Some(dir) = custom.exe.parent() {
+        command.current_dir(dir);
+    }
+    let id = format!("classic:{path}");
+    let result = command.spawn().map_err(|e| tr!("Não foi possível abrir o {}: {}", name, e));
+    trail::note(&app, &id, tk!("Jogar clássico"), &result.as_ref().map(|_| tr!("Aberto no {}", name)).map_err(Clone::clone));
+    let child = result?;
+    watch_classic(app, path, child, cheevos::Session::default(), ("custom", custom.exe));
+    Ok(())
 }
 
 /// Plays a classic in a standalone emulator, with achievements and play time as with RetroArch.
@@ -901,6 +939,17 @@ fn standalone_status_now(data: &Path) -> cerberus_shared::StandaloneStatus {
         })
         .collect();
     cerberus_shared::StandaloneStatus {
+        custom: chosen
+            .custom_emulators
+            .iter()
+            .map(|(console, c)| cerberus_shared::CustomEmulatorView {
+                console: console.clone(),
+                name: custom_name(&c.exe),
+                exe: c.exe.display().to_string(),
+                args: c.args.clone(),
+                found: c.exe.is_file(),
+            })
+            .collect(),
         emulators: standalone::status(data, &chosen.emulators),
         play_with,
         use_folders: chosen.emulator_folders,
@@ -955,6 +1004,47 @@ async fn pick_standalone(app: AppHandle, id: String) -> Result<cerberus_shared::
     }
     settings::update(&data, |s| s.emulators.insert(id, exe))?;
     let _ = rescan_roms(&app).await;
+    Ok(standalone_status_now(&data))
+}
+
+/// Picks any program as this console's emulator, and uses it from now on.
+#[tauri::command]
+async fn pick_custom_emulator(app: AppHandle, console: String) -> Result<cerberus_shared::StandaloneStatus, String> {
+    let dialog = app.dialog().file().set_title(tr!("Programa do emulador")).add_filter(tr!("Programas"), &["exe"]);
+    let picked = tauri::async_runtime::spawn_blocking(move || dialog.blocking_pick_file()).await.map_err(|e| e.to_string())?;
+    let data = app.state::<DataDir>().0.clone();
+    let Some(picked) = picked else { return Ok(standalone_status_now(&data)) };
+    let exe = picked.into_path().map_err(|e| e.to_string())?;
+    settings::update(&data, |s| {
+        let args = s.custom_emulators.get(&console).map_or_else(settings::rom_alone, |c| c.args.clone());
+        s.custom_emulators.insert(console.clone(), settings::CustomEmulator { exe, args });
+        s.play_with.insert(console, "custom".to_string());
+    })?;
+    Ok(standalone_status_now(&data))
+}
+
+/// How the console's own emulator takes the game (`{rom}` for its path).
+#[tauri::command]
+fn set_custom_args(app: AppHandle, console: String, args: String) -> Result<cerberus_shared::StandaloneStatus, String> {
+    let data = app.state::<DataDir>().0.clone();
+    settings::update(&data, |s| {
+        if let Some(c) = s.custom_emulators.get_mut(&console) {
+            c.args = if args.trim().is_empty() { settings::rom_alone() } else { args.trim().to_string() };
+        }
+    })?;
+    Ok(standalone_status_now(&data))
+}
+
+/// Forgets the console's own emulator; its games go back to the usual one.
+#[tauri::command]
+fn forget_custom_emulator(app: AppHandle, console: String) -> Result<cerberus_shared::StandaloneStatus, String> {
+    let data = app.state::<DataDir>().0.clone();
+    settings::update(&data, |s| {
+        s.custom_emulators.remove(&console);
+        if s.play_with.get(&console).is_some_and(|w| w == "custom") {
+            s.play_with.remove(&console);
+        }
+    })?;
     Ok(standalone_status_now(&data))
 }
 
@@ -1035,11 +1125,12 @@ async fn install_all_cores(app: AppHandle, http: State<'_, reqwest::Client>) -> 
 /// Which emulator opens a console's games: "retroarch" or a standalone id.
 #[tauri::command(async)]
 fn set_play_with(app: AppHandle, console: String, who: String) -> Result<cerberus_shared::StandaloneStatus, String> {
-    let ok = who == "retroarch" && emulation::core_for(&console).is_some() || standalone::find(&who).is_some_and(|e| e.consoles.contains(&console.as_str()));
+    let data = app.state::<DataDir>().0.clone();
+    let custom = who == "custom" && settings::load(&data).custom_emulators.contains_key(&console);
+    let ok = custom || who == "retroarch" && emulation::core_for(&console).is_some() || standalone::find(&who).is_some_and(|e| e.consoles.contains(&console.as_str()));
     if !ok {
         return Err(tr!("Esse emulador não roda jogos desse console.").into());
     }
-    let data = app.state::<DataDir>().0.clone();
     settings::update(&data, |s| s.play_with.insert(console, who))?;
     Ok(standalone_status_now(&data))
 }
@@ -4357,6 +4448,9 @@ fn main() {
             standalone_status,
             install_standalone,
             pick_standalone,
+            pick_custom_emulator,
+            set_custom_args,
+            forget_custom_emulator,
             remove_standalone,
             set_play_with,
             open_standalone,

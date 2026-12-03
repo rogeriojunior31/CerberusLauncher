@@ -2057,5 +2057,16 @@
   "Está em {}, que não está conectado agora. Conecte e tente de novo.": "It's on {}, which isn't connected right now. Connect it and try again.",
   "Saves e estados salvos em {}. Os 10 backups mais recentes ficam guardados.": "Saves and save states in {}. The 10 newest backups are kept.",
   "O Cerberus ainda não copia os saves do {}. Faça uma cópia pelo próprio emulador.": "Cerberus doesn't copy {}'s saves yet. Make a copy from the emulator itself.",
-  "Instale o {} em Configurações › Emulação para jogar os jogos desse console.": "Install {} in Settings › Emulation to play this console's games."
+  "Instale o {} em Configurações › Emulação para jogar os jogos desse console.": "Install {} in Settings › Emulation to play this console's games.",
+  "Abre os seus jogos · seu emulador": "Opens your games · your emulator",
+  "Argumentos salvos.": "Arguments saved.",
+  "Argumentos: {rom} é onde entra o caminho do jogo": "Arguments: {rom} is where the game's path goes",
+  "Escolher programa": "Choose program",
+  "O programa escolhido para esse console não foi encontrado. Escolha outro em Configurações › Emulação.": "The program chosen for this console wasn't found. Choose another in Settings › Emulation.",
+  "Outro emulador": "Another emulator",
+  "Programa do emulador": "Emulator program",
+  "Programas": "Programs",
+  "Qualquer programa que você já usa para esse console": "Any program you already use for this console",
+  "Seu emulador": "Your emulator",
+  "Trocar programa": "Change program"
 }
