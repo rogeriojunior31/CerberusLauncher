@@ -18,6 +18,9 @@ use sha2::{Digest, Sha256};
 /// Art bigger than this is not a cover; it's a mistake or something else.
 const MAX_BYTES: usize = 16 * 1024 * 1024;
 
+/// Told of a failed picture: the address, how many failed, why.
+type OnFailure = Box<dyn Fn(&str, usize, &str) + Send + Sync>;
+
 pub struct ArtCache {
     dir: PathBuf,
     /// Addresses being fetched now, so two listings don't fetch the same one twice.
@@ -27,7 +30,7 @@ pub struct ArtCache {
     /// Sites whose pictures failed, already said this run (one line per site, not per picture).
     told: Mutex<HashSet<String>>,
     /// Where a failure is said (the history), set once the app is up.
-    on_failure: std::sync::OnceLock<Box<dyn Fn(&str, usize, &str) + Send + Sync>>,
+    on_failure: std::sync::OnceLock<OnFailure>,
     /// Addresses the site said don't exist (404, 410), and when: not asked
     /// again for a week, so a picture taken down isn't fetched (and reported)
     /// on every start. Kept beside the folder.
@@ -115,11 +118,10 @@ impl ArtCache {
     fn on_disk(&self) -> std::collections::HashSet<std::ffi::OsString> {
         let changed = std::fs::metadata(&self.dir).and_then(|m| m.modified()).ok();
         let mut kept = self.listed.lock().unwrap_or_else(|p| p.into_inner());
-        if let Some((at, names)) = kept.as_ref() {
-            if changed.is_some() && Some(*at) == changed {
+        if let Some((at, names)) = kept.as_ref()
+            && changed.is_some() && Some(*at) == changed {
                 return names.clone();
             }
-        }
         let names: std::collections::HashSet<std::ffi::OsString> = std::fs::read_dir(&self.dir)
             .map(|entries| entries.flatten().filter(|e| e.file_type().is_ok_and(|t| t.is_file())).map(|e| e.file_name()).collect())
             .unwrap_or_default();
@@ -262,7 +264,7 @@ mod tests {
         let art = dir.path().join("art");
         let cache = super::ArtCache::new(art.clone());
         let url = "https://shared.akamai.steamstatic.com/x/header.jpg".to_string();
-        cache.mark_gone(&[url.clone()], 1_000);
+        cache.mark_gone(std::slice::from_ref(&url), 1_000);
         assert!(cache.is_gone(&url, 1_000 + 60));
         // Another start reads it back.
         let again = super::ArtCache::new(art);

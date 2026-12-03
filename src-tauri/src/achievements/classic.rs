@@ -58,9 +58,9 @@ pub fn hash_bytes(console: &str, mut data: Vec<u8>) -> String {
         }
         "n64" if data.len() >= 4 => match data[..4] {
             // .v64: byte-swapped in pairs.
-            [0x37, 0x80, 0x40, 0x12] => data.chunks_exact_mut(2).for_each(|c| c.swap(0, 1)),
+            [0x37, 0x80, 0x40, 0x12] => data.as_chunks_mut::<2>().0.iter_mut().for_each(|c| c.swap(0, 1)),
             // .n64: little-endian words.
-            [0x40, 0x12, 0x37, 0x80] => data.chunks_exact_mut(4).for_each(|c| c.reverse()),
+            [0x40, 0x12, 0x37, 0x80] => data.as_chunks_mut::<4>().0.iter_mut().for_each(|c| c.reverse()),
             _ => {}
         },
         _ => {}
@@ -100,11 +100,10 @@ fn cache(data_dir: &Path) -> PathBuf {
 async fn game_list(http: &reqwest::Client, data_dir: &Path, user: &str, key: &str, console: u32) -> Result<Vec<ListGame>, String> {
     let file = cache(data_dir).join(format!("ra-list-{console}.json"));
     let fresh = fs::metadata(&file).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_some_and(|a| a < Duration::from_secs(30 * 24 * 3600));
-    if fresh {
-        if let Some(list) = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()) {
+    if fresh
+        && let Some(list) = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()) {
             return Ok(list);
         }
-    }
     let v = crate::retroachievements::get(http, "API_GetGameList.php", user, key, &format!("&i={console}&h=1&f=1")).await?;
     let list: Vec<ListGame> = v
         .as_array()
@@ -125,11 +124,10 @@ async fn game_list(http: &reqwest::Client, data_dir: &Path, user: &str, key: &st
 
 /// The best game for a ROM: its hash, or else its title (hacks and demos last).
 fn pick(list: &[ListGame], hash: Option<&str>, title: &str) -> Option<u64> {
-    if let Some(h) = hash {
-        if let Some(g) = list.iter().find(|g| g.hashes.iter().any(|x| x == h)) {
+    if let Some(h) = hash
+        && let Some(g) = list.iter().find(|g| g.hashes.iter().any(|x| x == h)) {
             return Some(g.id);
         }
-    }
     let want = plain_title(title);
     if want.is_empty() {
         return None;

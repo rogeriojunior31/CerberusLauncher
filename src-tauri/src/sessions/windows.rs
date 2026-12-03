@@ -180,8 +180,8 @@ impl GameProcess {
             if members.iter().all(|&pid| pid as u32 != launcher_pid && image_name(pid as u32).is_some_and(|n| is_helper(&n))) {
                 break;
             }
-            if let Some(runtime) = &self.runtime {
-                if let Some(game) = members.iter().find_map(|&pid| self.playable(pid as u32, runtime)) {
+            if let Some(runtime) = &self.runtime
+                && let Some(game) = members.iter().find_map(|&pid| self.playable(pid as u32, runtime)) {
                     let (begun, wall) = (Instant::now(), std::time::SystemTime::now());
                     report(Observation::Started(begun));
                     let watch = WindowWatch::start(self.job.as_raw_handle() as usize);
@@ -196,20 +196,17 @@ impl GameProcess {
                     report(Observation::Closed(played));
                     continue;
                 }
-            }
             std::thread::sleep(Duration::from_millis(250));
         }
         if self.runtime.is_none() {
             let mut played = self.started.elapsed();
             // Over in seconds, with success: the game may be running outside the
             // job (opened through the Explorer or a store link). Followed by its folder.
-            if launcher_code == Some(0) && played < QUICK_LAUNCHER {
-                if let Some(folder) = &self.folder {
-                    if let Some(more) = follow_by_folder(folder, self.handoff_wait) {
+            if launcher_code == Some(0) && played < QUICK_LAUNCHER
+                && let Some(folder) = &self.folder
+                    && let Some(more) = follow_by_folder(folder, self.handoff_wait) {
                         played += more;
                     }
-                }
-            }
             if let Some(code) = launcher_code {
                 if closed_first {
                     report(Observation::WindowsClosedFirst);
@@ -367,11 +364,10 @@ impl WindowWatch {
             let mut buffer = vec![0usize; 32];
             while !halt.load(std::sync::atomic::Ordering::Relaxed) {
                 let pids: Vec<u32> = job_members(job, &mut buffer).map(|m| m.iter().map(|&p| p as u32).collect()).unwrap_or_default();
-                if !pids.is_empty() && shows_a_window(&pids) {
-                    if let Ok(mut at) = seen.lock() {
+                if !pids.is_empty() && shows_a_window(&pids)
+                    && let Ok(mut at) = seen.lock() {
                         *at = Some(Instant::now());
                     }
-                }
                 std::thread::sleep(Duration::from_millis(250));
             }
         });

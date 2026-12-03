@@ -574,8 +574,7 @@ fn primary_action(game: Option<Game>, entry: Option<RecompEntry>, several: bool,
                 .clone()
                 .or_else(|| entry.as_ref().and_then(|e| e.owned_copy.clone()))
                 .filter(|_| matches!(game.source, Source::Recomp { .. }))
-                .and_then(|copy| crate::classics::emulated_console(&copy).map(|c| (copy, c.to_string())))
-                .map(|(copy, console)| (copy, console));
+                .and_then(|copy| crate::classics::emulated_console(&copy).map(|c| (copy, c.to_string())));
             let game_id = game.id.clone();
             let original_first = original.as_ref().is_some_and(|(_, console)| {
                 crate::classics::ready_player(&library.players.get_untracked().unwrap_or_default(), console).is_some()
@@ -650,12 +649,11 @@ fn Overview(game: Option<Game>, entry: Option<RecompEntry>, tab: RwSignal<Tab>) 
     let lib = expect_context::<Library>();
     // Project facts go to the side rail; the player's own numbers live in the play card.
     let mut facts: Vec<(String, String)> = Vec::new();
-    if let Some(g) = &game {
-        if let Source::Recomp { version, .. } = &g.source {
+    if let Some(g) = &game
+        && let Source::Recomp { version, .. } = &g.source {
             let shown = if g.external && version.is_empty() { tr!("Instalado por você").to_string() } else { version.clone() };
             facts.push((tr!("Versão").to_string(), shown));
         }
-    }
     if let Some(e) = &entry {
         if let Some(release) = &e.latest {
             if game.is_none() {

@@ -358,8 +358,8 @@ impl Manifest {
             }
         }
         // Before named inputs, the copy was a top-level `game` (still read, as the input `game`).
-        if let Some(old) = object.get("game").filter(|g| g.is_object()) {
-            if !inputs.iter().any(|i| i.id == "game") {
+        if let Some(old) = object.get("game").filter(|g| g.is_object())
+            && !inputs.iter().any(|i| i.id == "game") {
                 let kind = old.get("kind").and_then(Value::as_str).unwrap_or_default();
                 let formats = match kind {
                     "file" | "folder" => vec![Format { kind: kind.into(), ..Format::default() }],
@@ -373,7 +373,6 @@ impl Manifest {
                 let label = old.get("label").and_then(Value::as_str).unwrap_or("Game").to_string();
                 inputs.insert(0, Input { id: "game".into(), label, role: "game".into(), formats, check, ..Input::default() });
             }
-        }
         let start = object.get("start").and_then(|s| serde_json::from_value::<Start>(s.clone()).ok());
         let prepare = object.get("prepare").and_then(|s| serde_json::from_value::<Prepare>(s.clone()).ok()).filter(|p| !p.program.is_empty());
         let exit_codes = object
@@ -404,11 +403,10 @@ impl Manifest {
             .unwrap_or_default();
         let mut games: Vec<Part> = Vec::new();
         for value in object.get("games").and_then(Value::as_array).into_iter().flatten() {
-            if let Ok(part) = serde_json::from_value::<Part>(value.clone()) {
-                if valid_part_id(&part.id) && !part.name.trim().is_empty() && !games.iter().any(|g| g.id == part.id) {
+            if let Ok(part) = serde_json::from_value::<Part>(value.clone())
+                && valid_part_id(&part.id) && !part.name.trim().is_empty() && !games.iter().any(|g| g.id == part.id) {
                     games.push(part);
                 }
-            }
         }
         Some(Manifest { inputs, start, prepare, mods, looks, games, system, exit_codes, saves, folders, actions, raw })
     }
@@ -493,11 +491,10 @@ fn cached(path: &Path) -> Option<Arc<Manifest>> {
     static CACHE: OnceLock<Mutex<HashMap<PathBuf, (SystemTime, Option<Arc<Manifest>>)>>> = OnceLock::new();
     let modified = fs::metadata(path).and_then(|m| m.modified()).ok()?;
     let cache = CACHE.get_or_init(Default::default);
-    if let Some((when, manifest)) = cache.lock().ok()?.get(path) {
-        if *when == modified {
+    if let Some((when, manifest)) = cache.lock().ok()?.get(path)
+        && *when == modified {
             return manifest.clone();
         }
-    }
     // A manifest is a few KB; anything far bigger isn't one.
     let text = fs::read(path).ok().filter(|b| b.len() < 1024 * 1024).and_then(|b| String::from_utf8(b).ok());
     let manifest = text.as_deref().and_then(Manifest::parse).map(Arc::new);
@@ -827,16 +824,15 @@ pub fn check(input: &Input, copy: &Path) -> Result<(), String> {
         return Err(tr!("Esse arquivo não é {0}. Escolha: {1}.", wanted.join(" / "), label));
     }
     let checks = &input.check;
-    if let Some(file) = checks.file.as_deref().filter(|_| is_dir) {
-        if !holds(copy, file) {
+    if let Some(file) = checks.file.as_deref().filter(|_| is_dir)
+        && !holds(copy, file) {
             return Err(tr!("Essa pasta não tem {0}. Escolha: {1}.", file, label));
         }
-    }
     if let Some(file) = &checks.iso9660 {
         let found = if is_dir { holds(copy, file) } else {
             let wanted = file.split(';').next().unwrap_or_default().to_ascii_uppercase();
             match crate::disc_console::root_files(copy) {
-                Some(names) => names.iter().any(|n| *n == wanted),
+                Some(names) => names.contains(&wanted),
                 None => return Err(tr!("Esse arquivo não é uma imagem de disco. Escolha: {}.", label)),
             }
         };
@@ -868,11 +864,10 @@ pub fn check(input: &Input, copy: &Path) -> Result<(), String> {
             return Err(tr!("Esse arquivo precisa se chamar {0}. Escolha: {1}.", name, label));
         }
     }
-    if let (Some(wanted), false) = (&input.sha256, is_dir) {
-        if sha256_of(copy).is_none_or(|h| !h.eq_ignore_ascii_case(wanted.trim())) {
+    if let (Some(wanted), false) = (&input.sha256, is_dir)
+        && sha256_of(copy).is_none_or(|h| !h.eq_ignore_ascii_case(wanted.trim())) {
             return Err(tr!("Esse arquivo não é o esperado (o conteúdo é diferente). Escolha: {}.", label));
         }
-    }
     Ok(())
 }
 
@@ -884,11 +879,10 @@ pub fn still_fits(input: &Input, copy: &Path) -> bool {
     let Ok(modified) = fs::metadata(copy).and_then(|m| m.modified()) else { return false };
     let key = (format!("{:?}", input.check), copy.to_path_buf());
     let seen = SEEN.get_or_init(Default::default);
-    if let Some((when, fits)) = seen.lock().ok().and_then(|s| s.get(&key).copied()) {
-        if when == modified {
+    if let Some((when, fits)) = seen.lock().ok().and_then(|s| s.get(&key).copied())
+        && when == modified {
             return fits;
         }
-    }
     let quick = Input { sha256: None, ..input.clone() };
     let fits = check(&quick, copy).is_ok();
     if let Ok(mut s) = seen.lock() {

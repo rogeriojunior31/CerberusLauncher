@@ -173,11 +173,10 @@ fn play_hls(video: &web_sys::HtmlElement, url: &str) {
     let _ = script.set_attribute("src", "vendor/hls-play.js");
     let (video, url) = (video.clone(), url.to_string());
     let loaded = wasm_bindgen::closure::Closure::once_into_js(move || {
-        if let Some(window) = web_sys::window() {
-            if let Ok(f) = js_sys::Reflect::get(&window, &"cerberusPlayHls".into()).and_then(|f| f.dyn_into::<js_sys::Function>()) {
+        if let Some(window) = web_sys::window()
+            && let Ok(f) = js_sys::Reflect::get(&window, &"cerberusPlayHls".into()).and_then(|f| f.dyn_into::<js_sys::Function>()) {
                 let _ = f.call2(&wasm_bindgen::JsValue::NULL, &video, &url.into());
             }
-        }
     });
     let _ = script.add_event_listener_with_callback("load", loaded.unchecked_ref());
     if let Some(head) = document.head() {
@@ -225,11 +224,10 @@ pub fn Gallery(details: StoreDetails) -> impl IntoView {
     on_cleanup(move || {
         if let Some(video) = video_ref.get_untracked() {
             let el: &wasm_bindgen::JsValue = video.as_ref();
-            if let Ok(h) = js_sys::Reflect::get(el, &"__hls".into()) {
-                if let Ok(f) = js_sys::Reflect::get(&h, &"destroy".into()).and_then(|f| f.dyn_into::<js_sys::Function>().map_err(|e| e.into())) {
+            if let Ok(h) = js_sys::Reflect::get(el, &"__hls".into())
+                && let Ok(f) = js_sys::Reflect::get(&h, &"destroy".into()).and_then(|f| f.dyn_into::<js_sys::Function>()) {
                     let _ = f.call0(&h);
                 }
-            }
         }
     });
     let start_movie = move |m: StoreMovie| {
@@ -396,7 +394,7 @@ pub fn AchievementsCard(data: LocalResource<Result<cerberus_shared::GameAchievem
         Some(Ok(d)) => {
             let g = d.game.clone();
             let mut list = d.achievements.clone();
-            list.sort_by(|a, b| b.unlocked_at.cmp(&a.unlocked_at));
+            list.sort_by_key(|g| std::cmp::Reverse(g.unlocked_at));
             let latest: Vec<_> = list.into_iter().take(4).collect();
             let pct = g.percent();
             let rows = latest
@@ -652,7 +650,7 @@ fn store_day(text: &str) -> String {
         ["jul", "jul"], ["ago", "aug"], ["set", "sep"], ["out", "oct"], ["nov", "nov"], ["dez", "dec"],
     ];
     let words: Vec<String> = text
-        .split(|c: char| c == '/' || c == ' ' || c == ',' || c == '.')
+        .split(['/', ' ', ',', '.'])
         .filter(|w| !w.is_empty())
         .map(str::to_lowercase)
         .collect();

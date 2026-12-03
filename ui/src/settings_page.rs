@@ -834,7 +834,7 @@ fn rom_folders(s: SettingsView, busy: RwSignal<bool>, apply: impl Fn(Task, &'sta
             </section>
         };
 
-        let folders = s.rom_dirs.iter().cloned().map(|dir| {
+        let folders = s.rom_dirs.iter().map(|dir| {
             let inside: Vec<cerberus_shared::RomView> = roms.iter().filter(|r| {
                 let p = r.path.to_lowercase().replace('/', "\\");
                 let d = dir.to_lowercase().replace('/', "\\");
@@ -969,7 +969,7 @@ fn download_speed(limit: u32, slow: bool, busy: RwSignal<bool>, apply: impl Fn(T
 }
 
 fn saves(s: SettingsView, busy: RwSignal<bool>, apply: impl Fn(Task, &'static str) + Copy + 'static) -> impl IntoView {
-    let pending = (s.pending_uploads > 0).then(|| tr!(" Envios pendentes na última verificação: {}. O Cerberus tenta de novo a cada minuto.", s.pending_uploads)).unwrap_or_default();
+    let pending = if s.pending_uploads > 0 { tr!(" Envios pendentes na última verificação: {}. O Cerberus tenta de novo a cada minuto.", s.pending_uploads) } else { Default::default() };
     let on = s.cloud_dir.is_some();
     let library = expect_context::<Library>();
     let flow = view! {
@@ -1174,11 +1174,10 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
         if let Some(sel) = target {
             let into = now.is_some();
             request_animation_frame(move || {
-                if into {
-                    if let Some(main) = document().query_selector("main.main").ok().flatten() {
+                if into
+                    && let Some(main) = document().query_selector("main.main").ok().flatten() {
                         main.set_scroll_top(0);
                     }
-                }
                 if let Some(el) = document().query_selector(&sel).ok().flatten() {
                     let el: web_sys::HtmlElement = wasm_bindgen::JsCast::unchecked_into(el);
                     let _ = el.focus();
@@ -1266,7 +1265,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
         };
         let progress_words = || {
             let (done, total) = progress.get();
-            if total > 0 && done >= total { tr!("Extraindo… leva um minuto.").to_string() } else if total > 0 { tr!("Baixando {}%…", done * 100 / total) } else { tr!("Preparando…").to_string() }
+            if total > 0 && done >= total { tr!("Extraindo… leva um minuto.").to_string() } else if total > 0 { tr!("Baixando {}%…", (done * 100).checked_div(total).unwrap_or(0)) } else { tr!("Preparando…").to_string() }
         };
         let games_words = |n: usize| match n {
             0 => tr!("Nenhum jogo seu").to_string(),
@@ -1310,7 +1309,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
             if core_of(&console).is_some() {
                 choices.push(("retroarch".into(), "RetroArch".into(), has_ra));
             }
-            choices.extend(s.emulators.iter().filter(|e| e.consoles.iter().any(|c| *c == console)).map(|e| (e.id.clone(), e.name.clone(), e.exe.is_some())));
+            choices.extend(s.emulators.iter().filter(|e| e.consoles.contains(&console)).map(|e| (e.id.clone(), e.name.clone(), e.exe.is_some())));
             // One choice and it's RetroArch: say so. One dedicated emulator: nothing to explain.
             let only_one = choices.len() == 1 && choices.first().is_some_and(|(id, _, _)| id.as_str() == "retroarch");
             let cards = choices.into_iter().map(|(id, name, installed)| {
@@ -2197,7 +2196,7 @@ fn RetroAchievements(linked: Option<String>, retroarch: bool) -> impl IntoView {
                     .games
                     .iter()
                     .map(|g| {
-                        let percent = if g.total > 0 { g.achieved * 100 / g.total } else { 0 };
+                        let percent = (g.achieved * 100).checked_div(g.total).unwrap_or(0);
                         view! {
                             <div class="ra-game">
                                 {g.icon.clone().map(|i| view! { <img src=i alt="" /> })}

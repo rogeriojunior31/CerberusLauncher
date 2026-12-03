@@ -939,7 +939,7 @@ fn file_card(library: Library, rom: &RomView, emulator: Option<String>) -> AnyVi
         }
     };
     let files = if rom.discs.len() > 1 {
-        disc_rows(library, &rom, console, swaps_discs(emulator.as_deref(), console)).into_any()
+        disc_rows(library, rom, console, swaps_discs(emulator.as_deref(), console)).into_any()
     } else {
         view! { <span class="path">{rom.path.clone()}</span> }.into_any()
     };

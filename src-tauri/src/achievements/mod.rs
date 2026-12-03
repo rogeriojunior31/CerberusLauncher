@@ -61,11 +61,10 @@ fn steam_part() -> Option<SteamPart> {
     let root = crate::steam::root()?;
     let account = steam::account(&root)?;
     let now = mark(&account);
-    if let Some((was, part)) = LAST.lock().unwrap_or_else(|p| p.into_inner()).as_ref() {
-        if *was == now {
+    if let Some((was, part)) = LAST.lock().unwrap_or_else(|p| p.into_inner()).as_ref()
+        && *was == now {
             return Some(part.clone());
         }
-    }
     let played = account.localconfig.as_deref().map(steam::playtimes).unwrap_or_default();
     // Some caches lack the game's name: the installed game's, when there is one.
     let installed: HashMap<String, String> = crate::steam::installed_games().into_iter().map(|g| (g.id, g.name)).collect();
@@ -632,7 +631,7 @@ async fn sync_xbox_now(http: &reqwest::Client, data_dir: &Path, db: &mut Store, 
             .filter(|g| g.unlocked > 0 || g.total == 0)
             .filter(|g| !failed_lately(db, scope, &g.key, now))
             .collect();
-        stale.sort_by(|a, b| b.last_played.cmp(&a.last_played));
+        stale.sort_by_key(|g| std::cmp::Reverse(g.last_played));
         let mut misses = Misses::default();
         let mut stopped = None;
         for g in stale.into_iter().take(XBOX_LISTS_PER_SYNC) {
@@ -888,22 +887,20 @@ pub async fn hub(
     if let (Some(refresh), Some(user)) = (chosen.xbox_refresh, chosen.xbox_user) {
         hub.xbox = true;
         let scope = Scope::new(AchievementSource::Xbox, &user);
-        if online && db.due_now(&scope, force) && !syncing_elsewhere(&mut busy, AchievementSource::Xbox) {
-            if let Err(e) = sync_xbox(http, data_dir, &mut db, &scope, &refresh, force).await {
+        if online && db.due_now(&scope, force) && !syncing_elsewhere(&mut busy, AchievementSource::Xbox)
+            && let Err(e) = sync_xbox(http, data_dir, &mut db, &scope, &refresh, force).await {
                 hub.problems.push(tr!("Xbox: {}", shown(&e)));
             }
-        }
         scopes.push(scope);
     }
     let chosen = crate::settings::load(data_dir);
     if let (Some(_), Some(user)) = (chosen.epic_refresh, chosen.epic_user) {
         hub.epic = true;
         let scope = Scope::new(AchievementSource::Epic, &user);
-        if online && db.due_now(&scope, force) && !syncing_elsewhere(&mut busy, AchievementSource::Epic) {
-            if let Err(e) = sync_epic(http, data_dir, &mut db, &scope, force).await {
+        if online && db.due_now(&scope, force) && !syncing_elsewhere(&mut busy, AchievementSource::Epic)
+            && let Err(e) = sync_epic(http, data_dir, &mut db, &scope, force).await {
                 hub.problems.push(tr!("Epic: {}", shown(&e)));
             }
-        }
         scopes.push(scope);
     }
     for scope in &scopes {

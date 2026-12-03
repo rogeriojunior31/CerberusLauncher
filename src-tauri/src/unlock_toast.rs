@@ -225,11 +225,10 @@ fn place(app: &AppHandle, window: &tauri::WebviewWindow) {
 pub fn unlock_next(app: AppHandle) -> Option<UnlockNotice> {
     sign_of_life();
     let next = app.state::<Queue>().0.lock().unwrap_or_else(|p| p.into_inner()).pop_front();
-    if next.is_none() {
-        if let Some(w) = app.get_webview_window(LABEL) {
+    if next.is_none()
+        && let Some(w) = app.get_webview_window(LABEL) {
             let _ = w.hide();
         }
-    }
     next
 }
 

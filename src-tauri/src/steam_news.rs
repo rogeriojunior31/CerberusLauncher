@@ -110,7 +110,7 @@ pub async fn latest(http: &reqwest::Client, data_dir: &Path, games: Vec<(u32, St
     let now = SystemTime::now().duration_since(UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or_default();
     let asks = games.iter().take(MOST_GAMES).map(|(app, name)| of_game(http, data_dir, *app, name));
     let mut all: Vec<NewsItem> = futures_util::future::join_all(asks).await.into_iter().flatten().filter(|n| now.saturating_sub(n.date) < MAX_AGE).collect();
-    all.sort_by(|a, b| b.date.cmp(&a.date));
+    all.sort_by_key(|g| std::cmp::Reverse(g.date));
     all.truncate(SHOWN);
     all
 }

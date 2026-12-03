@@ -342,11 +342,10 @@ fn partial_range(value: &str, offset: u64, expected: u64) -> Option<(u64, u64)> 
 /// Unpacks into `staging`, then moves the files over `target`. Files already in
 /// `target` that the new release doesn't have (saves, settings) are kept.
 pub fn unpack_over(archive: &Path, staging: &Path, target: &Path, entry: &CatalogEntry) -> Result<PathBuf, String> {
-    if let Err(e) = fs::remove_dir_all(staging) {
-        if e.kind() != io::ErrorKind::NotFound {
+    if let Err(e) = fs::remove_dir_all(staging)
+        && e.kind() != io::ErrorKind::NotFound {
             return Err(tr!("Não foi possível limpar a pasta temporária: {}", e));
         }
-    }
     fs::create_dir_all(staging).map_err(|e| e.to_string())?;
     let result = install_staged(archive, staging, target, entry);
     let _ = fs::remove_dir_all(staging);

@@ -202,11 +202,10 @@ pub fn folder_size_kept(dir: &Path) -> u64 {
     static KEPT: std::sync::Mutex<Option<(std::path::PathBuf, std::time::SystemTime, u64)>> = std::sync::Mutex::new(None);
     let changed = fs::metadata(dir).and_then(|m| m.modified()).ok();
     let mut kept = KEPT.lock().unwrap_or_else(|p| p.into_inner());
-    if let (Some((path, at, bytes)), Some(changed)) = (kept.as_ref(), changed) {
-        if path == dir && *at == changed {
+    if let (Some((path, at, bytes)), Some(changed)) = (kept.as_ref(), changed)
+        && path == dir && *at == changed {
             return *bytes;
         }
-    }
     let bytes = folder_size(dir);
     if let Some(at) = changed {
         *kept = Some((dir.to_path_buf(), at, bytes));
@@ -253,9 +252,7 @@ mod tests {
     #[test]
     fn a_renewal_that_finishes_after_sign_out_doesnt_bring_the_account_back() {
         let dir = tempfile::tempdir().unwrap();
-        let mut s = Settings::default();
-        s.epic_user = Some("Me".into());
-        s.epic_refresh = Some("OLD".into());
+        let s = Settings { epic_user: Some("Me".into()), epic_refresh: Some("OLD".into()), ..Default::default() };
         save(dir.path(), &s).unwrap();
         // Signed in: the renewal keeps the new token.
         renew_token(dir.path(), Account::Epic, "OLD", "NEW");
@@ -309,9 +306,7 @@ mod tests {
     #[test]
     fn a_damaged_settings_file_is_kept_and_its_last_good_copy_used() {
         let dir = tempfile::tempdir().unwrap();
-        let mut s = Settings::default();
-        s.rom_dirs = vec!["D:/ROMS".into()];
-        s.setup_done = true;
+        let mut s = Settings { rom_dirs: vec!["D:/ROMS".into()], setup_done: true, ..Default::default() };
         save(dir.path(), &s).unwrap();
         s.start_page = "library".into();
         save(dir.path(), &s).unwrap();

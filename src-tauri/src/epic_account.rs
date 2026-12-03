@@ -279,7 +279,7 @@ pub async fn library(client: &reqwest::Client, access: &str, previous: &[Owned])
             }
         }
     }
-    owned.sort_by(|a, b| a.title.to_lowercase().cmp(&b.title.to_lowercase()));
+    owned.sort_by_key(|a| a.title.to_lowercase());
     owned.dedup_by(|a, b| a.app_name == b.app_name);
     Ok(owned)
 }

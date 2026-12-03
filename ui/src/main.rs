@@ -177,11 +177,10 @@ impl Library {
     /// listing reads every store: a heart shouldn't cost that).
     pub fn patch_game(self, id: &str, change: impl FnOnce(&mut Game)) {
         self.games.update(|listed| {
-            if let Some(Ok(games)) = listed {
-                if let Some(game) = games.iter_mut().find(|g| g.id == id) {
+            if let Some(Ok(games)) = listed
+                && let Some(game) = games.iter_mut().find(|g| g.id == id) {
                     change(game);
                 }
-            }
         });
     }
 

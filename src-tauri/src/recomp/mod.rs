@@ -549,11 +549,10 @@ fn picked_inputs(game: &Game, manifest: &manifest::Manifest) -> std::collections
     let copy = game.game_copy.as_deref();
     for input in manifest.inputs.iter().filter(|i| i.shared_key().is_some()) {
         picked.remove(&input.id);
-        if manifest.key_wanted(input, copy) {
-            if let Some(kept) = input.shared_key().and_then(manifest::shared_key) {
+        if manifest.key_wanted(input, copy)
+            && let Some(kept) = input.shared_key().and_then(manifest::shared_key) {
                 picked.insert(input.id.clone(), kept.display().to_string());
             }
-        }
     }
     picked
 }
@@ -673,19 +672,17 @@ pub fn preparation(game: &Game) -> Result<Option<Preparation>, String> {
         // A copy picked before Cerberus read the developer's checks gets them now:
         // the quick ones (name, size), and the full hash only when those don't
         // already vouch for it, so a page visit never hashes a whole disc.
-        if let (Some(main), Some(copy)) = (manifest.main_input(), &copy) {
-            if !manifest::still_fits(main, Path::new(copy)) {
+        if let (Some(main), Some(copy)) = (manifest.main_input(), &copy)
+            && !manifest::still_fits(main, Path::new(copy)) {
                 manifest::check(main, Path::new(copy))?;
             }
-        }
         let program = prepare.program.iter().filter_map(|p| manifest::inside(p)).map(|p| install.join(p)).find(|p| p.is_file());
         let Some(program) = program else { return Ok(None) };
         let mut picked = picked_inputs(game, manifest);
-        if copy.is_none() {
-            if let Some(main) = manifest.main_input() {
+        if copy.is_none()
+            && let Some(main) = manifest.main_input() {
                 picked.remove(&main.id);
             }
-        }
         let fill = manifest::Fill { install, inputs: &picked };
         let mut args: Vec<String> = prepare.args.iter().filter_map(|a| fill.text(a)).collect();
         for option in prepare.options.iter().filter(|o| on.contains(&o.id.as_str())) {
@@ -876,11 +873,10 @@ pub fn use_input(library: &LocalLibrary, game_id: &str, input_id: &str, picked: 
 pub fn copy_problem(game: &Game) -> Option<String> {
     let copy = game.game_copy.as_deref().filter(|c| Path::new(c).exists())?;
     let entry = entry_for(game)?;
-    if let Some(main) = entry.manifest.as_ref().and_then(|m| m.main_input()) {
-        if let Err(why) = manifest::check(main, Path::new(copy)) {
+    if let Some(main) = entry.manifest.as_ref().and_then(|m| m.main_input())
+        && let Err(why) = manifest::check(main, Path::new(copy)) {
             return Some(why);
         }
-    }
     let needs = translate::shown_needs(&entry.needs);
     (!needs.trim().is_empty()).then(|| tr!("Ele pede: {}. Escolha outra na página do jogo.", needs.trim().trim_end_matches('.')).to_string())
 }
@@ -898,11 +894,10 @@ pub fn next_step(game: &Game, found: Option<&String>) -> NextStep {
     // The developer's file names every file the game needs: all must be there.
     if let (NextStep::Play, Some(manifest)) = (&step, entry.as_ref().and_then(|e| e.manifest.as_ref())) {
         // A copy picked before the developer's checks were read (another game's disc) is asked for again.
-        if let (Some(main), Some(copy)) = (manifest.main_input(), &game.game_copy) {
-            if !manifest::still_fits(main, Path::new(copy)) {
+        if let (Some(main), Some(copy)) = (manifest.main_input(), &game.game_copy)
+            && !manifest::still_fits(main, Path::new(copy)) {
                 return NextStep::ChooseCopy { found: found.cloned() };
             }
-        }
         let missing = manifest::missing_for(manifest, Path::new(&game.install_dir), &picked_inputs(game, manifest), part_of(game));
         if !missing.is_empty() {
             // The main copy itself: chosen again. Anything else (disc 2, a key): named.
@@ -1050,11 +1045,10 @@ pub fn restore_copy(library: &LocalLibrary, game: &Game) -> Option<Result<Game, 
 /// The same for every installed recomp, when Cerberus starts; what failed goes to the history.
 pub fn restore_copies(app: &tauri::AppHandle, library: &LocalLibrary) {
     for game in library.games().unwrap_or_default() {
-        if matches!(game.source, Source::Recomp { .. }) {
-            if let Some(Err(e)) = restore_copy(library, &game) {
+        if matches!(game.source, Source::Recomp { .. })
+            && let Some(Err(e)) = restore_copy(library, &game) {
                 crate::trail::note(app, &game.id, tk!("Cópia do jogo"), &Err(tr!("A cópia escolhida não pôde voltar para a pasta do jogo: {}", e)));
             }
-        }
     }
 }
 
@@ -1069,14 +1063,13 @@ pub fn use_game_copy(library: &LocalLibrary, game_id: &str, copy: &Path) -> Resu
     let entry = entry_for(&game);
     // The wrong region or revision of an N64 game opens to a black screen; say so now instead.
     let wanted = entry.as_ref().and_then(|e| e.n64.clone());
-    if let (Some(wanted), Some(code)) = (wanted, crate::roms::n64_code_of(copy)) {
-        if let Some(problem) = crate::roms::version_problem(&code, &wanted) {
+    if let (Some(wanted), Some(code)) = (wanted, crate::roms::n64_code_of(copy))
+        && let Some(problem) = crate::roms::version_problem(&code, &wanted) {
             return Err(problem);
         }
-    }
     // The developer's file says what the copy must be, and where it goes.
-    if let Some(manifest) = entry.as_ref().and_then(|e| e.manifest.clone()) {
-        if let Some(main) = manifest.main_input() {
+    if let Some(manifest) = entry.as_ref().and_then(|e| e.manifest.clone())
+        && let Some(main) = manifest.main_input() {
             manifest::check(main, copy)?;
             manifest::place(main, Path::new(&game.install_dir), copy)?;
             let verified = manifest::verified(main, copy);
@@ -1086,7 +1079,6 @@ pub fn use_game_copy(library: &LocalLibrary, game_id: &str, copy: &Path) -> Resu
                 game.copy_verified = verified;
             });
         }
-    }
     if let Some(entry) = &entry {
         copy_fits(entry, copy)?;
     }
@@ -1118,11 +1110,10 @@ fn copy_fits(entry: &CatalogEntry, copy: &Path) -> Result<(), String> {
         }
         return Ok(());
     }
-    if let Some(system) = crate::roms::cartridge_of(copy) {
-        if !crate::roms::console_fits(system, &entry.origin) {
+    if let Some(system) = crate::roms::cartridge_of(copy)
+        && !crate::roms::console_fits(system, &entry.origin) {
             return Err(tr!("Esse arquivo é de {}, mas {} é de {}. Escolha a sua cópia de {}.", crate::roms::console_name(system), entry.name, entry.console, entry.game));
         }
-    }
     if entry.copy_accepts == "folder" {
         return Err(tr!("{0} precisa da pasta com os arquivos do jogo{1}, não de um arquivo.", entry.name, wants));
     }
@@ -1161,12 +1152,11 @@ pub(crate) fn fill_folder(dir: &Path, fill: impl FnOnce(&Path) -> Result<(), Str
         let _ = fs::rename(&old, beside(dir, &format!(".cerberus-recovered-{secs}")));
     }
     let _ = fs::remove_dir_all(&old);
-    if dir.exists() {
-        if let Err(e) = fs::rename(dir, &old) {
+    if dir.exists()
+        && let Err(e) = fs::rename(dir, &old) {
             let _ = fs::remove_dir_all(&part);
             return Err(e.to_string());
         }
-    }
     if let Err(e) = fs::rename(&part, dir) {
         if old.exists() {
             let _ = fs::rename(&old, dir);
@@ -1350,12 +1340,11 @@ fn problem_with(entry: &CatalogEntry) -> Option<String> {
     }
     // A file Cerberus can't unpack (a .rar, a .bat): said on the page, not
     // after downloading all of it.
-    if let Some(file) = entry.files.get(os_key()) {
-        if assets::kind(&file.name).is_none() && !assets::is_program(&file.name) {
+    if let Some(file) = entry.files.get(os_key())
+        && assets::kind(&file.name).is_none() && !assets::is_program(&file.name) {
             let format = file.name.rsplit('.').next().unwrap_or_default().to_uppercase();
             return Some(tr!("A versão para este PC vem em {} ({}), um formato que o Cerberus ainda não instala. Baixe pela página do projeto.", format, file.name));
         }
-    }
     match entry.kind.as_str() {
         "source" => Some(tr!("Esse projeto só publica o código-fonte; precisa ser compilado. Veja a página do projeto.").into()),
         "installer" if !cfg!(windows) => Some(tr!("Esse recomp vem com um instalador de Windows.").into()),
@@ -1528,7 +1517,7 @@ async fn install_now(
         got.store(done, Ordering::Relaxed);
         of.store(total, Ordering::Relaxed);
         // Without a size from the server, every 4 MB (else it would never move).
-        let percent = if total == 0 { 1000 + (done >> 22) } else { done * 100 / total };
+        let percent = (done * 100).checked_div(total).unwrap_or(1000 + (done >> 22));
         if percent != last_percent.swap(percent, Ordering::Relaxed) {
             report(InstallStep::Downloading { done, total });
         }
@@ -1636,11 +1625,10 @@ fn put_marker(dir: &Path, marker: &str) -> Result<(), String> {
     {
         let marker_path = dir.join(MARKER);
         // Replace an archive-supplied marker without following a link.
-        if let Err(e) = fs::remove_file(&marker_path) {
-            if e.kind() != std::io::ErrorKind::NotFound {
+        if let Err(e) = fs::remove_file(&marker_path)
+            && e.kind() != std::io::ErrorKind::NotFound {
                 return Err(e.to_string());
             }
-        }
         fs::write(marker_path, marker).map_err(|e| e.to_string())
     }
 }

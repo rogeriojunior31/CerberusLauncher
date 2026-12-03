@@ -25,17 +25,16 @@ impl GameMenu {
     /// (Enter on a button: no pointer), it opens under the button instead.
     pub fn open(self, game: Game, event: &leptos::ev::MouseEvent) {
         event.prevent_default();
-        let opener = document().active_element().map(|el| wasm_bindgen::JsCast::unchecked_into::<web_sys::HtmlElement>(el));
+        let opener = document().active_element().map(wasm_bindgen::JsCast::unchecked_into::<web_sys::HtmlElement>);
         OPENER.with(|o| *o.borrow_mut() = opener);
         let (w, h) = window_size();
         let (mut x, mut y) = (event.client_x(), event.client_y());
-        if event.detail() == 0 {
-            if let Some(el) = event.current_target().and_then(|t| wasm_bindgen::JsCast::dyn_into::<web_sys::Element>(t).ok()) {
+        if event.detail() == 0
+            && let Some(el) = event.current_target().and_then(|t| wasm_bindgen::JsCast::dyn_into::<web_sys::Element>(t).ok()) {
                 let r = el.get_bounding_client_rect();
                 x = (r.right() as i32) - WIDTH;
                 y = r.bottom() as i32 + 6;
             }
-        }
         let x = x.min(w - WIDTH - 8).max(8);
         let y = y.min(h - HEIGHT - 8).max(8);
         self.0.set(Some((game, x, y)));

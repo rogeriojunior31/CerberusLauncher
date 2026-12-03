@@ -59,11 +59,10 @@ pub fn run(app: &AppHandle, game: &Game, installer: &Path) -> Result<(), String>
 pub fn recover(app: &AppHandle) {
     let Ok(games) = app.state::<LocalLibrary>().games() else { return };
     for game in games.into_iter().filter(|g| g.setup_pending) {
-        if let Some(program) = found_program(app, &game) {
-            if use_program(app, &game.id, &program).is_ok() {
+        if let Some(program) = found_program(app, &game)
+            && use_program(app, &game.id, &program).is_ok() {
                 crate::trail::note(app, &game.id, tk!("Localizar o jogo"), &Ok(tr!("Encontrado depois de reiniciar: {}", program.display())));
             }
-        }
     }
 }
 
@@ -114,11 +113,10 @@ pub fn use_program(app: &AppHandle, game_id: &str, program: &Path) -> Result<Gam
     let game = library.update(game_id, |game| {
         // A game added by hand that moved: its folder moves with it (a recomp's
         // is the release's own, and stays).
-        if matches!(game.source, Source::Local { .. }) {
-            if let Some(dir) = program.parent() {
+        if matches!(game.source, Source::Local { .. })
+            && let Some(dir) = program.parent() {
                 game.install_dir = dir.to_string_lossy().into_owned();
             }
-        }
         if let Source::Recomp { exe: current, .. } | Source::Local { exe: current } = &mut game.source {
             *current = exe;
         }
@@ -230,7 +228,7 @@ mod tests {
             "id": "steam:1", "name": "Sonic", "source": {"kind": "local", "exe": "x"}, "install_dir": r"D:\Games\Sonic"
         }))
         .unwrap();
-        assert!(claimed_by_another(&[other.clone()], "recomp:x", Path::new(r"D:\Games\Sonic\sonic.exe")));
+        assert!(claimed_by_another(std::slice::from_ref(&other), "recomp:x", Path::new(r"D:\Games\Sonic\sonic.exe")));
         assert!(!claimed_by_another(&[other], "steam:1", Path::new(r"D:\Games\Sonic\sonic.exe")));
     }
 

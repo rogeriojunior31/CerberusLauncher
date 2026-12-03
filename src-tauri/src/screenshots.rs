@@ -339,12 +339,12 @@ pub(crate) mod win {
                 return None;
             }
             // Windows gives blue, green, red; the PNG wants red first, and opaque.
-            for px in pixels.chunks_exact_mut(4) {
+            for px in pixels.as_chunks_mut::<4>().0 {
                 px.swap(0, 2);
                 px[3] = 255;
             }
             // An all-black picture is a game Windows can't see (exclusive full screen).
-            if pixels.chunks_exact(4).all(|p| p[0] == 0 && p[1] == 0 && p[2] == 0) {
+            if pixels.as_chunks::<4>().0.iter().all(|p| p[0] == 0 && p[1] == 0 && p[2] == 0) {
                 return None;
             }
             Some((width as u32, height as u32, pixels))

@@ -66,7 +66,7 @@ pub fn GameList(source: String, key: String) -> impl IntoView {
     Effect::new(move |_| focus.clamp(&rows()));
     let concealed = move |a: &cerberus_shared::Achievement| a.hidden && a.unlocked_at.is_none() && !revealed.with(|r| r.contains(&a.id));
     Effect::new(move |_| {
-        let secret = list.with(|l| l.get(focus.row.get()).is_some_and(|a| concealed(a)));
+        let secret = list.with(|l| l.get(focus.row.get()).is_some_and(&concealed));
         tv.hints.set(if secret { vec![(Btn::A, tr!("Mostrar")), (Btn::B, tr!("Voltar"))] } else { vec![(Btn::B, tr!("Voltar"))] });
     });
     tv.handle_page(move |btn| match btn {
@@ -176,11 +176,11 @@ pub fn Achievements() -> impl IntoView {
     let shelves = Memo::new(move |_| {
         let Some(Ok(hub)) = hub.get() else { return Vec::new() };
         let mut near: Vec<AchievementGame> = hub.games.iter().filter(|g| g.unlocked > 0 && g.unlocked < g.total && g.percent() >= 40).cloned().collect();
-        near.sort_by(|a, b| b.percent().cmp(&a.percent()));
+        near.sort_by_key(|g| std::cmp::Reverse(g.percent()));
         let mut plats: Vec<AchievementGame> = hub.games.iter().filter(|g| g.platinum()).cloned().collect();
-        plats.sort_by(|a, b| b.last_unlock.cmp(&a.last_unlock));
+        plats.sort_by_key(|g| std::cmp::Reverse(g.last_unlock));
         let mut lately: Vec<AchievementGame> = hub.games.iter().filter(|g| g.last_unlock.is_some()).cloned().collect();
-        lately.sort_by(|a, b| b.last_unlock.cmp(&a.last_unlock));
+        lately.sort_by_key(|g| std::cmp::Reverse(g.last_unlock));
         // Every game reachable: the shelves above only show some.
         let mut all: Vec<AchievementGame> = hub.games.clone();
         all.sort_by(|a, b| b.last_unlock.cmp(&a.last_unlock).then_with(|| super::pages::fold(&a.name).cmp(&super::pages::fold(&b.name))));

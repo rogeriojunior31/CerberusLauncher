@@ -262,9 +262,9 @@ fn day_of(seconds: u64) -> (String, String) {
     let key: String = date.to_date_string().into();
     let today = js_sys::Date::new_0();
     let yesterday = js_sys::Date::new(&wasm_bindgen::JsValue::from_f64(today.get_time() - 86_400_000.0));
-    let words = if key == String::from(today.to_date_string()) {
+    let words = if today.to_date_string() == key {
         tr!("Hoje").to_string()
-    } else if key == String::from(yesterday.to_date_string()) {
+    } else if yesterday.to_date_string() == key {
         tr!("Ontem").to_string()
     } else {
         let options = js_sys::Object::new();

@@ -47,9 +47,10 @@ pub fn key(name: &str) -> String {
             5
         } else if ends(&["windows", "10", "edition"]) || ends(&["for", "windows", "10"]) {
             3
-        } else if n > 2 && words[n - 1] == "edition" && (EDITIONS.contains(&words[n - 2]) || words[n - 2] == "windows" || words[n - 2] == "pc") {
-            2
-        } else if ends(&["for", "windows"]) || ends(&["windows", "10"]) {
+        } else if (n > 2 && words[n - 1] == "edition" && (EDITIONS.contains(&words[n - 2]) || words[n - 2] == "windows" || words[n - 2] == "pc"))
+            || ends(&["for", "windows"])
+            || ends(&["windows", "10"])
+        {
             2
         } else if n > 1 && (words[n - 1] == "goty" || words[n - 1] == "pc") {
             1
