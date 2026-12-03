@@ -58,6 +58,32 @@ fn kept(data: &Path, game_id: &str, relative: &Path) -> PathBuf {
     data.join("dlss").join(folder).join(relative)
 }
 
+/// Beside the kept original: the fingerprint of the file Cerberus put in the game.
+fn placed_record(backup: &Path) -> PathBuf {
+    backup.with_extension("dll.placed")
+}
+
+fn digest(file: &Path) -> Option<String> {
+    use sha2::{Digest, Sha256};
+    let mut hash = Sha256::new();
+    std::io::copy(&mut fs::File::open(file).ok()?, &mut hash).ok()?;
+    Some(format!("{:x}", hash.finalize()))
+}
+
+/// The game's file is no longer the one Cerberus put there: an update or a
+/// file check replaced it. The kept original is then older than what the game
+/// has, and putting it back would be a downgrade. Swaps from before the record
+/// existed are not judged.
+fn replaced_since(here: &Path, backup: &Path) -> bool {
+    let Ok(placed) = fs::read_to_string(placed_record(backup)) else { return false };
+    digest(here).is_some_and(|now| now != placed.trim())
+}
+
+fn forget(backup: &Path) {
+    let _ = fs::remove_file(backup);
+    let _ = fs::remove_file(placed_record(backup));
+}
+
 /// Only plain names going down from the game's folder.
 fn inside(relative: &Path) -> bool {
     relative.components().count() > 0 && relative.components().all(|c| matches!(c, Component::Normal(_)))
@@ -72,9 +98,10 @@ pub fn list(data: &Path, game_id: &str, game_dir: &Path) -> Vec<DlssFile> {
             let version = version_of(&here).unwrap_or_else(|| "?".into());
             let backup = kept(data, game_id, &relative);
             let mut original = backup.is_file().then(|| version_of(&backup).unwrap_or_else(|| "?".into()));
-            // The game brought its file back (an update or a file check): nothing to undo any more.
-            if original.as_deref() == Some(version.as_str()) && same_size(&here, &backup) {
-                let _ = fs::remove_file(&backup);
+            // The game brought its file back, or a newer one (an update or a file check): nothing to undo any more.
+            let brought_back = original.as_deref() == Some(version.as_str()) && same_size(&here, &backup);
+            if original.is_some() && (brought_back || replaced_since(&here, &backup)) {
+                forget(&backup);
                 original = None;
             }
             let name = relative.file_name().unwrap_or_default().to_string_lossy().into_owned();
@@ -129,6 +156,10 @@ fn swap_with(data: &Path, game_id: &str, game_dir: &Path, relative: &str, new_fi
         return Err(tr!("Esse já é o arquivo do jogo.").into());
     }
     let backup = kept(data, game_id, &relative);
+    // The game updated its file since the last swap: that one is now the original.
+    if replaced_since(&here, &backup) {
+        forget(&backup);
+    }
     if !whole_copy(&backup) {
         // Copied beside it and checked before it takes the name: an interrupted
         // copy never becomes "the original".
@@ -145,9 +176,13 @@ fn swap_with(data: &Path, game_id: &str, game_dir: &Path, relative: &str, new_fi
     // Copied beside it first, then swapped in one step.
     let fresh = here.with_extension("dll.cerberus-new");
     fs::copy(new_file, &fresh).map_err(locked)?;
+    let placed = digest(&fresh);
     if let Err(e) = fs::rename(&fresh, &here) {
         let _ = fs::remove_file(&fresh);
         return Err(locked(e));
+    }
+    if let Some(placed) = placed {
+        let _ = crate::state_file::write_bytes(&placed_record(&backup), placed.as_bytes());
     }
     Ok(new_version)
 }
@@ -164,6 +199,10 @@ pub fn restore(data: &Path, game_id: &str, game_dir: &Path, relative: &str) -> R
     if !backup.is_file() {
         return Err(tr!("O arquivo original não está guardado.").into());
     }
+    if replaced_since(&here, &backup) {
+        forget(&backup);
+        return Err(tr!("O jogo já trocou esse arquivo por uma versão própria (uma atualização ou verificação de arquivos); a cópia antiga foi descartada e nada foi mudado.").into());
+    }
     // A damaged copy is never put in the game (and is kept, not deleted).
     if !whole_copy(&backup) {
         return Err(tr!("A cópia guardada do arquivo original está danificada; o arquivo do jogo ficou como estava.").into());
@@ -174,7 +213,7 @@ pub fn restore(data: &Path, game_id: &str, game_dir: &Path, relative: &str) -> R
         let _ = fs::remove_file(&fresh);
         return Err(locked(e));
     }
-    let _ = fs::remove_file(&backup);
+    forget(&backup);
     Ok(())
 }
 
@@ -316,5 +355,14 @@ mod tests {
         assert_eq!(fs::read(&game_file).unwrap(), fs::read(&a).unwrap());
         assert!(!backup.exists());
         assert_eq!(list(data.path(), "steam:1", dir.path())[0].original, None);
+
+        // Swapped, then the game updated its file to yet another one: the kept
+        // original is older than the game's, and is never put back.
+        swap_with(data.path(), "steam:1", dir.path(), "nvngx_dlss.dll", &picked, |_| true).unwrap();
+        let updated = system.join("advapi32.dll");
+        fs::copy(&updated, &game_file).unwrap();
+        assert!(restore(data.path(), "steam:1", dir.path(), "nvngx_dlss.dll").is_err());
+        assert_eq!(fs::read(&game_file).unwrap(), fs::read(&updated).unwrap(), "the game keeps its update");
+        assert!(!backup.exists());
     }
 }

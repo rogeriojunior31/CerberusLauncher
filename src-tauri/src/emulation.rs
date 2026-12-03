@@ -420,7 +420,7 @@ pub fn disc_list(data: &Path, rom: &Path, discs: &[PathBuf], console: &str) -> R
     let name = if name.trim().is_empty() { format!("{:08x}", crc32fast::hash(rom.to_string_lossy().as_bytes())) } else { name };
     let list = dir.join(format!("{name}.m3u"));
     let text: String = discs.iter().map(|d| format!("{}\n", d.display())).collect();
-    fs::write(&list, text).map_err(|e| tr!("Não foi possível preparar a lista de discos: {}", e))?;
+    crate::state_file::write_bytes(&list, text.as_bytes()).map_err(|e| tr!("Não foi possível preparar a lista de discos: {}", e))?;
     Ok(list)
 }
 

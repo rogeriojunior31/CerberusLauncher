@@ -1344,8 +1344,8 @@ async fn wiki_about(app: AppHandle, http: State<'_, reqwest::Client>, game: Stri
 /// Opens a Wikipedia article in the browser; only Wikipedia's own links.
 #[tauri::command(async)]
 fn open_wiki(app: AppHandle, url: String) -> Result<(), String> {
-    let host = url.strip_prefix("https://").and_then(|r| r.split('/').next()).unwrap_or_default();
-    if !(host.ends_with(".wikipedia.org") && !host.contains(['@', ':'])) {
+    // A language's own site (pt.wikipedia.org), never the bare domain.
+    if !crate::net::https_host(&url).is_some_and(|h| h.to_ascii_lowercase().ends_with(".wikipedia.org")) {
         return Err(tr!("Esse link não é da Wikipedia.").into());
     }
     app.opener().open_url(url, None::<&str>).map_err(|e| e.to_string())
@@ -4108,14 +4108,16 @@ fn main() {
             let recovering = app.handle().clone();
             std::thread::spawn(move || setup_runner::recover(&recovering));
             let handle = app.handle().clone();
+            // A panic in one round (a bug, a file that breaks a parser) is
+            // that round lost, not the loop: play time keeps being saved.
             std::thread::spawn(move || loop {
                 std::thread::sleep(Duration::from_secs(15));
-                sessions::checkpoint(&handle);
+                let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| sessions::checkpoint(&handle)));
             });
 
             let cloud = app.handle().clone();
             std::thread::spawn(move || loop {
-                let _ = recomp::cloud::retry(&cloud.state::<recomp::Folders>());
+                let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| recomp::cloud::retry(&cloud.state::<recomp::Folders>())));
                 std::thread::sleep(Duration::from_secs(60));
             });
 

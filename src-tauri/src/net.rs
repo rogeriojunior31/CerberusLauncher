@@ -46,6 +46,25 @@ pub async fn next_or_stall<S: futures_util::Stream + Unpin>(stream: &mut S) -> R
 #[derive(Debug)]
 pub struct Stalled;
 
+/// The host of an `https://` address, when it is a plain host name: letters,
+/// digits, dots and dashes only. Anything a browser could read differently
+/// (`evil.com?.wikipedia.org`, `evil.com\.wikipedia.org`, a user, a port) is refused.
+pub fn https_host(url: &str) -> Option<&str> {
+    let rest = url.strip_prefix("https://")?;
+    let end = rest.find(['/', '?', '#']).unwrap_or(rest.len());
+    let host = &rest[..end];
+    let plain = !host.is_empty() && host.chars().all(|c| c.is_ascii_alphanumeric() || c == '.' || c == '-');
+    plain.then_some(host)
+}
+
+/// Whether `url` is `https://` on `domain` or one of its subdomains.
+pub fn https_on(url: &str, domain: &str) -> bool {
+    https_host(url).is_some_and(|host| {
+        let host = host.to_ascii_lowercase();
+        host == domain || host.ends_with(&format!(".{domain}"))
+    })
+}
+
 /// An address over TLS: some stores still hand out `http://` pictures (the
 /// Xbox's store-images), which the window's CSP doesn't load.
 pub fn secure(url: &str) -> String {
@@ -190,6 +209,23 @@ pub async fn send(request: RequestBuilder) -> Result<Response, Failed> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_a_plain_https_host_is_trusted() {
+        assert_eq!(https_host("https://pt.wikipedia.org/wiki/Zelda"), Some("pt.wikipedia.org"));
+        assert!(https_on("https://store.steampowered.com/news/app/1", "steampowered.com"));
+        for tricked in [
+            "https://evil.com?.wikipedia.org/x",
+            "https://evil.com#.wikipedia.org/x",
+            r"https://evil.com\.wikipedia.org/x",
+            "https://user@pt.wikipedia.org/x",
+            "https://pt.wikipedia.org:8443/x",
+            "http://pt.wikipedia.org/x",
+            "https://evilwikipedia.org/x",
+        ] {
+            assert!(!https_on(tricked, "wikipedia.org"), "{tricked}");
+        }
+    }
 
     #[test]
     fn pictures_are_asked_for_over_tls() {
