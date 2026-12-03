@@ -24,7 +24,7 @@ src-tauri/               backend: app Tauri 2
 │   ├── emulation.rs     RetroArch e núcleos dos clássicos
 │   ├── overlay.rs       o menu por cima do jogo (Ctrl+F12)
 │   └── ...
-├── catalog/             recomps.json (catálogo próprio) e candidates.json
+├── catalog/             recomps.json (catálogo), candidates.json e rejected.json
 └── installer/           hooks, textos e imagens do instalador do Windows
 ui/                      interface: Leptos 0.8 compilado para WebAssembly
 └── src/tv/              Big Picture Mode
@@ -92,10 +92,14 @@ GITHUB_TOKEN=... cargo run -p catalog-builder -- discover   # procura projetos n
   - tamanho, estrelas e sistemas.
 
   O que foi escrito à mão nunca é alterado.
-- O `discover` grava o `src-tauri/catalog/candidates.json` e não coloca nada no catálogo sozinho.
+- O `discover` grava o `src-tauri/catalog/candidates.json` e não coloca nada no catálogo sozinho. Ele pula repositório que já está no `recomps.json` ou no `rejected.json`, e reescreve o `candidates.json`. O `rejected.json` ele não mexe.
 - A Action **Catálogo** roda os dois todo dia às 9h de Brasília, ou quando alguém a dispara em Actions. Ela abre um pull request com o resultado.
 
-**Para aceitar um candidato**, copie a entrada do `candidates.json` para o `recomps.json` e complete:
+Um candidato entra no catálogo quando a release é o recomp ou o port de um jogo específico, e o jogador roda esse programa com uma cópia que ele já tem. O repositório não pode trazer o jogo. Ferramenta, compilador, biblioteca, runtime, loja e launcher ficam de fora: vão para o `rejected.json`, não para o catálogo.
+
+Jogo de verdade cujo arquivo detectado não é o build de Windows que o jogador roda continua no `candidates.json` (em espera). Não rejeite esse: o `discover` precisa continuar mostrando até aparecer um build utilizável.
+
+**Para aceitar um candidato**, copie a entrada do `candidates.json` para o `recomps.json`, apague ela do `candidates.json` e complete:
 
 | Campo | O que pôr |
 |---|---|
@@ -104,9 +108,19 @@ GITHUB_TOKEN=... cargo run -p catalog-builder -- discover   # procura projetos n
 | `needs` | O que o jogador precisa ter: "Sua cópia de ..." |
 | `about`, `adds` | Uma frase sobre o projeto e o que esta versão traz |
 | `cover`, `hero`, `icon` | Imagens: capa 2:3, fundo largo e ícone, com links diretos e públicos |
-| `saves` | Onde ele salva, como `{local}/Nome/saves` ou `{install}/Save`. Confira no código do projeto |
+| `saves` | Onde ele salva, como `{local}/Nome/saves`, `{install}/Save`, `{appdata}/Nome` ou `{data}/user` (`{install}/recompdata`). Só preencha se conferiu o caminho no código ou no README do projeto; se não conferiu, deixe vazio |
 
-Ferramentas, bibliotecas e projetos sem jogo jogável ficam de fora.
+**Para rejeitar um candidato** que já foi analisado, acrescente uma entrada no `src-tauri/catalog/rejected.json` e apague ele do `candidates.json`:
+
+```json
+{
+  "repo": "N64Recomp/N64Recomp",
+  "reason": "Ferramenta de recompilação, não um recomp de um jogo específico.",
+  "date": "2026-12-03"
+}
+```
+
+`repo` é `dono/projeto` (a comparação ignora maiúsculas), `reason` é uma frase curta e `date` é o dia da revisão (`AAAA-MM-DD`). Para olhar de novo, apague a entrada: o próximo `discover` pode listar o repositório.
 
 ## Fontes de catálogo
 

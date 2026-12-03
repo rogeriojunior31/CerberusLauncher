@@ -4571,5 +4571,506 @@
     },
     "size_text": "92 MB",
     "stars": 143
+  },
+  {
+    "id": "bluewake",
+    "title": "wind-waker",
+    "name": "BlueWake",
+    "game": "The Legend of Zelda: The Wind Waker",
+    "console": "GameCube",
+    "origin": "gc",
+    "repo": "chrissotraidis/bluewake",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "The Legend of Zelda: The Wind Waker (GameCube) recompilado para rodar nativo no PC, com Direct3D 12.",
+    "adds": "Recompilação do jogo original · Direct3D 12",
+    "needs": "Sua cópia de The Legend of Zelda: The Wind Waker (GameCube), disco dos EUA (GZLE01), em imagem .iso ou .gcm.",
+    "saves": [
+      "{appdata}/BlueWake"
+    ],
+    "start": "BlueWake.exe",
+    "tag": "v0.13.0",
+    "released": "2026-12-01",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "BlueWake-*-windows-x64.zip",
+      "linux": "BlueWake-*-linux-x86_64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "BlueWake-v0.13.0-windows-x64.zip",
+        "sha256": "04d187463d0117590a57c7fac0fce4deb9b32a76dbf7c48f74ec2c6bf77f7972"
+      },
+      "linux": {
+        "name": "BlueWake-v0.13.0-linux-x86_64.AppImage",
+        "sha256": "674753d8a4a7c9cfd28b314436a33e4ad20474179fee195a5a08cca4678151b8"
+      }
+    },
+    "size_text": "222 MB",
+    "stars": 703,
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "fefw-recomp",
+    "title": "fire-emblem-fortunes-weave",
+    "name": "FEFW Recomp",
+    "game": "Fire Emblem: Fortune's Weave",
+    "console": "Nintendo Switch 2",
+    "origin": "switch2",
+    "repo": "metrist38/fefw-recomp",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Fire Emblem: Fortune's Weave recompilado para rodar nativo no PC, montado neste computador a partir da sua cópia.",
+    "adds": "Recompilação do jogo original · Vulkan",
+    "needs": "Sua cópia de Fire Emblem: Fortune's Weave (Nintendo Switch 2), atualização 131072, em pastas exefs e romfs ou em pacote .nup.",
+    "saves": [
+      "{install}/save"
+    ],
+    "start": "fefw-launcher.exe",
+    "tag": "v0.6.1",
+    "released": "2026-12-03",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "fefw-recomp-*-win64.zip",
+      "linux": "fefw-recomp-*-linux-x64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "fefw-recomp-0.6.1-win64.zip",
+        "sha256": "e3f25e892bd3dd820e2c696d32274cb6890c4020c02f1c10064dd652bce2d6bd"
+      },
+      "linux": {
+        "name": "fefw-recomp-0.6.1-linux-x64.tar.gz",
+        "sha256": "4861eb6b5410da8d2dca7abeb2d5031b6afdfd671ca3c14f26a59abb7b72f6f7"
+      }
+    },
+    "size_text": "159 MB",
+    "stars": 586,
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "xc2-recomp",
+    "title": "xenoblade-chronicles-2",
+    "name": "XC2 Recomp",
+    "game": "Xenoblade Chronicles 2",
+    "console": "Nintendo Switch",
+    "origin": "switch",
+    "repo": "AksharDP/xc2-recomp",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Xenoblade Chronicles 2 recompilado para rodar nativo no PC, com um instalador que monta o jogo neste computador a partir da sua cópia.",
+    "adds": "Recompilação do jogo original · instalador, Vulkan",
+    "needs": "Sua cópia de Xenoblade Chronicles 2 (Nintendo Switch): o jogo base, a atualização 3.0.1 (3.0.0 no lançamento japonês) e o prod.keys do seu console.",
+    "saves": [
+      "{install}/game/profile"
+    ],
+    "start": "game/xc2.exe",
+    "kind": "installer",
+    "tag": "v0.1.15",
+    "released": "2026-12-02",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "XC2-Setup-*-windows.zip",
+      "linux": "XC2-Setup-*-linux.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "XC2-Setup-0.1.15-windows.zip",
+        "sha256": "2447234a6887f8cc2f6c8a13cee6d91e6376f37827ebe8aa694c6196ce357387"
+      },
+      "linux": {
+        "name": "XC2-Setup-0.1.15-linux.AppImage",
+        "sha256": "8d513fb2dfd185a191394a151e5f86600e0421214d0ed132e11172418de784c1"
+      }
+    },
+    "size_text": "183 MB",
+    "stars": 431,
+    "license": "MIT"
+  },
+  {
+    "id": "mk8-online",
+    "title": "mario-kart-8-deluxe",
+    "name": "MK8-online",
+    "game": "Mario Kart 8 Deluxe",
+    "console": "Nintendo Switch",
+    "origin": "switch",
+    "repo": "Vnnc1/MK8-online",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Mario Kart 8 Deluxe recompilado para rodar nativo no PC, com Vulkan e jogo online.",
+    "adds": "Recompilação do jogo original · Vulkan, jogo online",
+    "needs": "Sua cópia de Mario Kart 8 Deluxe (Nintendo Switch), atualização 4.0.1, e o prod.keys do seu console.",
+    "saves": [],
+    "start": "Launcher.exe",
+    "tag": "v0.6.5",
+    "released": "2026-12-02",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "MK8-online-*-windows-x64-portable.zip",
+      "linux": "MK8-online-*-linux-x86_64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "MK8-online-0.6.5-windows-x64-portable.zip",
+        "sha256": "00a4a511e407cfa166b44b5f1a9c72dae1e7175bf840e5e5fd04366eebd751a5"
+      },
+      "linux": {
+        "name": "MK8-online-0.6.5-linux-x86_64.AppImage",
+        "sha256": "37f4f1573711c35560d1be6ecb38add6e827fe6ad18157ee617e55f463b402cb"
+      }
+    },
+    "size_text": "50 MB",
+    "stars": 342,
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "uprisingrecompiled",
+    "title": "kid-icarus-uprising",
+    "name": "Kid Icarus: Uprising Recompiled",
+    "game": "Kid Icarus: Uprising",
+    "console": "Nintendo 3DS",
+    "origin": "3ds",
+    "repo": "Angle-Brackets/UprisingRecompiled",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Kid Icarus: Uprising recompilado para rodar nativo no PC, com Vulkan.",
+    "adds": "Recompilação do jogo original · Vulkan",
+    "needs": "Sua cópia de Kid Icarus: Uprising (Nintendo 3DS), ROM dos EUA 1.0 descriptografada (.3ds, .cci ou .cia).",
+    "saves": [
+      "{data}/user",
+      "{data}/states"
+    ],
+    "start": "uprising-recompiled.exe",
+    "tag": "v0.3.5",
+    "released": "2026-12-03",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "uprising-recompiled-windows-x64.zip",
+      "linux": "uprising-recompiled-linux-x64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "uprising-recompiled-windows-x64.zip",
+        "sha256": "585d67da4485d759aff9b5d6bcc77e9d5381faef123fa7012c2dbe85b4f3a3f3"
+      },
+      "linux": {
+        "name": "uprising-recompiled-linux-x64.tar.gz",
+        "sha256": "34250b6ad1652bc751da287c2cb58b7190f6014ac540ab61f018b1785eeca731"
+      }
+    },
+    "size_text": "11 MB",
+    "stars": 116,
+    "license": "NOASSERTION"
+  },
+  {
+    "id": "yakuza-kenzan-recomp",
+    "title": "yakuza-kenzan",
+    "name": "Yakuza Kenzan Recomp",
+    "game": "Ryu ga Gotoku Kenzan!",
+    "console": "PlayStation 3",
+    "origin": "ps3",
+    "repo": "IvanBarbosaFilho/Yakuza-Kenzan-Recomp",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Ryu ga Gotoku Kenzan! recompilado para rodar nativo no PC, com Vulkan, em inglês ou japonês.",
+    "adds": "Recompilação do jogo original · tradução para o inglês, 30/60/120 FPS",
+    "needs": "Sua cópia de Ryu ga Gotoku Kenzan! (PlayStation 3, BLJM60064).",
+    "saves": [
+      "{install}/work/gamedata/dev_hdd0/home/00000001/savedata"
+    ],
+    "start": "Kenzan Launcher.exe",
+    "tag": "V1.1.0",
+    "released": "2026-11-30",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "Kenzan-Windows-Japanese.zip",
+      "linux": "Kenzan-Japanese-x86_64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "Kenzan-Windows-Japanese.zip",
+        "sha256": "ac45f9528c0697ec60c03bb57de14a9c8a3492ccfc41a0e8a6293e8297882b6a"
+      },
+      "linux": {
+        "name": "Kenzan-Japanese-x86_64.AppImage",
+        "sha256": "51219ad69bcfd98f1906cd714f4caa47c9d321ce33505574717722aa8c171186"
+      }
+    },
+    "size_text": "699 MB",
+    "stars": 83,
+    "license": "NOASSERTION"
+  },
+  {
+    "id": "grand-theft-auto-2-recompiled",
+    "title": "grand-theft-auto-2",
+    "name": "Grand Theft Auto 2 Recompiled",
+    "game": "Grand Theft Auto 2",
+    "console": "PC",
+    "origin": "pc",
+    "repo": "almost-drowned-rat/Grand-Theft-Auto-2-Recompiled",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Grand Theft Auto 2 recompilado para rodar nativo no PC, com Vulkan, montado neste computador a partir da sua cópia.",
+    "adds": "Recompilação do jogo original · Vulkan",
+    "needs": "Sua cópia de Grand Theft Auto 2 (PC), o freeware de 2004 da Rockstar.",
+    "saves": [
+      "{install}/saves"
+    ],
+    "start": "gta2_launcher.exe",
+    "tag": "v1.1.0",
+    "released": "2026-12-03",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "GTA2-windows-x86_64.zip",
+      "linux": "GTA2-linux-x86_64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "GTA2-windows-x86_64.zip",
+        "sha256": "2a81e130b26d84877f940533faa0b1b02f06c5717b423c61613ed379f0cf294b"
+      },
+      "linux": {
+        "name": "GTA2-linux-x86_64.tar.gz",
+        "sha256": "20410c305111122386d6f61b7a6c6f7d6c2f4b93d37a7edb0adb89eca6465180"
+      }
+    },
+    "size_text": "97 MB",
+    "stars": 69,
+    "license": "MIT"
+  },
+  {
+    "id": "opentm2",
+    "title": "twisted-metal-2",
+    "name": "OpenTM2",
+    "game": "Twisted Metal 2",
+    "console": "PlayStation",
+    "origin": "ps1",
+    "repo": "Tokatta007/OpenTM2",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Twisted Metal 2 recompilado para rodar nativo no PC.",
+    "adds": "Recompilação do jogo original · jogo online",
+    "needs": "Sua cópia de Twisted Metal 2 (PlayStation), disco dos EUA (SCUS-94306).",
+    "saves": [
+      "{install}/profiles",
+      "{install}/OpenTM2.ini",
+      "{install}/tm2pc.ini"
+    ],
+    "start": "OpenTM2.exe",
+    "tag": "v1.1.6",
+    "released": "2026-12-02",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "OpenTM2-*-Windows-x64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "OpenTM2-v1.1.6-Windows-x64.zip",
+        "sha256": "1ceb1ce1d4b58f24cd189a94ffda45fa3e7d5b53f19c595db47a59ae015ba6c5"
+      }
+    },
+    "size_text": "18 MB",
+    "stars": 67,
+    "license": "NOASSERTION"
+  },
+  {
+    "id": "roguesquadron64recomp",
+    "title": "star-wars-rogue-squadron",
+    "name": "Rogue Squadron 64 Recompiled",
+    "game": "Star Wars: Rogue Squadron",
+    "console": "Nintendo 64",
+    "origin": "n64",
+    "repo": "MikeSemicolonD/RogueSquadron64Recomp",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Star Wars: Rogue Squadron recompilado para rodar nativo no PC.",
+    "adds": "Recompilação do jogo original",
+    "needs": "Sua ROM de Star Wars: Rogue Squadron (Nintendo 64), dos EUA, revisão 1.0 (NRSE).",
+    "saves": [
+      "{install}/saves",
+      "{install}/roguesq_*.json"
+    ],
+    "start": "RogueSquadron64Recomp.exe",
+    "tag": "v1.0.1",
+    "released": "2026-11-29",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "RogueSquadron64Recomp-windows-x64-*.zip",
+      "linux": "RogueSquadron64Recomp-*-x86_64.AppImage",
+      "macos": "RogueSquadron64Recomp-macos-*.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "RogueSquadron64Recomp-windows-x64-v1.0.1.zip",
+        "sha256": "7861bf46948e9752978cea02f17019dbae00c5cf759c64c1d1e89a4c0444e973"
+      },
+      "linux": {
+        "name": "RogueSquadron64Recomp-v1.0.1-x86_64.AppImage",
+        "sha256": "b19ff458bb9c368686b1ce2028a69bf53bbf7d91f3b84d8510e70dcc559d9263"
+      },
+      "macos": {
+        "name": "RogueSquadron64Recomp-macos-v1.0.1.zip",
+        "sha256": "96fb10e6232d01a45c42b264859f6b340dd2d4dc3a716b6bd45561cc3d86190f"
+      }
+    },
+    "size_text": "24 MB",
+    "stars": 62,
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "smrpg-recompiled",
+    "title": "super-mario-rpg",
+    "name": "SMRPG Recomp",
+    "game": "Super Mario RPG",
+    "console": "Nintendo Switch",
+    "origin": "switch",
+    "repo": "ElKiro1311/smrpg-recompiled",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Super Mario RPG (Nintendo Switch, 2023) recompilado para rodar nativo no PC, montado neste computador a partir da sua cópia.",
+    "adds": "Recompilação do jogo original · Vulkan",
+    "needs": "Sua cópia de Super Mario RPG (Nintendo Switch, 2023), versão 1.0.0, já extraída nas pastas exefs e romfs.",
+    "saves": [
+      "{install}/game/save"
+    ],
+    "start": "game/smrpg-recomp.exe",
+    "tag": "0.59.2-beta",
+    "released": "2026-12-03",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "SMRPG-Recomp-*-Windows-x64.zip",
+      "linux": "SMRPG-Recomp-*-Linux-x64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "SMRPG-Recomp-0.59.2-beta-Windows-x64.zip",
+        "sha256": "d031cecfdbc60e86853e6b3e0384b43188ce9d73444d907ac72d747a02920082"
+      },
+      "linux": {
+        "name": "SMRPG-Recomp-0.59.2-beta-Linux-x64.AppImage",
+        "sha256": "627bcf4246ab13c08d2b48222f3fd32749d1e99d87c6c010adef824f14c2e1d4"
+      }
+    },
+    "size_text": "170 MB",
+    "stars": 52,
+    "license": "MIT"
+  },
+  {
+    "id": "thpsource2",
+    "title": "tony-hawks-pro-skater-2",
+    "name": "THPSource2",
+    "game": "Tony Hawk's Pro Skater 2",
+    "console": "PC",
+    "origin": "pc",
+    "repo": "afcurtis/THPSource2",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Tony Hawk's Pro Skater 2 (PC, 2000) reconstruído em 64 bits a partir da descompilação, para rodar nativo no PC.",
+    "adds": "Reconstrução nativa do jogo original",
+    "needs": "Sua cópia de Tony Hawk's Pro Skater 2 (PC).",
+    "saves": [
+      "{install}/Saves"
+    ],
+    "start": "THPSource2.exe",
+    "tag": "v0.8.0",
+    "released": "2026-12-01",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "thpsource2-win64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "thpsource2-win64.zip",
+        "sha256": "a0a8dae5946a5f64ebc53a14257bb4a65806d2b3027e6adb56f01e3389f6d1be"
+      }
+    },
+    "size_text": "9 MB",
+    "stars": 49,
+    "license": "MIT"
+  },
+  {
+    "id": "xenogears-pc",
+    "title": "xenogears",
+    "name": "Xenogears PC",
+    "game": "Xenogears",
+    "console": "PlayStation",
+    "origin": "ps1",
+    "repo": "EtherAura/xenogears-pc",
+    "icon": null,
+    "cover": null,
+    "hero": null,
+    "about": "Xenogears em port nativo para PC, a partir do código em C que reproduz o jogo original, lendo os dados dos seus discos a cada início.",
+    "adds": "Port nativo do jogo original · Vulkan",
+    "needs": "Sua cópia de Xenogears (PlayStation), os dois discos em imagens .cue e .bin.",
+    "saves": [
+      "{appdata}/xenogears"
+    ],
+    "start": "xenogears.exe",
+    "tag": "v2026.12.02.1",
+    "released": "2026-12-02",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "xenogears-pc-*-windows-x64.zip",
+      "linux": "xenogears-pc-*-linux-x86_64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "xenogears-pc-2026.12.02.1-windows-x64.zip",
+        "sha256": "d105c62ca3a272ef01821bff6cf79e9bc38c62a1d14081a495d83a384abbab11"
+      },
+      "linux": {
+        "name": "xenogears-pc-2026.12.02.1-linux-x86_64.tar.gz",
+        "sha256": "2e0cdca90a52aaefd07df091edb51b8f16b5310caa9066171f1095854b7b57c3"
+      }
+    },
+    "size_text": "23 MB",
+    "stars": 20,
+    "license": "GPL-3.0"
   }
 ]

@@ -1,0 +1,47 @@
+[
+  {
+    "repo": "N64Recomp/N64Recomp",
+    "reason": "Ferramenta que recompila jogos de Nintendo 64, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "jhaizhou-ops/S2Arm",
+    "reason": "Runtime para uma biblioteca de jogos de Switch, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "R0Y00/Xbox2Windows",
+    "reason": "Pesquisa de recompilação de Xbox, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "sp00nznet/ps3recomp",
+    "reason": "Bibliotecas de runtime para títulos de PlayStation 3, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "arcanite24/gb-recompiled",
+    "reason": "Recompilador de Game Boy e Game Boy Color, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "elripalda/RecompStore",
+    "reason": "Loja de recomps para PS5, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "TanookiStudios/decomp-buddy",
+    "reason": "Launcher que configura ports e decomps, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "exoteric33/ps2-native-recomp",
+    "reason": "Ferramenta que recompila uma imagem de PlayStation 2, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  },
+  {
+    "repo": "jessetbh/AkiLauncher",
+    "reason": "Launcher de recomps do motor AKI, não um recomp de um jogo específico.",
+    "date": "2026-12-03"
+  }
+]
