@@ -124,9 +124,21 @@ fn pending(backups: &Path, destination: &Path) -> io::Result<Vec<PathBuf>> {
             }
             continue;
         }
-        if queued == destination { pending.push(archive); }
+        if same_folder(&queued, destination) {
+            pending.push(archive);
+        } else {
+            // Made for a cloud folder that isn't the one chosen now: it will never go
+            // there, and the next copy goes to the new one. The local copy stays.
+            let _ = fs::remove_file(&marker);
+        }
     }
     Ok(pending)
+}
+
+fn same_folder(a: &Path, b: &Path) -> bool {
+    // The same folder however it was spelled: `/` or `\`, a slash at the end, letter case (Windows).
+    let key = |p: &Path| p.to_string_lossy().replace('/', "\\").trim_end_matches('\\').to_lowercase();
+    key(a) == key(b)
 }
 
 pub(super) fn retry_game(folders: &Folders, id: &str) -> Result<(), String> {
@@ -213,5 +225,22 @@ mod tests {
         sweep_partials(dir.path(), std::time::Duration::ZERO);
         assert!(!left.exists());
         assert_eq!(fs::read_dir(dir.path()).unwrap().count(), 2);
+    }
+
+    #[test]
+    fn uploads_queued_for_another_cloud_folder_are_dropped_not_their_copies() {
+        let backups = tempfile::tempdir().unwrap();
+        let (now, before) = (Path::new(r"D:\OneDrive\Cerberus Saves\zelda"), Path::new(r"E:\Dropbox\Cerberus Saves\zelda"));
+        for (name, destination) in [("1-a.zip", before), ("2-b.zip", now)] {
+            let archive = backups.path().join(name);
+            fs::write(&archive, b"zip").unwrap();
+            queue(&archive, destination).unwrap();
+        }
+        // Spelled another way, still the folder chosen now.
+        let found = pending(backups.path(), Path::new("d:/onedrive/Cerberus Saves/zelda/")).unwrap();
+        assert_eq!(found, vec![backups.path().join("2-b.zip")]);
+        assert!(!backups.path().join("1-a.upload").exists(), "never sent there now");
+        assert!(backups.path().join("1-a.zip").exists(), "the local copy stays");
+        assert!(backups.path().join("2-b.upload").exists());
     }
 }

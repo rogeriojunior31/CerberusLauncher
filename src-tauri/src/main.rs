@@ -4120,10 +4120,17 @@ fn main() {
                 let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| sessions::checkpoint(&handle)));
             });
 
+            // Every minute while uploads go through; a cloud folder that keeps
+            // failing (a share offline, OneDrive signed out) is asked less often,
+            // up to every 15 minutes, and again each minute once it answers.
             let cloud = app.handle().clone();
-            std::thread::spawn(move || loop {
-                let _ = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| recomp::cloud::retry(&cloud.state::<recomp::Folders>())));
-                std::thread::sleep(Duration::from_secs(60));
+            std::thread::spawn(move || {
+                let mut wait = Duration::from_secs(60);
+                loop {
+                    let sent = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| recomp::cloud::retry(&cloud.state::<recomp::Folders>())));
+                    wait = if matches!(sent, Ok(Ok(()))) { Duration::from_secs(60) } else { (wait * 2).min(Duration::from_secs(15 * 60)) };
+                    std::thread::sleep(wait);
+                }
             });
 
             // The catalog and the last ROM scan from disk, so the window has them at once.
