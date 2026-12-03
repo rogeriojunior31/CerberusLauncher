@@ -34,6 +34,29 @@ pub fn dlc_ids(manifest: &str) -> Vec<u32> {
     ids
 }
 
+/// Games installed in a Steam library this PC can't reach now (an external
+/// drive unplugged, a network share offline). Their manifests are on that
+/// drive, so they aren't listed as installed; they aren't "not installed" either.
+pub fn on_unreachable_libraries() -> std::collections::HashSet<u32> {
+    let Some(root) = steam_root() else { return Default::default() };
+    fs::read_to_string(root.join("steamapps").join("libraryfolders.vdf")).map(|text| unreachable_apps(&text, |p| p.join("steamapps").is_dir())).unwrap_or_default()
+}
+
+/// In `libraryfolders.vdf` each folder has its `path` and then, under `apps`,
+/// one line per game: its id and its size.
+fn unreachable_apps(vdf: &str, reachable: impl Fn(&Path) -> bool) -> std::collections::HashSet<u32> {
+    let mut apps = std::collections::HashSet::new();
+    let mut here_reachable = true;
+    for (key, value) in pairs(vdf) {
+        if key == "path" {
+            here_reachable = reachable(Path::new(&value));
+        } else if !here_reachable && let (Ok(app), true) = (key.parse::<u32>(), value.chars().all(|c| c.is_ascii_digit())) {
+            apps.insert(app);
+        }
+    }
+    apps
+}
+
 pub fn installed_games() -> Vec<Game> {
     let Some(root) = steam_root() else {
         return Vec::new();
@@ -340,6 +363,35 @@ mod tests {
     }
 
     use super::*;
+
+    #[test]
+    fn games_on_a_drive_that_is_gone_are_known() {
+        let vdf = r#""libraryfolders"
+{
+	"0"
+	{
+		"path"		"C:\Program Files (x86)\Steam"
+		"contentid"		"123"
+		"apps"
+		{
+			"228980"		"1000"
+		}
+	}
+	"1"
+	{
+		"path"		"E:\SteamLibrary"
+		"totalsize"		"0"
+		"apps"
+		{
+			"620"		"12000000"
+			"1245620"		"50000000"
+		}
+	}
+}"#;
+        let gone = unreachable_apps(vdf, |p| !p.starts_with("E:"));
+        assert_eq!(gone, [620, 1245620].into_iter().collect());
+        assert!(unreachable_apps(vdf, |_| true).is_empty());
+    }
 
     #[test]
     fn tools_and_servers_are_not_listed_as_games() {

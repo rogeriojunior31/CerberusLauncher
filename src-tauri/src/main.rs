@@ -2010,14 +2010,15 @@ async fn store_games(app: &AppHandle, http: &reqwest::Client) -> Vec<Game> {
         let mut found = steam::installed_games();
         found.extend(epic::installed_games());
         found.extend(xbox::installed_games());
-        found
+        // Asking an offline network drive can take seconds: done here too.
+        (found, steam::on_unreachable_libraries())
     });
-    let mut games = scan.await.unwrap_or_default();
+    let (mut games, unreachable) = scan.await.unwrap_or_default();
     game_pass(app, http, &mut games);
     epic_library(app, http, &mut games);
     xbox_library(app, http, &mut games);
     xbox_art(app, http, &mut games);
-    owned_not_installed(app, http, &mut games);
+    owned_not_installed(app, http, &mut games, &unreachable);
     *STORES.lock().unwrap_or_else(|p| p.into_inner()) = Some((std::time::Instant::now(), generation, games.clone()));
     games
 }
@@ -2389,14 +2390,14 @@ fn xbox_art(app: &AppHandle, http: &reqwest::Client, games: &mut [Game]) {
 /// With the Steam Web API on: the account's games this PC hasn't installed, from
 /// the list kept on disk (asked of Steam again in the background once it's an
 /// hour old, and the library is listed again when it changes).
-fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>) {
+fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>, unreachable: &std::collections::HashSet<u32>) {
     let data = app.state::<DataDir>().0.clone();
     let chosen = settings::load(&data);
     let (Some(key), Some(id)) = (chosen.steam_key, chosen.steam_id) else { return };
     let file = data.join("cache").join("achievements").join("steam-api").join(format!("owned-{id}.json"));
     let owned: Vec<achievements::steam_api::Owned> = fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default();
     let covers = steam::root().map(|r| steam::cover_cache_dir(&r));
-    add_owned(games, &owned, covers.as_deref());
+    add_owned(games, &owned, covers.as_deref(), unreachable);
     let old = fs::metadata(&file).and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok()).is_none_or(|age| age > Duration::from_secs(3600));
     static ASKING: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
     if old && !ASKING.swap(true, std::sync::atomic::Ordering::SeqCst) {
@@ -2414,13 +2415,14 @@ fn owned_not_installed(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<
 }
 
 /// The account's Steam games this PC hasn't installed, added once each: one
-/// installed already isn't shown again as not installed.
-fn add_owned(games: &mut Vec<Game>, owned: &[achievements::steam_api::Owned], covers: Option<&Path>) {
+/// installed already isn't shown again as not installed, nor one installed on
+/// a drive that isn't connected now (Install would download it all again).
+fn add_owned(games: &mut Vec<Game>, owned: &[achievements::steam_api::Owned], covers: Option<&Path>, unreachable: &std::collections::HashSet<u32>) {
     let installed: std::collections::HashSet<String> = games.iter().map(|g| g.id.clone()).collect();
     let mut added = std::collections::HashSet::new();
     for o in owned {
         let game_id = format!("steam:{}", o.app);
-        if !installed.contains(&game_id) && !o.name.trim().is_empty() && added.insert(game_id) {
+        if !installed.contains(&game_id) && !unreachable.contains(&o.app) && !o.name.trim().is_empty() && added.insert(game_id) {
             games.push(steam::not_installed(o.app, &o.name, covers));
         }
     }
@@ -4469,7 +4471,7 @@ fn an_owned_steam_game_installed_here_isnt_added_again() {
     let owned = vec![one(1, "Installed"), one(2, "Not here"), one(2, "Not here"), one(3, " ")];
     let mut games = vec![steam::not_installed(1, "Installed", None)];
     games[0].install_dir = r"D:\Steam\common\Installed".into();
-    add_owned(&mut games, &owned, None);
+    add_owned(&mut games, &owned, None, &Default::default());
     let ids: Vec<&str> = games.iter().map(|g| g.id.as_str()).collect();
     assert_eq!(ids, ["steam:1", "steam:2"], "no copy of the installed one, one of a repeated one, none without a name");
 }
