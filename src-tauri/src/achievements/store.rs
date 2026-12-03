@@ -493,12 +493,21 @@ impl Store {
         self.set_stamp(scope, "wait_until", now() + wait);
     }
 
-    /// Everything of an account (signed out).
-    pub fn forget(&self, scope: &Scope) {
-        for table in ["games", "lists", "unlocks", "stamps", "played"] {
-            let _ = self.0.execute(&format!("DELETE FROM {table} WHERE source=?1 AND account=?2"), params![scope.source.code(), scope.account]);
+    /// An account's achievements moved to another key (its name to its id),
+    /// nothing lost: a row the new key already has stays where it was.
+    pub fn move_account(&mut self, from: &Scope, to: &Scope) {
+        if from == to || from.source != to.source {
+            return;
         }
+        let (source, old, new) = (from.source.code(), from.account.clone(), to.account.clone());
+        self.write(|tx| {
+            for table in ["games", "lists", "unlocks", "stamps", "played"] {
+                tx.execute(&format!("UPDATE OR IGNORE {table} SET account=?3 WHERE source=?1 AND account=?2"), params![source, old, new])?;
+            }
+            Ok(())
+        });
     }
+
 }
 
 /// The newer reading, with progress that never goes back.
@@ -758,6 +767,25 @@ mod tests {
 
     fn unlock(id: &str, at: Option<u64>) -> Achievement {
         Achievement { id: id.into(), name: id.into(), description: String::new(), icon: None, icon_locked: None, hidden: false, unlocked_at: at, hardcore_at: None, points: 0, rarity: None }
+    }
+
+    #[test]
+    fn a_name_changed_keeps_its_achievements_under_the_accounts_id() {
+        let mut s = Store::memory();
+        let (name, id) = (Scope::new(AchievementSource::Xbox, "OldTag"), Scope::new(AchievementSource::Xbox, "id:2535"));
+        s.keep_games(&name, &[game("1", 10, 50), game("2", 1, 5)]);
+        s.keep_unlocks(&name, "1", &[unlock("a", Some(500))]);
+        // The id already has one of them (a sync after the move, say): it isn't overwritten.
+        s.keep_games(&id, &[game("2", 3, 5)]);
+        s.move_account(&name, &id);
+        assert_eq!(s.game(&id, "1").map(|g| g.unlocked), Some(10));
+        assert_eq!(s.game(&id, "2").map(|g| g.unlocked), Some(3));
+        assert_eq!(s.recent(std::slice::from_ref(&id), 10).len(), 1);
+        // Nothing deleted: what the id had stays, and the name's own copy too.
+        assert_eq!(s.game(&name, "2").map(|g| g.unlocked), Some(1));
+        // Another store's account is never touched.
+        s.move_account(&Scope::new(AchievementSource::Epic, "OldTag"), &id);
+        assert!(s.game(&id, "1").is_some());
     }
 
     #[test]

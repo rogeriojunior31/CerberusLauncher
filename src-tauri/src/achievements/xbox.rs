@@ -26,11 +26,11 @@ pub fn forget_session() {
 
 /// Signs in with the kept refresh token, or reuses the last hour's session;
 /// one sign-in at a time for the whole app. The new refresh token is handed to `save`.
-pub async fn session(http: &reqwest::Client, refresh: &str, save: impl FnOnce(&str)) -> Result<Session, String> {
+pub async fn session(http: &reqwest::Client, refresh: &str, save: impl FnOnce(&Session)) -> Result<Session, String> {
     SESSION
         .get(refresh, SESSION_FOR, || async {
             let fresh = xbox_account::sign_in(http, xbox_account::Grant::Refresh(refresh)).await?;
-            save(&fresh.refresh);
+            save(&fresh);
             let next = fresh.refresh.clone();
             Ok((fresh, next))
         })

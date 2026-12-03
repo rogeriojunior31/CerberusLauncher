@@ -9,6 +9,7 @@
 - **Restaurar um backup substitui os saves**, como o botão promete: um slot criado depois do backup sai (ele fica na cópia feita antes de restaurar). Pastas com arquivos do jogo, ou a pasta inteira do jogo, nunca perdem arquivos numa restauração.
 - **Nuvem:** cópias pela metade deixadas na pasta sincronizada são apagadas; trocar a pasta da nuvem não espera mais o envio terminar.
 - **Tokens e chaves** (Steam, RetroAchievements, SteamGridDB, Epic e Xbox) ficam cifrados para a sua conta do Windows no `settings.json` e na cópia `.bak`. Uma cópia do arquivo em outro PC não serve para entrar nas suas contas. Voltar para uma versão anterior pede para entrar de novo.
+- **Contas Epic e Xbox:** **Sair não apaga mais as conquistas** da conta. Elas saem do hub e voltam quando você entra de novo. As conquistas ficam guardadas pelo id da conta, e não pelo nome: trocar o gamertag ou o nome na Epic não duplica nem perde nada. Entrar com outra conta nunca mostra, nem por um instante, os jogos da anterior.
 - **DLSS:** depois que o jogo traz uma DLL mais nova (atualização ou verificação de arquivos), "Voltar à original" não instala mais a antiga por cima.
 - **RetroArch:** os arquivos de sistema de um núcleo não substituem mais uma BIOS ou um arquivo seu que já esteja na pasta `system`.
 

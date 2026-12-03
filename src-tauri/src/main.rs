@@ -2127,11 +2127,23 @@ async fn finish_epic_login(app: AppHandle, code: String) {
         let session = epic_account::token(&http, epic_account::Grant::Code(&code)).await?;
         let data = app.state::<DataDir>().0.clone();
         let name = if session.name.is_empty() { tr!("Conta Epic").to_string() } else { session.name.clone() };
-        settings::update(&data, |s| {
+        let same = settings::update(&data, |s| {
+            let same = !session.account.is_empty() && s.epic_id.as_deref() == Some(session.account.as_str());
             s.epic_user = Some(name.clone());
             s.epic_refresh = Some(session.refresh.clone());
+            // Another account: none of the last one's ids carried over.
+            if !same {
+                s.epic_id = None;
+            }
+            same
         })?;
+        // Its achievements kept under its id (and any kept under its name moved there).
+        achievements::learned_account_id(&data, settings::Account::Epic, &session.account);
         achievements::forget_epic_session();
+        // Another account: the last one's games never show as this one's, even for a moment.
+        if !same {
+            epic_account::forget(&data);
+        }
         // Connected: said at once; the account's games follow in the background.
         let (app2, http2, data2, access) = (app.clone(), http.clone(), data.clone(), session.access.clone());
         tauri::async_runtime::spawn(async move {
@@ -2182,7 +2194,7 @@ fn xbox_library(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>) 
     tauri::async_runtime::spawn(async move {
         let result = async {
             // The same session the achievements use: one sign-in, never two at once.
-            let session = achievements::xbox::session(&http, &refresh, |r| settings::renew_token(&data, settings::Account::Xbox, &refresh, r)).await?;
+            let session = achievements::xbox::session(&http, &refresh, |s| achievements::save_xbox_refresh(&data, &refresh, s)).await?;
             let owned = xbox_account::library(&http, &session).await?;
             Ok::<_, String>(xbox_account::with_store_details(&http, owned).await)
         }
@@ -2250,11 +2262,20 @@ async fn finish_xbox_login(app: AppHandle, code: String) {
     let result = async {
         let session = xbox_account::sign_in(&http, xbox_account::Grant::Code(&code)).await?;
         let gamertag = if session.gamertag.is_empty() { tr!("Conta Microsoft").to_string() } else { session.gamertag.clone() };
-        settings::update(&data, |s| {
+        let same = settings::update(&data, |s| {
+            let same = !session.xuid.is_empty() && s.xbox_xuid.as_deref() == Some(session.xuid.as_str());
             s.xbox_user = Some(gamertag.clone());
             s.xbox_refresh = Some(session.refresh.clone());
+            if !same {
+                s.xbox_xuid = None;
+            }
+            same
         })?;
+        achievements::learned_account_id(&data, settings::Account::Xbox, &session.xuid);
         achievements::xbox::forget_session();
+        if !same {
+            xbox_account::forget(&data);
+        }
         // Connected: said at once; the account's games (one catalog lookup each) follow in the background.
         let (app2, http2, data2) = (app.clone(), http.clone(), data.clone());
         tauri::async_runtime::spawn(async move {
@@ -2285,15 +2306,13 @@ async fn finish_xbox_login(app: AppHandle, code: String) {
 #[tauri::command(async)]
 fn xbox_logout(app: AppHandle) -> Result<SettingsView, String> {
     let data = app.state::<DataDir>().0.clone();
-    let user = settings::update(&data, |s| {
+    // Its achievements stay in achievements.db (the hub never loses an unlock):
+    // they leave the hub with the account and come back when it signs in again.
+    settings::update(&data, |s| {
         s.xbox_refresh = None;
-        s.xbox_user.take()
+        s.xbox_user = None;
     })?;
     achievements::xbox::forget_session();
-    // Its achievements leave the hub with it.
-    if let (Some(user), Ok(db)) = (user.as_deref(), achievements::store::Store::open(&data)) {
-        db.forget(&achievements::store::Scope::new(cerberus_shared::AchievementSource::Xbox, user));
-    }
     xbox_account::forget(&data);
     let _ = app.emit("catalog-changed", ());
     Ok(settings_view(&app))
@@ -2303,15 +2322,12 @@ fn xbox_logout(app: AppHandle) -> Result<SettingsView, String> {
 #[tauri::command(async)]
 fn epic_logout(app: AppHandle) -> Result<SettingsView, String> {
     let data = app.state::<DataDir>().0.clone();
-    let user = settings::update(&data, |s| {
+    // Its achievements stay, as the Xbox account's do.
+    settings::update(&data, |s| {
         s.epic_refresh = None;
-        s.epic_user.take()
+        s.epic_user = None;
     })?;
     achievements::forget_epic_session();
-    // Its achievements leave the hub with it.
-    if let (Some(user), Ok(db)) = (user.as_deref(), achievements::store::Store::open(&data)) {
-        db.forget(&achievements::store::Scope::new(cerberus_shared::AchievementSource::Epic, user));
-    }
     epic_account::forget(&data);
     let _ = app.emit("catalog-changed", ());
     Ok(settings_view(&app))
