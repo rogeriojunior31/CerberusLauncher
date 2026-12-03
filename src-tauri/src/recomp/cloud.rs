@@ -124,13 +124,9 @@ fn pending(backups: &Path, destination: &Path) -> io::Result<Vec<PathBuf>> {
             }
             continue;
         }
-        if same_folder(&queued, destination) {
-            pending.push(archive);
-        } else {
-            // Made for a cloud folder that isn't the one chosen now: it will never go
-            // there, and the next copy goes to the new one. The local copy stays.
-            let _ = fs::remove_file(&marker);
-        }
+        // Made for another cloud folder: kept for it, never sent here (choosing that
+        // folder again, a drive plugged back in, sends it then).
+        if same_folder(&queued, destination) { pending.push(archive); }
     }
     Ok(pending)
 }
@@ -228,7 +224,7 @@ mod tests {
     }
 
     #[test]
-    fn uploads_queued_for_another_cloud_folder_are_dropped_not_their_copies() {
+    fn uploads_queued_for_another_cloud_folder_stay_for_it() {
         let backups = tempfile::tempdir().unwrap();
         let (now, before) = (Path::new(r"D:\OneDrive\Cerberus Saves\zelda"), Path::new(r"E:\Dropbox\Cerberus Saves\zelda"));
         for (name, destination) in [("1-a.zip", before), ("2-b.zip", now)] {
@@ -239,8 +235,6 @@ mod tests {
         // Spelled another way, still the folder chosen now.
         let found = pending(backups.path(), Path::new("d:/onedrive/Cerberus Saves/zelda/")).unwrap();
         assert_eq!(found, vec![backups.path().join("2-b.zip")]);
-        assert!(!backups.path().join("1-a.upload").exists(), "never sent there now");
-        assert!(backups.path().join("1-a.zip").exists(), "the local copy stays");
-        assert!(backups.path().join("2-b.upload").exists());
+        assert!(backups.path().join("1-a.upload").exists(), "kept for its own folder");
     }
 }
