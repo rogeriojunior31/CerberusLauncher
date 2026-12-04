@@ -39,5 +39,5 @@ jobs:
             Gerado pelo `catalog-builder`.
 
             - `recomps.json`: versões, arquivos com SHA-256, tamanhos e estrelas atualizados a partir do GitHub. Campos escritos à mão não são tocados.
-            - `candidates.json`: projetos novos encontrados no GitHub. Para incluir um, complete os campos vazios (jogo, console, o que o jogador precisa) e mova a entrada para `recomps.json`.
+            - `candidates.json`: projetos novos encontrados no GitHub. Para incluir um, complete os campos vazios (jogo, console, o que o jogador precisa) e mova a entrada para `recomps.json`. Repositórios já recusados ficam no `rejected.json` e não voltam aqui.
           delete-branch: true
