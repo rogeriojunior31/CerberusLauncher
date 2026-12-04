@@ -324,7 +324,7 @@ fn HubBody(hub: AchievementsHub, search: RwSignal<String>, platform: RwSignal<Pl
         let route = Route::AchievementGame(r.source.code().to_string(), r.game_key.clone());
         let share = a.rarity.map(|p| {
             let n = format!("{:.1}", p).replace(".0", "");
-            let n = if cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::Pt { n.replace('.', ",") } else { n };
+            let n = if cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::En { n } else { n.replace('.', ",") };
             tr!("{}% dos jogadores", n)
         }).unwrap_or_default();
         let title = a.description.clone();

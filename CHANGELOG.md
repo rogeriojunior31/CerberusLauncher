@@ -1,6 +1,12 @@
 # Novidades
 
-## Próxima versão
+## 0.13.0 — 20 emuladores, todos os consoles e em espanhol
+
+Baixe `Cerberus-Launcher_0.13.0_x64-setup.exe` em Assets e instale, ou use **Nova versão** no próprio Cerberus. Quem já tem a 0.12.0 pode instalar por cima: biblioteca, saves, conquistas e configurações continuam.
+
+### Em espanhol
+
+- **O Cerberus fala espanhol.** A escolha aparece já na configuração da primeira abertura e em Configurações › Idioma, e o automático usa espanhol quando o Windows está em espanhol. Datas e números seguem o idioma, e as lojas (Steam, Epic, Xbox), as conquistas e a Wikipédia respondem em espanhol quando têm o texto.
 
 ### Mais seguro para os seus dados
 
@@ -9,6 +15,8 @@
 - **Restaurar um backup substitui os saves**, como o botão promete: um slot criado depois do backup sai (ele fica na cópia feita antes de restaurar). Pastas com arquivos do jogo, ou a pasta inteira do jogo, nunca perdem arquivos numa restauração.
 - **Nuvem:** cópias pela metade deixadas na pasta sincronizada são apagadas; trocar a pasta da nuvem não espera mais o envio terminar.
 - **Tokens e chaves** (Steam, RetroAchievements, SteamGridDB, Epic e Xbox) ficam cifrados para a sua conta do Windows no `settings.json` e na cópia `.bak`. Uma cópia do arquivo em outro PC não serve para entrar nas suas contas. Voltar para uma versão anterior pede para entrar de novo.
+- **Saves do RPCS3, do Cemu e do Xenia** agora têm backup, como os dos outros emuladores: os saves dos jogos de PS3, Wii U e Xbox 360 são copiados quando o jogo fecha, sem firmware, atualizações nem DLC. O xemu, que guarda os saves dentro da imagem do HD, aparece em Saves com o aviso de que ainda não é copiado, em vez de sumir.
+- **Contas Epic e Xbox:** **Sair não apaga mais as conquistas** da conta. Elas saem do hub e voltam quando você entra de novo. As conquistas ficam guardadas pelo id da conta, e não pelo nome: trocar o gamertag ou o nome na Epic não duplica nem perde nada. Entrar com outra conta nunca mostra, nem por um instante, os jogos da anterior.
 - **DLSS:** depois que o jogo traz uma DLL mais nova (atualização ou verificação de arquivos), "Voltar à original" não instala mais a antiga por cima.
 - **RetroArch:** os arquivos de sistema de um núcleo não substituem mais uma BIOS ou um arquivo seu que já esteja na pasta `system`.
 
@@ -17,6 +25,31 @@
 - Um download que para de receber dados por 45 segundos tenta de novo sozinho, de onde parou, em vez de ficar parado por horas. Vale para recomps, mods e a atualização do app.
 - Um erro num repositório do GitHub não pausa mais as atualizações de todos os outros recomps.
 - Arquivos com nomes perigosos no Windows (`CON`, `arquivo:fluxo`) ou maiores do que dizem são recusados antes de extrair qualquer coisa.
+
+### Emulação
+
+- **Mais 12 emuladores, das páginas oficiais**, que instalam com um clique em Configurações › Emulação ou usam o que você já tem no PC:
+  - mGBA (Game Boy, Color e Advance), melonDS (Nintendo DS), Azahar (Nintendo 3DS) e Flycast (Dreamcast);
+  - RMG e gopher64 (Nintendo 64), Snes9x (Super Nintendo), Mesen (NES, SNES, Game Boy, Master System, Game Gear e PC Engine) e ares (do NES ao N64, Mega Drive, 32X e Sega CD);
+  - shadPS4 (PlayStation 4), Vita3K (PS Vita) e MAME (arcade).
+- Os jogos de DS, 3DS, Dreamcast, Saturn, PC Engine, 32X, Sega CD, PS4, PS Vita e arcade, que antes não abriam, agora jogam. Nos outros consoles dá para trocar o RetroArch pelo emulador que você preferir.
+- **O RetroArch também joga DS, 32X, PC Engine, Dreamcast, Saturn e arcade**, com os núcleos melonDS DS, PicoDrive, Beetle PCE Fast, Flycast, Yabause e FinalBurn Neo, instalados em Configurações › Emulação. Se o RetroArch ainda não tem o núcleo e você já tem um emulador para o console, o Cerberus abre o jogo nesse emulador.
+- **Jogos guardados em pasta** (PS3 sem ISO, PS4 e Vita) aparecem com o nome do jogo, lido do próprio jogo. Atualizações e DLCs ficam de fora.
+- **Fotos dos consoles novos** em Configurações › Emulação: PS4, PS Vita, Dreamcast, Saturn, Sega CD, 32X, PC Engine e um gabinete de arcade. As capas de Sega CD, PC Engine, PS3, PS4, Vita e Wii U também vêm do libretro.
+- As conquistas de jogos de PC Engine, Sega CD e arcade aparecem na página do jogo.
+- **Os emuladores novos com os mesmos recursos dos antigos:**
+  - **Backup dos saves** depois de jogar, e restauração em Saves: RMG, Snes9x, Mesen, gopher64, mGBA, melonDS e ares (os três quando instalados pelo Cerberus, que guarda os saves numa pasta deles em vez de ao lado de cada jogo; numa cópia sua, quando você escolheu uma pasta de saves nela), Flycast (cartões de memória e estados, sem a BIOS), Azahar (só os saves de cada jogo, sem os jogos instalados), shadPS4, Vita3K e MAME.
+  - **Jogos das pastas que o emulador já conhece:** Flycast, Azahar, RMG e shadPS4, além dos jogos instalados no Vita3K.
+  - **RetroAchievements no Flycast:** entra com a sua conta vinculada, e as conquistas aparecem no Cerberus na hora.
+  - **Firmware do PS Vita:** o Vita3K instala o seu PSVUPDAT.PUP pelo próprio Cerberus, como o RPCS3 faz com o do PS3.
+  - **Ícones** de todos os emuladores, tirados dos projetos.
+  - Emuladores sem backup conhecido não deixam mais um erro no histórico depois de cada partida.
+- **Outro emulador:** em cada console de Configurações › Emulação dá para escolher qualquer programa que você já usa e dizer como ele recebe o jogo (`{rom}` é o caminho). O tempo de jogo e o histórico contam como nos outros.
+- Arquivos `.gdi` são reconhecidos como Dreamcast, e `.pce` como PC Engine, em qualquer pasta. Pedido na [issue #27](https://github.com/rogeriojunior31/CerberusLauncher/issues/27).
+
+### Recomps
+
+- **12 recomps novos no catálogo**, com os builds de Windows conferidos. Recomps recusados não voltam mais a aparecer como candidatos.
 
 ### Biblioteca
 

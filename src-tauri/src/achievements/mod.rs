@@ -14,9 +14,57 @@ use store::{Scope, Store};
 
 /// The Xbox account's refresh token, renewed in the settings when Xbox Live
 /// hands a new one (only while the account the renewal started from is still signed in).
-fn save_xbox_refresh(data_dir: &Path, started_with: &str, refresh: &str) {
-    if started_with != refresh {
-        crate::settings::renew_token(data_dir, crate::settings::Account::Xbox, started_with, refresh);
+/// A renewed Xbox session: its new refresh token saved, and its xuid learned.
+pub(crate) fn save_xbox_refresh(data_dir: &Path, started_with: &str, session: &crate::xbox_account::Session) {
+    if started_with != session.refresh {
+        crate::settings::renew_token(data_dir, crate::settings::Account::Xbox, started_with, &session.refresh);
+    }
+    // Another account signed in while this renewal ran: its id isn't this one.
+    if crate::settings::load(data_dir).xbox_refresh.as_deref() == Some(session.refresh.as_str()) {
+        learned_account_id(data_dir, crate::settings::Account::Xbox, &session.xuid);
+    }
+}
+
+/// The account's id, once known: kept in the settings, and the achievements
+/// kept so far under its name (which can be changed) moved to it. Only for the
+/// account signed in now, and only once.
+pub(crate) fn learned_account_id(data_dir: &Path, account: crate::settings::Account, id: &str) {
+    use crate::settings::Account;
+    if id.trim().is_empty() {
+        return;
+    }
+    let moved = crate::settings::update(data_dir, |s| {
+        let before = match account {
+            Account::Epic => s.epic_account(),
+            Account::Xbox => s.xbox_account(),
+        };
+        let slot = match account {
+            Account::Epic => &mut s.epic_id,
+            Account::Xbox => &mut s.xbox_xuid,
+        };
+        if slot.as_deref() == Some(id) {
+            return None;
+        }
+        // An id already known is never replaced: achievements kept under one
+        // account's id never move to another's.
+        if slot.as_deref().is_some_and(|known| !known.trim().is_empty()) {
+            return None;
+        }
+        *slot = Some(id.to_string());
+        let after = match account {
+            Account::Epic => s.epic_account(),
+            Account::Xbox => s.xbox_account(),
+        };
+        Some((before?, after?))
+    });
+    let source = match account {
+        Account::Epic => AchievementSource::Epic,
+        Account::Xbox => AchievementSource::Xbox,
+    };
+    if let Ok(Some((from, to))) = moved
+        && let Ok(mut db) = Store::open(data_dir)
+    {
+        db.move_account(&Scope::new(source, &from), &Scope::new(source, &to));
     }
 }
 
@@ -460,7 +508,7 @@ pub async fn after_session(app: &tauri::AppHandle, http: &reqwest::Client, data_
     let (scope, key, name, ask, mark) = {
         let Ok(db) = Store::open(data_dir) else { return };
         if let Some(family) = game_id.strip_prefix("xbox:") {
-            let (Some(refresh), Some(user)) = (chosen.xbox_refresh.clone(), chosen.xbox_user.clone()) else { return };
+            let (Some(refresh), Some(user)) = (chosen.xbox_refresh.clone(), chosen.xbox_account()) else { return };
             let scope = Scope::new(AchievementSource::Xbox, &user);
             let Some(title) = db.stamp(&scope, &format!("pfn:{}", family.to_lowercase())).map(|t| t.to_string()) else { return };
             if !db.ready(&scope) {
@@ -469,7 +517,7 @@ pub async fn after_session(app: &tauri::AppHandle, http: &reqwest::Client, data_
             let name = db.game(&scope, &title).map(|g| g.name).unwrap_or_default();
             (scope, title.clone(), name, Ask::Xbox { refresh, title }, store::now())
         } else if let Some(app_name) = game_id.strip_prefix("epic:") {
-            let (Some(_), Some(user)) = (chosen.epic_refresh.as_ref(), chosen.epic_user.clone()) else { return };
+            let (Some(_), Some(user)) = (chosen.epic_refresh.as_ref(), chosen.epic_account()) else { return };
             let scope = Scope::new(AchievementSource::Epic, &user);
             let Some(owned) = crate::epic_account::cached(data_dir).into_iter().find(|o| o.app_name == app_name) else { return };
             if !db.ready(&scope) {
@@ -483,7 +531,7 @@ pub async fn after_session(app: &tauri::AppHandle, http: &reqwest::Client, data_
     };
     let list = match ask {
         Ask::Xbox { refresh, title } => {
-            let Ok(session) = xbox::session(http, &refresh, |r| save_xbox_refresh(data_dir, &refresh, r)).await else { return };
+            let Ok(session) = xbox::session(http, &refresh, |s| save_xbox_refresh(data_dir, &refresh, s)).await else { return };
             xbox::title_list(http, &session, &title).await
         }
         Ask::Epic { namespace } => {
@@ -592,7 +640,7 @@ fn stamp(db: &mut Store, scope: &Scope, result: &Result<(), String>) {
 }
 
 async fn sync_xbox_now(http: &reqwest::Client, data_dir: &Path, db: &mut Store, scope: &Scope, refresh: &str) -> Result<(), String> {
-    let session = xbox::session(http, refresh, |r| save_xbox_refresh(data_dir, refresh, r)).await?;
+    let session = xbox::session(http, refresh, |s| save_xbox_refresh(data_dir, refresh, s)).await?;
     let (games, last_played) = xbox::games(http, &session).await?;
     // Minutes played too: a hundred titles per question.
     let titles: Vec<String> = last_played.iter().map(|(_, title, _)| title.clone()).collect();
@@ -684,6 +732,7 @@ pub(crate) async fn epic_session(http: &reqwest::Client, data_dir: &Path) -> Res
             if crate::settings::load(data_dir).epic_refresh.as_deref() != Some(s.refresh.as_str()) {
                 return Err(tr!("Entre na Epic em Configurações › Epic Games primeiro.").into());
             }
+            learned_account_id(data_dir, crate::settings::Account::Epic, &s.account);
             Ok(((s.access, s.account), s.refresh))
         })
         .await
@@ -757,8 +806,8 @@ async fn sync_epic_now(http: &reqwest::Client, data_dir: &Path, db: &mut Store, 
 pub fn account_times(data_dir: &Path, games: &mut [cerberus_shared::Game]) {
     let chosen = crate::settings::load(data_dir);
     let Ok(db) = Store::open(data_dir) else { return };
-    let epic = chosen.epic_user.map(|u| db.played(&Scope::new(AchievementSource::Epic, &u))).unwrap_or_default();
-    let xbox = chosen.xbox_user.map(|u| db.played(&Scope::new(AchievementSource::Xbox, &u))).unwrap_or_default();
+    let epic = chosen.epic_account().map(|u| db.played(&Scope::new(AchievementSource::Epic, &u))).unwrap_or_default();
+    let xbox = chosen.xbox_account().map(|u| db.played(&Scope::new(AchievementSource::Xbox, &u))).unwrap_or_default();
     for game in games.iter_mut() {
         let found = match &game.source {
             cerberus_shared::Source::Epic { app_name, .. } => epic.get(app_name),
@@ -780,14 +829,14 @@ pub async fn sync_accounts(http: &reqwest::Client, data_dir: &Path) -> bool {
     let chosen = crate::settings::load(data_dir);
     let Ok(mut db) = Store::open(data_dir) else { return false };
     let mut asked = false;
-    if let (Some(refresh), Some(user)) = (chosen.xbox_refresh, chosen.xbox_user) {
+    if let (Some(refresh), Some(user)) = (chosen.xbox_refresh.clone(), chosen.xbox_account()) {
         let scope = Scope::new(AchievementSource::Xbox, &user);
         if db.due(&scope) {
             asked = true;
             let _ = sync_xbox(http, data_dir, &mut db, &scope, &refresh, false).await;
         }
     }
-    if let (Some(_), Some(user)) = (chosen.epic_refresh, chosen.epic_user) {
+    if let (Some(_), Some(user)) = (chosen.epic_refresh.clone(), chosen.epic_account()) {
         let scope = Scope::new(AchievementSource::Epic, &user);
         if db.due(&scope) {
             asked = true;
@@ -884,7 +933,7 @@ pub async fn hub(
     }
     let mut busy = Vec::new();
     let chosen = crate::settings::load(data_dir);
-    if let (Some(refresh), Some(user)) = (chosen.xbox_refresh, chosen.xbox_user) {
+    if let (Some(refresh), Some(user)) = (chosen.xbox_refresh.clone(), chosen.xbox_account()) {
         hub.xbox = true;
         let scope = Scope::new(AchievementSource::Xbox, &user);
         if online && db.due_now(&scope, force) && !syncing_elsewhere(&mut busy, AchievementSource::Xbox)
@@ -894,7 +943,7 @@ pub async fn hub(
         scopes.push(scope);
     }
     let chosen = crate::settings::load(data_dir);
-    if let (Some(_), Some(user)) = (chosen.epic_refresh, chosen.epic_user) {
+    if let (Some(_), Some(user)) = (chosen.epic_refresh.clone(), chosen.epic_account()) {
         hub.epic = true;
         let scope = Scope::new(AchievementSource::Epic, &user);
         if online && db.due_now(&scope, force) && !syncing_elsewhere(&mut busy, AchievementSource::Epic)
@@ -1076,7 +1125,7 @@ pub async fn game(
             Ok(GameAchievements { game, achievements, by_title: false })
         }
         AchievementSource::Epic => {
-            let user = crate::settings::load(data_dir).epic_user.ok_or(tr!("Entre na Epic em Configurações › Epic Games primeiro."))?;
+            let user = crate::settings::load(data_dir).epic_account().ok_or(tr!("Entre na Epic em Configurações › Epic Games primeiro."))?;
             let scope = Scope::new(AchievementSource::Epic, &user);
             let mut db = Store::open(data_dir)?;
             let owned = crate::epic_account::cached(data_dir).into_iter().find(|o| o.namespace == key);
@@ -1117,7 +1166,7 @@ pub async fn game(
         }
         AchievementSource::Xbox => {
             let chosen = crate::settings::load(data_dir);
-            let (Some(refresh), Some(user)) = (chosen.xbox_refresh, chosen.xbox_user) else {
+            let (Some(refresh), Some(user)) = (chosen.xbox_refresh.clone(), chosen.xbox_account()) else {
                 return Err(tr!("Entre com a conta Microsoft em Configurações › Xbox primeiro.").into());
             };
             let scope = Scope::new(AchievementSource::Xbox, &user);
@@ -1134,7 +1183,7 @@ pub async fn game(
                 Some((at, list)) if at >= played => list,
                 kept => {
                     let fresh = async {
-                        let session = xbox::session(http, &refresh, |r| save_xbox_refresh(data_dir, &refresh, r)).await?;
+                        let session = xbox::session(http, &refresh, |s| save_xbox_refresh(data_dir, &refresh, s)).await?;
                         xbox::title_list(http, &session, key).await
                     }
                     .await;
@@ -1157,6 +1206,18 @@ pub async fn game(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn an_accounts_id_is_learned_once_and_never_swapped_for_another() {
+        use crate::settings::{self, Account};
+        let dir = tempfile::tempdir().unwrap();
+        settings::update(dir.path(), |s| s.xbox_user = Some("B".into())).unwrap();
+        super::learned_account_id(dir.path(), Account::Xbox, "B-id");
+        assert_eq!(settings::load(dir.path()).xbox_xuid.as_deref(), Some("B-id"));
+        // A late renewal of another account, or a copy from another PC: B keeps its id.
+        super::learned_account_id(dir.path(), Account::Xbox, "A-id");
+        assert_eq!(settings::load(dir.path()).xbox_account().as_deref(), Some("id:B-id"));
+    }
+
     #[test]
     fn a_failing_game_waits_and_a_second_failure_in_a_row_stops_the_round() {
         use super::*;

@@ -1356,6 +1356,28 @@ pub async fn pick_standalone(id: &str) -> Result<cerberus_shared::StandaloneStat
     call("pick_standalone", &EmulatorId { id }).await
 }
 
+#[derive(serde::Serialize)]
+struct ConsoleArg<'a> {
+    console: &'a str,
+}
+
+pub async fn pick_custom_emulator(console: &str) -> Result<cerberus_shared::StandaloneStatus, String> {
+    call("pick_custom_emulator", &ConsoleArg { console }).await
+}
+
+pub async fn set_custom_args(console: &str, args: &str) -> Result<cerberus_shared::StandaloneStatus, String> {
+    #[derive(serde::Serialize)]
+    struct Arg<'a> {
+        console: &'a str,
+        args: &'a str,
+    }
+    call("set_custom_args", &Arg { console, args }).await
+}
+
+pub async fn forget_custom_emulator(console: &str) -> Result<cerberus_shared::StandaloneStatus, String> {
+    call("forget_custom_emulator", &ConsoleArg { console }).await
+}
+
 pub async fn remove_standalone(id: &str) -> Result<cerberus_shared::StandaloneStatus, String> {
     call("remove_standalone", &EmulatorId { id }).await
 }

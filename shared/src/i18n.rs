@@ -1,12 +1,14 @@
 //! The app's languages: Brazilian Portuguese, the language the texts are
-//! written in, and English, kept in `shared/locales/en.json`.
+//! written in, English (`shared/locales/en.json`) and Spanish (`es.json`).
+//! A text not in Spanish yet shows in English.
 //!
 //! A text is its own key: `tr!("Biblioteca")` gives "Library" in English and
 //! the text itself in Portuguese, so the code reads as the app does. Texts with
 //! parts that change take `{}` in order, or `{0}`, `{1}`... where a language
 //! needs them in another order: `tr!("{} jogos", n)`.
 //!
-//! A test checks every `tr!` text in the code has its English entry.
+//! A test checks every `tr!` text in the code has its English entry; Spanish
+//! may lag behind, but never keeps a text the code dropped.
 
 use std::collections::HashMap;
 use std::fmt::Display;
@@ -18,6 +20,7 @@ pub enum Lang {
     #[default]
     Pt,
     En,
+    Es,
 }
 
 impl Lang {
@@ -26,13 +29,30 @@ impl Lang {
         match self {
             Lang::Pt => "pt-BR",
             Lang::En => "en",
+            Lang::Es => "es",
+        }
+    }
+
+    /// The locale dates and numbers are written in.
+    pub fn locale(self) -> &'static str {
+        match self {
+            Lang::Pt => "pt-BR",
+            Lang::En => "en-US",
+            Lang::Es => "es",
         }
     }
 
     /// The language for a code: a saved choice, or the system's ("pt-PT", "en-US"...).
-    /// Portuguese speakers get Portuguese; everyone else, English.
+    /// Portuguese and Spanish speakers get theirs; everyone else, English.
     pub fn from_code(code: &str) -> Lang {
-        if code.trim().to_ascii_lowercase().starts_with("pt") { Lang::Pt } else { Lang::En }
+        let code = code.trim().to_ascii_lowercase();
+        if code.starts_with("pt") {
+            Lang::Pt
+        } else if code.starts_with("es") {
+            Lang::Es
+        } else {
+            Lang::En
+        }
     }
 
     /// The name shown in the language picker, in that language itself.
@@ -40,10 +60,11 @@ impl Lang {
         match self {
             Lang::Pt => "Português (Brasil)",
             Lang::En => "English",
+            Lang::Es => "Español",
         }
     }
 
-    pub const ALL: [Lang; 2] = [Lang::Pt, Lang::En];
+    pub const ALL: [Lang; 3] = [Lang::Pt, Lang::En, Lang::Es];
 }
 
 static CURRENT: AtomicU8 = AtomicU8::new(0);
@@ -60,7 +81,11 @@ pub fn lang() -> Lang {
     if let Some(lang) = ONLY_HERE.with(|l| l.get()) {
         return lang;
     }
-    if CURRENT.load(Ordering::Relaxed) == Lang::En as u8 { Lang::En } else { Lang::Pt }
+    match CURRENT.load(Ordering::Relaxed) {
+        x if x == Lang::En as u8 => Lang::En,
+        x if x == Lang::Es as u8 => Lang::Es,
+        _ => Lang::Pt,
+    }
 }
 
 /// Runs `f` in another language on this thread only (for tests, which run side by side).
@@ -72,27 +97,37 @@ pub fn with_lang<T>(lang: Lang, f: impl FnOnce() -> T) -> T {
 }
 
 const EN_JSON: &str = include_str!("../locales/en.json");
+const ES_JSON: &str = include_str!("../locales/es.json");
 
 fn english() -> &'static HashMap<String, String> {
     static MAP: OnceLock<HashMap<String, String>> = OnceLock::new();
     MAP.get_or_init(|| serde_json::from_str(EN_JSON).unwrap_or_default())
 }
 
+fn spanish() -> &'static HashMap<String, String> {
+    static MAP: OnceLock<HashMap<String, String>> = OnceLock::new();
+    MAP.get_or_init(|| serde_json::from_str(ES_JSON).unwrap_or_default())
+}
+
+/// The translation of `text` in `lang`: Spanish falls back to English.
+fn lookup(lang: Lang, text: &str) -> Option<&'static String> {
+    let found = |map: &'static HashMap<String, String>| map.get(text).filter(|s| !s.is_empty());
+    match lang {
+        Lang::Pt => None,
+        Lang::En => found(english()),
+        Lang::Es => found(spanish()).or_else(|| found(english())),
+    }
+}
+
 /// A text in the current language; Portuguese when there's no translation yet.
 pub fn t(text: &'static str) -> &'static str {
-    if lang() == Lang::Pt {
-        return text;
-    }
-    english().get(text).map(String::as_str).filter(|s| !s.is_empty()).unwrap_or(text)
+    lookup(lang(), text).map(String::as_str).unwrap_or(text)
 }
 
 /// A text that comes from data (a history step kept in Portuguese), in the
 /// current language when it has a translation; as it is otherwise.
 pub fn translate(text: &str) -> String {
-    if lang() == Lang::Pt {
-        return text.to_string();
-    }
-    english().get(text).filter(|s| !s.is_empty()).cloned().unwrap_or_else(|| text.to_string())
+    lookup(lang(), text).cloned().unwrap_or_else(|| text.to_string())
 }
 
 /// A text with parts filled in: `{}` takes the next part, `{0}`, `{1}` a given one.
@@ -177,7 +212,8 @@ mod tests {
         assert_eq!(Lang::from_code("pt-BR"), Lang::Pt);
         assert_eq!(Lang::from_code("pt-PT"), Lang::Pt);
         assert_eq!(Lang::from_code("en-US"), Lang::En);
-        assert_eq!(Lang::from_code("es"), Lang::En);
+        assert_eq!(Lang::from_code("es-MX"), Lang::Es);
+        assert_eq!(Lang::from_code("fr-FR"), Lang::En);
     }
 
     /// Every `tr!("...")` text in the app, as the program sees it.
@@ -269,7 +305,25 @@ mod tests {
     #[test]
     fn translations_keep_the_parts() {
         let count = |s: &str| s.matches('{').count() - s.matches("{{").count() * 2;
-        let wrong: Vec<&String> = english().iter().filter(|(pt, en)| count(pt) != count(en)).map(|(pt, _)| pt).collect();
-        assert!(wrong.is_empty(), "traduções com partes ({{}}) diferentes do original: {wrong:?}");
+        for (file, map) in [("en.json", english()), ("es.json", spanish())] {
+            let wrong: Vec<&String> = map.iter().filter(|(pt, other)| count(pt) != count(other)).map(|(pt, _)| pt).collect();
+            assert!(wrong.is_empty(), "{file}: traduções com partes ({{}}) diferentes do original: {wrong:?}");
+        }
+    }
+
+    #[test]
+    fn spanish_has_no_texts_the_code_dropped() {
+        assert!(!spanish().is_empty() || ES_JSON.trim() == "{}", "es.json não é um JSON válido");
+        let used: std::collections::HashSet<String> = texts_in_code().into_iter().map(|(t, _)| t).collect();
+        let mut stale: Vec<&String> = spanish().keys().filter(|k| !used.contains(*k)).collect();
+        stale.sort();
+        assert!(stale.is_empty(), "{} textos em es.json que o código não usa mais:\n{:?}", stale.len(), stale);
+    }
+
+    #[test]
+    fn spanish_falls_back_to_english() {
+        let text = "Biblioteca";
+        assert_eq!(with_lang(Lang::Es, || t(text)), spanish().get(text).or(english().get(text)).map(String::as_str).unwrap_or(text));
+        assert_eq!(with_lang(Lang::Pt, || t(text)), text);
     }
 }

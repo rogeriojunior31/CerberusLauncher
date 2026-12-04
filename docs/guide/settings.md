@@ -25,7 +25,7 @@ While a game is running, closing the window always keeps Cerberus in the tray, s
 
 | Setting | What it does |
 |---|---|
-| **Language** | **Automatic** follows Windows: Portuguese for Portuguese speakers, English for everyone else. You can also pick one. The window reloads in the new language |
+| **Language** | **Automatic** follows Windows: Portuguese and Spanish for their speakers, English for everyone else. You can also pick one. The window reloads in the new language |
 | **Theme** | **Dark**, or **Black (OLED)** with a fully black background for OLED screens and dark rooms |
 | **Accent color** | Orange, blue, green, purple or pink, for main buttons, progress bars and the open page |
 | **Size** | 90%, 100%, 110% or 125%: text, covers and buttons in the window. Big Picture Mode follows the screen |
@@ -95,7 +95,7 @@ Lists the controllers connected now, with their button layout (Xbox, PlayStation
 
 ### Emulation
 
-RetroArch (install or use yours), **Cores**, **BIOS** and **Achievements in RetroArch**; then the standalone **Emulators** (DuckStation, PCSX2, RPCS3, PPSSPP, Dolphin, Cemu), **Who opens each console**, and **Use the emulators' folders**. See [Classics](classics.md#standalone-emulators).
+RetroArch (install or use yours), **Cores**, **BIOS** and **Achievements in RetroArch**; then a page per console with **who opens it** (RetroArch, one of 20 standalone emulators, or another program of yours), its BIOS or firmware, and **Use the emulators' folders**. See [Classics](classics.md#standalone-emulators).
 
 ## Accounts
 

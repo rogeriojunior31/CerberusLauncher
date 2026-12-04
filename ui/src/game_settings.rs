@@ -98,7 +98,7 @@ pub fn GameSettingsTab(game_id: String) -> impl IntoView {
                         <div>
                             <h3>{tr!("Ajustes do jogo")}</h3>
                             <p class="muted small">{tr!("Gravados direto no arquivo de configuração do jogo. Valem na próxima vez que ele abrir.")}</p>
-                            {(cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::Pt).then(|| view! {
+                            {(cerberus_shared::i18n::lang() != cerberus_shared::i18n::Lang::En).then(|| view! {
                                 <p class="muted small">{tr!("Os nomes e as descrições vêm do próprio recomp, em inglês.")}</p>
                             })}
                         </div>

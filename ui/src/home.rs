@@ -285,7 +285,7 @@ fn Slider(features: Vec<Feature>) -> impl IntoView {
                 // The Steam store answers in the player's language; the catalog's blurb is the developer's English.
                 let (text, english) = match store.and_then(|s| s.get().flatten()) {
                     Some(t) => (t, false),
-                    None => (fixed_about.clone(), cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::Pt),
+                    None => (fixed_about.clone(), cerberus_shared::i18n::lang() != cerberus_shared::i18n::Lang::En),
                 };
                 (!text.is_empty()).then(|| view! {
                     <p class="sl-about" lang=english.then_some("en")>

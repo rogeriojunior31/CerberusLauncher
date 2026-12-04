@@ -62,7 +62,7 @@ tr!("{} jogos", count)                  // "{} games"
 tr!("{1} não está mais em {0}.", a, b)  // numbered parts, when the order changes
 ```
 
-- Add the English for any new text to `en.json`. `cargo test -p cerberus-shared` fails if a text has no translation, if `en.json` keeps a text the code no longer uses, or if a translation drops one of the `{}` parts.
+- Add the English for any new text to `en.json`; Spanish (`es.json`) is welcome too, and a text not there yet shows in English. `cargo test -p cerberus-shared` fails if a text has no translation, if `en.json` or `es.json` keeps a text the code no longer uses, or if a translation drops one of the `{}` parts.
 - `const` tables use `tk!("...")`, which marks the text without translating it, and call `cerberus_shared::i18n::t(text)` where it's shown.
 - Saved data stays in Portuguese (history steps, backup reasons) and is translated on screen with `i18n::translate`, so a file never mixes languages.
 - Keys, file and folder names, URLs and brand names are never translated.

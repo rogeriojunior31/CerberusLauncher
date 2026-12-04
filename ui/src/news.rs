@@ -272,7 +272,7 @@ fn day_of(seconds: u64) -> (String, String) {
         let _ = set("weekday", "long");
         let _ = set("day", "numeric");
         let _ = set("month", "long");
-        let locale = if cerberus_shared::i18n::lang() == cerberus_shared::i18n::Lang::En { "en-US" } else { "pt-BR" };
+        let locale = cerberus_shared::i18n::lang().locale();
         let text: String = date.to_locale_date_string(locale, &options).into();
         let mut chars = text.chars();
         chars.next().map(|c| c.to_uppercase().chain(chars).collect()).unwrap_or_default()

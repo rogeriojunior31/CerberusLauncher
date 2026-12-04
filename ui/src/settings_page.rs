@@ -1067,7 +1067,7 @@ fn console_name(id: &str) -> &'static str {
 
 
 /// The consoles that come on discs, each opened by RetroArch or a standalone emulator.
-const DISC_CONSOLES: [&str; 9] = ["ps1", "ps2", "ps3", "psp", "gc", "wii", "wiiu", "xbox", "x360"];
+const DISC_CONSOLES: [&str; 13] = ["ps1", "ps2", "ps3", "ps4", "psp", "gc", "wii", "wiiu", "xbox", "x360", "dc", "saturn", "segacd"];
 
 /// How a console stands now.
 #[derive(Clone, Copy, PartialEq)]
@@ -1104,6 +1104,14 @@ pub fn console_art(id: &str) -> Option<&'static str> {
         "3ds" => "emulation/3ds.png?v=2",
         "xbox" => "emulation/xbox.png?v=2",
         "x360" => "emulation/x360.png?v=2",
+        "ps4" => "emulation/ps4.png",
+        "vita" => "emulation/vita.png",
+        "dc" => "emulation/dreamcast.png",
+        "saturn" => "emulation/saturn.png",
+        "segacd" => "emulation/segacd.png",
+        "32x" => "emulation/32x.png",
+        "pce" => "emulation/pce.png",
+        "arcade" => "emulation/arcade.png",
         _ => return None,
     })
 }
@@ -1117,6 +1125,21 @@ pub fn emulator_icon(id: &str) -> Option<&'static str> {
         "rpcs3" => "emulation/icons/rpcs3.png",
         "ppsspp" => "emulation/icons/ppsspp.png",
         "dolphin" => "emulation/icons/dolphin.png",
+        "cemu" => "emulation/icons/cemu.png",
+        "xenia" => "emulation/icons/xenia.png",
+        "xemu" => "emulation/icons/xemu.png",
+        "mgba" => "emulation/icons/mgba.png",
+        "melonds" => "emulation/icons/melonds.png",
+        "azahar" => "emulation/icons/azahar.png",
+        "flycast" => "emulation/icons/flycast.png",
+        "rmg" => "emulation/icons/rmg.png",
+        "snes9x" => "emulation/icons/snes9x.png",
+        "mesen" => "emulation/icons/mesen.png",
+        "ares" => "emulation/icons/ares.png",
+        "gopher64" => "emulation/icons/gopher64.png",
+        "shadps4" => "emulation/icons/shadps4.png",
+        "vita3k" => "emulation/icons/vita3k.png",
+        "mame" => "emulation/icons/mame.png",
         _ => return None,
     })
 }
@@ -1142,12 +1165,18 @@ fn core_of(console: &str) -> Option<&'static str> {
         "psp" => "ppsspp",
         "gc" | "wii" => "dolphin",
         "ps2" => "pcsx2",
+        "ds" => "melondsds",
+        "32x" => "picodrive",
+        "pce" => "mednafen_pce_fast",
+        "dc" => "flycast",
+        "saturn" => "yabause",
+        "arcade" => "fbneo",
         _ => return None,
     })
 }
 
-/// The cartridge consoles, each its own card (RetroArch today, others later).
-const CART_CONSOLES: [&str; 9] = ["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "sms", "gg"];
+/// The cartridge and handheld consoles, each its own card.
+const CART_CONSOLES: [&str; 15] = ["nes", "snes", "n64", "gb", "gbc", "gba", "genesis", "32x", "sms", "gg", "pce", "ds", "3ds", "vita", "arcade"];
 
 /// Emulação: every console as a card with its picture, saying who opens its
 /// games and whether they're ready; the player's consoles first. A card opens
@@ -1236,7 +1265,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
             if !picked.is_empty() {
                 return picked;
             }
-            if has_ra && core_of(console).is_some() {
+            if has_ra && core_ok(console) {
                 return "retroarch".to_string();
             }
             s.emulators.iter().find(|e| e.exe.is_some() && e.consoles.iter().any(|c| c == console)).map(|e| e.id.clone())
@@ -1249,6 +1278,8 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                 "retroarch" if console == "ps2" && !v.ps2_bios => Ready::NeedsBios,
                 "retroarch" => Ready::Yes,
                 "" => Ready::NoEmulator,
+                "custom" if s.custom.iter().any(|c| c.console == console && c.found) => Ready::Yes,
+                "custom" => Ready::NoEmulator,
                 id => match emulator(id) {
                     Some(e) if e.exe.is_none() => Ready::NoEmulator,
                     Some(e) if e.bios == Some(false) => Ready::NeedsBios,
@@ -1360,6 +1391,64 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                 }
             }).collect_view();
 
+            // Any other program the player already uses, with how it takes the game.
+            let custom_card = {
+                let (c_pick, c_use, c_forget) = (console.clone(), console.clone(), console.clone());
+                let pick = move |_| {
+                    let console = c_pick.clone();
+                    act("custom", Box::pin(async move { api::pick_custom_emulator(&console).await.map(|_| String::new()) }));
+                };
+                match s.custom.iter().find(|c| c.console == console).cloned() {
+                    Some(c) => {
+                        let chosen = who == "custom";
+                        let c_args = console.clone();
+                        let status = if !c.found { tr!("Programa não encontrado").to_string() } else if chosen { tr!("Abre os seus jogos · seu emulador").to_string() } else { tr!("Seu emulador").to_string() };
+                        view! {
+                            <div class="who-card custom" class:on=chosen && c.found class:installed=c.found>
+                                {emulator_badge("custom", &c.name)}
+                                <div class="who-t">
+                                    <b>{c.name.clone()}</b>
+                                    <small title=c.exe.clone()>{status}</small>
+                                </div>
+                                <div class="row">
+                                    {(!chosen && c.found).then(|| view! {
+                                        <button type="button" class="btn sm" disabled=disabled on:click=move |_| {
+                                            let console = c_use.clone();
+                                            act("who", Box::pin(async move { api::set_play_with(&console, "custom").await.map(|_| String::new()) }));
+                                        }>{tr!("Usar este")}</button>
+                                    })}
+                                    <button type="button" class="btn sm" disabled=disabled on:click=pick>{tr!("Trocar programa")}</button>
+                                    <button type="button" class="btn sm" disabled=disabled on:click=move |_| {
+                                        let console = c_forget.clone();
+                                        act("custom", Box::pin(async move { api::forget_custom_emulator(&console).await.map(|_| String::new()) }));
+                                    }>{tr!("Remover")}</button>
+                                </div>
+                                {(chosen && c.found).then(|| view! { <span class="who-check" aria-label=tr!("Em uso")><Svg icon=Icon::Check size=14 /></span> })}
+                                <label class="custom-args">
+                                    <span>{tr!("Argumentos: {rom} é onde entra o caminho do jogo")}</span>
+                                    <input type="text" spellcheck="false" prop:value=c.args.clone() disabled=disabled on:change=move |e| {
+                                        let (console, args) = (c_args.clone(), event_target_value(&e));
+                                        act("custom-args", Box::pin(async move { api::set_custom_args(&console, &args).await.map(|_| tr!("Argumentos salvos.").to_string()) }));
+                                    } />
+                                </label>
+                            </div>
+                        }.into_any()
+                    }
+                    None => view! {
+                        <div class="who-card custom">
+                            <span class="emu-ico letter" aria-hidden="true">"+"</span>
+                            <div class="who-t">
+                                <b>{tr!("Outro emulador")}</b>
+                                <small>{tr!("Qualquer programa que você já usa para esse console")}</small>
+                            </div>
+                            <div class="row">
+                                <button type="button" class="btn sm" disabled=disabled on:click=pick><Svg icon=Icon::Folder size=16 />{tr!("Escolher programa")}</button>
+                            </div>
+                        </div>
+                    }.into_any(),
+                }
+            };
+
             // What the chosen emulator still needs from the player's console.
             let needs = match who.as_str() {
                 "retroarch" if has_ra => {
@@ -1402,7 +1491,12 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                 id => emulator(id).filter(|e| e.exe.is_some()).map(|e| {
                     let bios = e.bios.map(|ok| {
                         let what = if e.firmware {
-                            if ok { tr!("Firmware do PS3 instalado") } else { tr!("Falta o firmware do PS3") }
+                            match (e.id.as_str(), ok) {
+                                ("vita3k", true) => tr!("Firmware do PS Vita instalado"),
+                                ("vita3k", false) => tr!("Falta o firmware do PS Vita"),
+                                (_, true) => tr!("Firmware do PS3 instalado"),
+                                (_, false) => tr!("Falta o firmware do PS3"),
+                            }
                         } else if ok { tr!("BIOS pronta") } else { tr!("Falta a BIOS") };
                         let button = match (e.firmware, ok) { (true, true) => tr!("Reinstalar firmware"), (true, false) => tr!("Instalar firmware"), (false, true) => tr!("Trocar BIOS"), (false, false) => tr!("Adicionar BIOS") };
                         let id = e.id.clone();
@@ -1481,7 +1575,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
                         } else {
                             tr!("Cada emulador vem da página oficial do projeto, sem BIOS nem firmware: esses arquivos são do seu console.")
                         }}</p>
-                        <div class="who-grid">{cards}</div>
+                        <div class="who-grid">{cards}{custom_card}</div>
                     </section>
                     {needs.map(|n| {
                         let heading = match (ready, who.as_str()) {
@@ -1512,6 +1606,7 @@ fn EmulationPage(roms: usize, ra_user: Option<String>, ra_retroarch: bool) -> im
             let who_name = match who.as_str() {
                 "" => None,
                 "retroarch" => Some("RetroArch".to_string()),
+                "custom" => s.custom.iter().find(|c| c.console == console).map(|c| c.name.clone()),
                 id => emulator(id).map(|e| e.name),
             };
             let n = mine(console);

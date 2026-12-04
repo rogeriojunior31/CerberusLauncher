@@ -6,6 +6,19 @@ use std::path::{Path, PathBuf};
 
 use serde::{Deserialize, Serialize};
 
+/// An emulator Cerberus doesn't know, picked by the player for one console.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct CustomEmulator {
+    pub exe: PathBuf,
+    /// What it's opened with; `{rom}` is where the game's path goes.
+    #[serde(default = "rom_alone")]
+    pub args: String,
+}
+
+pub fn rom_alone() -> String {
+    "\"{rom}\"".to_string()
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Settings {
     /// Where new recomps are installed; `None` for the default inside the data folder.
@@ -40,11 +53,17 @@ pub struct Settings {
     /// The Epic Games account signed in: its name, and the refresh token (never a password).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub epic_user: Option<String>,
+    /// The Epic account's id: the name can be changed, the id can't.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub epic_id: Option<String>,
     #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub epic_refresh: Option<String>,
     /// The Microsoft account behind the Xbox app: its gamertag and Live refresh token.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub xbox_user: Option<String>,
+    /// The Microsoft account's Xbox user id (xuid): the gamertag can be changed, this can't.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub xbox_xuid: Option<String>,
     #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
     pub xbox_refresh: Option<String>,
     #[serde(default, with = "crate::secret", skip_serializing_if = "Option::is_none")]
@@ -95,7 +114,10 @@ pub struct Settings {
     /// Standalone emulators the player pointed at, by id ("pcsx2" → its program).
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub emulators: std::collections::BTreeMap<String, PathBuf>,
-    /// Which emulator plays each console ("retroarch" or a standalone id); unset: the usual one.
+    /// The player's own emulator for a console: any program, and how it takes the game.
+    #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
+    pub custom_emulators: std::collections::BTreeMap<String, CustomEmulator>,
+    /// Which emulator plays each console ("retroarch", a standalone id or "custom"); unset: the usual one.
     #[serde(default, skip_serializing_if = "std::collections::BTreeMap::is_empty")]
     pub play_with: std::collections::BTreeMap<String, String>,
     /// The folders the emulators already list games from are looked through too.
@@ -151,6 +173,27 @@ pub enum Account {
 /// Keeps a store's renewed refresh token, but only if the account is still the
 /// one the renewal started from: a sign-out (or another sign-in) in the
 /// meantime wins, and the account doesn't come back.
+impl Settings {
+    /// Who the Epic account's achievements are kept under: its id, or its
+    /// name until the id is known (a sign-in from before ids were kept).
+    pub fn epic_account(&self) -> Option<String> {
+        account_key(self.epic_user.as_deref(), self.epic_id.as_deref())
+    }
+
+    /// Who the Xbox account's achievements are kept under, as `epic_account`.
+    pub fn xbox_account(&self) -> Option<String> {
+        account_key(self.xbox_user.as_deref(), self.xbox_xuid.as_deref())
+    }
+}
+
+fn account_key(name: Option<&str>, id: Option<&str>) -> Option<String> {
+    name?;
+    match id.filter(|id| !id.trim().is_empty()) {
+        Some(id) => Some(format!("id:{id}")),
+        None => name.map(str::to_string),
+    }
+}
+
 pub fn renew_token(data_dir: &Path, account: Account, started_with: &str, renewed: &str) {
     let _ = update(data_dir, |s| {
         let slot = match account {
@@ -223,6 +266,17 @@ pub fn folder_size(dir: &Path) -> u64 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn achievements_are_kept_under_the_accounts_id_once_known() {
+        let mut s = Settings { xbox_user: Some("Tag".into()), ..Default::default() };
+        assert_eq!(s.xbox_account().as_deref(), Some("Tag"), "a sign-in from before ids: its name");
+        s.xbox_xuid = Some("2535".into());
+        assert_eq!(s.xbox_account().as_deref(), Some("id:2535"));
+        s.xbox_user = None;
+        assert_eq!(s.xbox_account(), None, "signed out: no account, whatever id was known");
+        assert_eq!(Settings { epic_user: Some("Me".into()), epic_id: Some(" ".into()), ..Default::default() }.epic_account().as_deref(), Some("Me"));
+    }
 
     #[test]
     fn game_pass_is_off_until_the_player_turns_it_on_and_a_saved_choice_stays() {

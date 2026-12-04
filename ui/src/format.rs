@@ -6,7 +6,7 @@ use wasm_bindgen::JsValue;
 
 /// A decimal number with the language's separator: "7,7" or "7.7".
 pub fn decimal(text: String) -> String {
-    if lang() == Lang::Pt { text.replace('.', ",") } else { text }
+    if lang() == Lang::En { text } else { text.replace('.', ",") }
 }
 
 pub fn megabytes(bytes: u64) -> String {
@@ -102,7 +102,7 @@ pub fn clock(seconds: u64) -> String {
     let date = js_sys::Date::new(&JsValue::from_f64(seconds as f64 * 1000.0));
     let options = js_sys::Object::new();
     let _ = js_sys::Reflect::set(&options, &"timeStyle".into(), &"short".into());
-    date.to_locale_time_string_with_options(if lang() == Lang::En { "en-US" } else { "pt-BR" }, &options).into()
+    date.to_locale_time_string_with_options(lang().locale(), &options).into()
 }
 
 /// Unix seconds as a local date and time, e.g. "18/11/2026, 14:05".
@@ -112,7 +112,7 @@ pub fn date_time(seconds: u64) -> String {
     let set = |key: &str, value: &str| js_sys::Reflect::set(&options, &key.into(), &value.into());
     let _ = set("dateStyle", "short");
     let _ = set("timeStyle", "short");
-    date.to_locale_string(if lang() == Lang::En { "en-US" } else { "pt-BR" }, &options).into()
+    date.to_locale_string(lang().locale(), &options).into()
 }
 
 #[cfg(test)]

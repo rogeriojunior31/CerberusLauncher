@@ -41,6 +41,7 @@ mod in_game;
 mod data_backup;
 mod unlock_toast;
 mod disc_console;
+mod param_sfo;
 mod disc_image;
 mod screenshots;
 mod monitors;
@@ -663,8 +664,15 @@ fn play_classic(app: AppHandle, path: String, console: String, disc: Option<usiz
     // header) wins over what the page guessed from folder names.
     let console = console_for(&known.system, console);
     let chosen = settings::load(&data);
+    if chosen.play_with.get(&console).is_some_and(|w| w == "custom") {
+        let custom = chosen.custom_emulators.get(&console).filter(|c| c.exe.is_file()).cloned();
+        return match custom {
+            Some(custom) => play_custom(app, path, rom, custom),
+            None => Err(tr!("O programa escolhido para esse console não foi encontrado. Escolha outro em Configurações › Emulação.").into()),
+        };
+    }
     let retroarch = emulation::retroarch(&data, picked.as_deref());
-    if let Some((emulator, exe)) = standalone_for(&data, &chosen, &console, retroarch.is_some()) {
+    if let Some((emulator, exe)) = standalone_for(&data, &chosen, &console, retroarch.as_deref()) {
         // DuckStation and Dolphin swap discs from a list too: all of them, not disc 1 alone.
         let rom = match emulator.id {
             "duckstation" | "dolphin" => emulation::disc_list(&data, &rom, &discs, &console)?,
@@ -675,7 +683,7 @@ fn play_classic(app: AppHandle, path: String, console: String, disc: Option<usiz
     let exe = retroarch.ok_or(tr!("Instale o RetroArch, ou um emulador para esse console, em Configurações › Emulação para jogar os clássicos."))?;
     // A console nothing here emulates is a known limit, not a failure: refused without a line in the history.
     if emulation::core_for(&console).is_none() {
-        return Err(tr!("Esse console ainda não tem emulação no Cerberus.").into());
+        return Err(no_emulator(&console));
     }
     let log = data.join("emulators").join("retroarch-session.log");
     connect_retroarch(&data, &exe);
@@ -750,9 +758,12 @@ fn watch_classic(app: AppHandle, path: String, mut child: std::process::Child, s
         play_log::record(&data, &id, seconds, now);
         trail::note(&app, &id, tk!("Partida"), &saved.map(|_| if seconds < 60 { tr!("Menos de 1 min jogado").to_string() } else { sessions::played_text(seconds / 60 * 60) }));
         // The emulator's saves (memory cards, states), copied as the recomps' are.
+        // Only where Cerberus knows where they are: the others aren't a failure after every game.
         let (emulator_id, emulator_exe) = &emulator;
-        let copied = emulator_saves::backup(&data, emulator_id, emulator_exe, tk!("Depois de jogar"));
-        trail::note(&app, &id, tk!("Backup depois de jogar"), &sessions::backup_outcome(&copied));
+        if emulator_saves::places(emulator_id, emulator_exe).is_some() {
+            let copied = emulator_saves::backup(&data, emulator_id, emulator_exe, tk!("Depois de jogar"));
+            trail::note(&app, &id, tk!("Backup depois de jogar"), &sessions::backup_outcome(&copied));
+        }
         let _ = app.emit("catalog-changed", ());
         background::classic_ended(&app);
     });
@@ -808,14 +819,25 @@ async fn announce(app: &AppHandle, unlock: cheevos::Unlock) {
 
 /// The standalone emulator that opens a console's games, when it's not RetroArch:
 /// the one the player chose, or the only way to play a console RetroArch can't.
-fn standalone_for(data: &Path, chosen: &settings::Settings, console: &str, have_retroarch: bool) -> Option<(&'static standalone::Emulator, PathBuf)> {
+fn standalone_for(data: &Path, chosen: &settings::Settings, console: &str, retroarch: Option<&Path>) -> Option<(&'static standalone::Emulator, PathBuf)> {
     let found = |e: &'static standalone::Emulator| standalone::locate(data, chosen.emulators.get(e.id).map(PathBuf::as_path), e).map(|(p, _)| (e, p));
     match chosen.play_with.get(console).map(String::as_str) {
         Some("retroarch") => None,
         Some(id) => standalone::find(id).filter(|e| e.consoles.contains(&console)).and_then(found),
-        None if have_retroarch && emulation::core_for(console).is_some() => None,
+        // RetroArch when it has the core; else an emulator already here does better than a core to install.
+        None if retroarch.is_some_and(|ra| emulation::has_core(ra, console)) => None,
         None => standalone::for_console(console).find_map(found),
     }
+}
+
+/// Why a console's classics can't open: the emulators that would play them,
+/// to install in Settings, or none at all.
+fn no_emulator(console: &str) -> String {
+    let names: Vec<&str> = standalone::for_console(console).map(|e| e.name).collect();
+    if names.is_empty() {
+        return tr!("Esse console ainda não tem emulação no Cerberus.").to_string();
+    }
+    tr!("Instale o {} em Configurações › Emulação para jogar os jogos desse console.", names.join(" ou "))
 }
 
 /// Who opens each console's classics, the way `play_classic` decides it, so a
@@ -829,24 +851,52 @@ fn classic_players(app: AppHandle) -> Vec<cerberus_shared::ClassicPlayer> {
     for emulator in standalone::ALL {
         consoles.extend(emulator.consoles.iter().copied());
     }
+    consoles.extend(chosen.custom_emulators.keys().map(String::as_str));
     consoles.sort_unstable();
     consoles.dedup();
     consoles
         .into_iter()
         .map(|console| {
-            let (name, problem) = if let Some((emulator, _)) = standalone_for(&data, &chosen, console, retroarch.is_some()) {
+            let custom = chosen.play_with.get(console).is_some_and(|w| w == "custom");
+            let (name, problem) = if custom {
+                match chosen.custom_emulators.get(console) {
+                    Some(c) if c.exe.is_file() => (Some(custom_name(&c.exe)), None),
+                    _ => (None, Some(tr!("O programa escolhido para esse console não foi encontrado. Escolha outro em Configurações › Emulação.").to_string())),
+                }
+            } else if let Some((emulator, _)) = standalone_for(&data, &chosen, console, retroarch.as_deref()) {
                 (Some(emulator.name.to_string()), None)
             } else {
                 match (&retroarch, emulation::core_for(console)) {
                     (Some(exe), Some(_)) if emulation::has_core(exe, console) => (Some("RetroArch".to_string()), None),
                     (Some(_), Some(_)) => (Some("RetroArch".to_string()), Some(tr!("Falta o núcleo desse console no RetroArch. Instale em Configurações › Emulação.").to_string())),
                     (None, Some(_)) => (None, Some(tr!("Instale o RetroArch, ou um emulador para esse console, em Configurações › Emulação.").to_string())),
-                    _ => (None, Some(tr!("Esse console ainda não tem emulação no Cerberus.").to_string())),
+                    _ => (None, Some(no_emulator(console))),
                 }
             };
             cerberus_shared::ClassicPlayer { console: console.to_string(), name, problem }
         })
         .collect()
+}
+
+/// A custom emulator's name, as its program is called ("bsnes" for bsnes.exe).
+fn custom_name(exe: &Path) -> String {
+    exe.file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default()
+}
+
+/// Plays a classic in the player's own emulator: play time and history, no achievements.
+fn play_custom(app: AppHandle, path: String, rom: PathBuf, custom: settings::CustomEmulator) -> Result<(), String> {
+    let name = custom_name(&custom.exe);
+    let mut command = std::process::Command::new(&custom.exe);
+    command.args(standalone::custom_args(&custom.args, &rom));
+    if let Some(dir) = custom.exe.parent() {
+        command.current_dir(dir);
+    }
+    let id = format!("classic:{path}");
+    let result = command.spawn().map_err(|e| tr!("Não foi possível abrir o {}: {}", name, e));
+    trail::note(&app, &id, tk!("Jogar clássico"), &result.as_ref().map(|_| tr!("Aberto no {}", name)).map_err(Clone::clone));
+    let child = result?;
+    watch_classic(app, path, child, cheevos::Session::default(), ("custom", custom.exe));
+    Ok(())
 }
 
 /// Plays a classic in a standalone emulator, with achievements and play time as with RetroArch.
@@ -873,12 +923,15 @@ fn play_standalone(app: AppHandle, path: String, rom: PathBuf, emulator: &'stati
 
 fn standalone_status_now(data: &Path) -> cerberus_shared::StandaloneStatus {
     let chosen = settings::load(data);
-    let consoles = ["ps1", "ps2", "ps3", "psp", "gc", "wii", "wiiu", "xbox", "x360"];
-    let retroarch = emulation::retroarch(data, chosen.retroarch.as_deref()).is_some();
+    // Every console Cerberus plays: the standalone emulators' and RetroArch's.
+    let mut consoles: Vec<&str> = standalone::ALL.iter().flat_map(|e| e.consoles.iter().copied()).chain(emulation::CORES.iter().map(|(c, _, _)| *c)).collect();
+    consoles.sort_unstable();
+    consoles.dedup();
+    let retroarch = emulation::retroarch(data, chosen.retroarch.as_deref());
     let play_with = consoles
         .iter()
         .map(|c| {
-            let who = match standalone_for(data, &chosen, c, retroarch) {
+            let who = match standalone_for(data, &chosen, c, retroarch.as_deref()) {
                 Some((e, _)) => e.id.to_string(),
                 None if emulation::core_for(c).is_some() => "retroarch".to_string(),
                 None => String::new(),
@@ -887,6 +940,17 @@ fn standalone_status_now(data: &Path) -> cerberus_shared::StandaloneStatus {
         })
         .collect();
     cerberus_shared::StandaloneStatus {
+        custom: chosen
+            .custom_emulators
+            .iter()
+            .map(|(console, c)| cerberus_shared::CustomEmulatorView {
+                console: console.clone(),
+                name: custom_name(&c.exe),
+                exe: c.exe.display().to_string(),
+                args: c.args.clone(),
+                found: c.exe.is_file(),
+            })
+            .collect(),
         emulators: standalone::status(data, &chosen.emulators),
         play_with,
         use_folders: chosen.emulator_folders,
@@ -944,6 +1008,47 @@ async fn pick_standalone(app: AppHandle, id: String) -> Result<cerberus_shared::
     Ok(standalone_status_now(&data))
 }
 
+/// Picks any program as this console's emulator, and uses it from now on.
+#[tauri::command]
+async fn pick_custom_emulator(app: AppHandle, console: String) -> Result<cerberus_shared::StandaloneStatus, String> {
+    let dialog = app.dialog().file().set_title(tr!("Programa do emulador")).add_filter(tr!("Programas"), &["exe"]);
+    let picked = tauri::async_runtime::spawn_blocking(move || dialog.blocking_pick_file()).await.map_err(|e| e.to_string())?;
+    let data = app.state::<DataDir>().0.clone();
+    let Some(picked) = picked else { return Ok(standalone_status_now(&data)) };
+    let exe = picked.into_path().map_err(|e| e.to_string())?;
+    settings::update(&data, |s| {
+        let args = s.custom_emulators.get(&console).map_or_else(settings::rom_alone, |c| c.args.clone());
+        s.custom_emulators.insert(console.clone(), settings::CustomEmulator { exe, args });
+        s.play_with.insert(console, "custom".to_string());
+    })?;
+    Ok(standalone_status_now(&data))
+}
+
+/// How the console's own emulator takes the game (`{rom}` for its path).
+#[tauri::command]
+fn set_custom_args(app: AppHandle, console: String, args: String) -> Result<cerberus_shared::StandaloneStatus, String> {
+    let data = app.state::<DataDir>().0.clone();
+    settings::update(&data, |s| {
+        if let Some(c) = s.custom_emulators.get_mut(&console) {
+            c.args = if args.trim().is_empty() { settings::rom_alone() } else { args.trim().to_string() };
+        }
+    })?;
+    Ok(standalone_status_now(&data))
+}
+
+/// Forgets the console's own emulator; its games go back to the usual one.
+#[tauri::command]
+fn forget_custom_emulator(app: AppHandle, console: String) -> Result<cerberus_shared::StandaloneStatus, String> {
+    let data = app.state::<DataDir>().0.clone();
+    settings::update(&data, |s| {
+        s.custom_emulators.remove(&console);
+        if s.play_with.get(&console).is_some_and(|w| w == "custom") {
+            s.play_with.remove(&console);
+        }
+    })?;
+    Ok(standalone_status_now(&data))
+}
+
 /// Removes the copy Cerberus installed (saves and settings inside it go too), or forgets a pick.
 #[tauri::command]
 async fn remove_standalone(app: AppHandle, id: String) -> Result<cerberus_shared::StandaloneStatus, String> {
@@ -989,12 +1094,17 @@ fn standalone_exe(data: &Path, id: &str) -> Result<(&'static standalone::Emulato
 async fn standalone_bios(app: AppHandle, id: String) -> Result<(cerberus_shared::StandaloneStatus, String), String> {
     let data = app.state::<DataDir>().0.clone();
     let (emulator, exe) = standalone_exe(&data, &id)?;
-    if standalone::needs(&id) == Some(standalone::Needs::Ps3Firmware) {
-        let dialog = app.dialog().file().set_title(tr!("O arquivo de firmware do seu PS3 (PS3UPDAT.PUP)")).add_filter("PS3UPDAT.PUP", &["pup", "PUP"]);
+    if let Some(firmware) = standalone::needs(&id).filter(|n| n.is_firmware()) {
+        let (title, file) = if firmware == standalone::Needs::VitaFirmware {
+            (tr!("O arquivo de firmware do seu PS Vita (PSVUPDAT.PUP)"), "PSVUPDAT.PUP")
+        } else {
+            (tr!("O arquivo de firmware do seu PS3 (PS3UPDAT.PUP)"), "PS3UPDAT.PUP")
+        };
+        let dialog = app.dialog().file().set_title(title).add_filter(file, &["pup", "PUP"]);
         let picked = tauri::async_runtime::spawn_blocking(move || dialog.blocking_pick_file()).await.map_err(|e| e.to_string())?;
         let Some(picked) = picked else { return Ok((standalone_status_now(&data), String::new())) };
-        standalone::install_firmware(&exe, &picked.into_path().map_err(|e| e.to_string())?)?;
-        return Ok((standalone_status_now(&data), tr!("O RPCS3 abriu para instalar o firmware. Quando ele terminar, feche a janela dele.").to_string()));
+        standalone::install_firmware(emulator, &exe, &picked.into_path().map_err(|e| e.to_string())?)?;
+        return Ok((standalone_status_now(&data), tr!("O {} abriu para instalar o firmware. Quando ele terminar, feche a janela dele.", emulator.name)));
     }
     let dialog = app.dialog().file().set_title(tr!("Pasta com a BIOS do seu console"));
     let Some(folder) = pick_folder(dialog).await? else { return Ok((standalone_status_now(&data), String::new())) };
@@ -1021,11 +1131,12 @@ async fn install_all_cores(app: AppHandle, http: State<'_, reqwest::Client>) -> 
 /// Which emulator opens a console's games: "retroarch" or a standalone id.
 #[tauri::command(async)]
 fn set_play_with(app: AppHandle, console: String, who: String) -> Result<cerberus_shared::StandaloneStatus, String> {
-    let ok = who == "retroarch" && emulation::core_for(&console).is_some() || standalone::find(&who).is_some_and(|e| e.consoles.contains(&console.as_str()));
+    let data = app.state::<DataDir>().0.clone();
+    let custom = who == "custom" && settings::load(&data).custom_emulators.contains_key(&console);
+    let ok = custom || who == "retroarch" && emulation::core_for(&console).is_some() || standalone::find(&who).is_some_and(|e| e.consoles.contains(&console.as_str()));
     if !ok {
         return Err(tr!("Esse emulador não roda jogos desse console.").into());
     }
-    let data = app.state::<DataDir>().0.clone();
     settings::update(&data, |s| s.play_with.insert(console, who))?;
     Ok(standalone_status_now(&data))
 }
@@ -2127,11 +2238,23 @@ async fn finish_epic_login(app: AppHandle, code: String) {
         let session = epic_account::token(&http, epic_account::Grant::Code(&code)).await?;
         let data = app.state::<DataDir>().0.clone();
         let name = if session.name.is_empty() { tr!("Conta Epic").to_string() } else { session.name.clone() };
-        settings::update(&data, |s| {
+        let same = settings::update(&data, |s| {
+            let same = !session.account.is_empty() && s.epic_id.as_deref() == Some(session.account.as_str());
             s.epic_user = Some(name.clone());
             s.epic_refresh = Some(session.refresh.clone());
+            // Another account: none of the last one's ids carried over.
+            if !same {
+                s.epic_id = None;
+            }
+            same
         })?;
+        // Its achievements kept under its id (and any kept under its name moved there).
+        achievements::learned_account_id(&data, settings::Account::Epic, &session.account);
         achievements::forget_epic_session();
+        // Another account: the last one's games never show as this one's, even for a moment.
+        if !same {
+            epic_account::forget(&data);
+        }
         // Connected: said at once; the account's games follow in the background.
         let (app2, http2, data2, access) = (app.clone(), http.clone(), data.clone(), session.access.clone());
         tauri::async_runtime::spawn(async move {
@@ -2182,7 +2305,7 @@ fn xbox_library(app: &AppHandle, http: &reqwest::Client, games: &mut Vec<Game>) 
     tauri::async_runtime::spawn(async move {
         let result = async {
             // The same session the achievements use: one sign-in, never two at once.
-            let session = achievements::xbox::session(&http, &refresh, |r| settings::renew_token(&data, settings::Account::Xbox, &refresh, r)).await?;
+            let session = achievements::xbox::session(&http, &refresh, |s| achievements::save_xbox_refresh(&data, &refresh, s)).await?;
             let owned = xbox_account::library(&http, &session).await?;
             Ok::<_, String>(xbox_account::with_store_details(&http, owned).await)
         }
@@ -2250,11 +2373,20 @@ async fn finish_xbox_login(app: AppHandle, code: String) {
     let result = async {
         let session = xbox_account::sign_in(&http, xbox_account::Grant::Code(&code)).await?;
         let gamertag = if session.gamertag.is_empty() { tr!("Conta Microsoft").to_string() } else { session.gamertag.clone() };
-        settings::update(&data, |s| {
+        let same = settings::update(&data, |s| {
+            let same = !session.xuid.is_empty() && s.xbox_xuid.as_deref() == Some(session.xuid.as_str());
             s.xbox_user = Some(gamertag.clone());
             s.xbox_refresh = Some(session.refresh.clone());
+            if !same {
+                s.xbox_xuid = None;
+            }
+            same
         })?;
+        achievements::learned_account_id(&data, settings::Account::Xbox, &session.xuid);
         achievements::xbox::forget_session();
+        if !same {
+            xbox_account::forget(&data);
+        }
         // Connected: said at once; the account's games (one catalog lookup each) follow in the background.
         let (app2, http2, data2) = (app.clone(), http.clone(), data.clone());
         tauri::async_runtime::spawn(async move {
@@ -2285,15 +2417,13 @@ async fn finish_xbox_login(app: AppHandle, code: String) {
 #[tauri::command(async)]
 fn xbox_logout(app: AppHandle) -> Result<SettingsView, String> {
     let data = app.state::<DataDir>().0.clone();
-    let user = settings::update(&data, |s| {
+    // Its achievements stay in achievements.db (the hub never loses an unlock):
+    // they leave the hub with the account and come back when it signs in again.
+    settings::update(&data, |s| {
         s.xbox_refresh = None;
-        s.xbox_user.take()
+        s.xbox_user = None;
     })?;
     achievements::xbox::forget_session();
-    // Its achievements leave the hub with it.
-    if let (Some(user), Ok(db)) = (user.as_deref(), achievements::store::Store::open(&data)) {
-        db.forget(&achievements::store::Scope::new(cerberus_shared::AchievementSource::Xbox, user));
-    }
     xbox_account::forget(&data);
     let _ = app.emit("catalog-changed", ());
     Ok(settings_view(&app))
@@ -2303,15 +2433,12 @@ fn xbox_logout(app: AppHandle) -> Result<SettingsView, String> {
 #[tauri::command(async)]
 fn epic_logout(app: AppHandle) -> Result<SettingsView, String> {
     let data = app.state::<DataDir>().0.clone();
-    let user = settings::update(&data, |s| {
+    // Its achievements stay, as the Xbox account's do.
+    settings::update(&data, |s| {
         s.epic_refresh = None;
-        s.epic_user.take()
+        s.epic_user = None;
     })?;
     achievements::forget_epic_session();
-    // Its achievements leave the hub with it.
-    if let (Some(user), Ok(db)) = (user.as_deref(), achievements::store::Store::open(&data)) {
-        db.forget(&achievements::store::Scope::new(cerberus_shared::AchievementSource::Epic, user));
-    }
     epic_account::forget(&data);
     let _ = app.emit("catalog-changed", ());
     Ok(settings_view(&app))
@@ -3938,14 +4065,15 @@ fn emulator_backups(app: AppHandle) -> Vec<cerberus_shared::EmulatorBackups> {
     let data = app.state::<DataDir>().0.clone();
     emulators_here(&data)
         .into_iter()
-        .filter_map(|(id, name, exe)| {
-            let places = emulator_saves::places(id, &exe)?;
-            Some(cerberus_shared::EmulatorBackups {
+        .map(|(id, name, exe)| {
+            let places = emulator_saves::places(id, &exe);
+            cerberus_shared::EmulatorBackups {
                 id: id.to_string(),
                 name: name.to_string(),
-                folder: places.root.to_string_lossy().into_owned(),
+                folder: places.as_ref().map(|p| p.root.to_string_lossy().into_owned()).unwrap_or_default(),
                 backups: emulator_saves::list(&data, id),
-            })
+                supported: places.is_some(),
+            }
         })
         .collect()
 }
@@ -4326,6 +4454,9 @@ fn main() {
             standalone_status,
             install_standalone,
             pick_standalone,
+            pick_custom_emulator,
+            set_custom_args,
+            forget_custom_emulator,
             remove_standalone,
             set_play_with,
             open_standalone,

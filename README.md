@@ -13,7 +13,7 @@
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows)
 ![Built with Rust](https://img.shields.io/badge/built%20with-Rust%20%2B%20Tauri%20%2B%20Leptos-orange?logo=rust)
 
-**English** · [Português (Brasil)](README.pt-BR.md)
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md)
 
 [Download](https://github.com/rogeriojunior31/CerberusLauncher/releases/latest) · [Documentation](docs/README.md) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
@@ -36,7 +36,7 @@ Cerberus is a free, open-source game launcher for Windows, written entirely in R
 > Every recomp and every classic needs a copy of the game that you own. Hydra sources you add may offer HTTP(S) downloads, fetched only when you ask. Use only sources you trust.
 
 > [!NOTE]
-> Cerberus speaks **English** and **Brazilian Portuguese**. It follows your Windows language, and you can pick one in **Settings → Appearance → Language**. More languages are on the way.
+> Cerberus speaks **English**, **Brazilian Portuguese** and **Spanish**. It follows your Windows language, and you can pick one in the first-run setup or in **Settings → Appearance → Language**.
 
 ## Features
 
@@ -62,11 +62,11 @@ Cerberus is a free, open-source game launcher for Windows, written entirely in R
 - **Crash explanations:** when a game closes with an error, Cerberus tells you the cause and where the game's log is. The cause can be a missing DLL, an old Visual C++ runtime or a crash.
 - **DLSS:** Cerberus shows which DLSS version a game uses. You can swap it for a DLL you already have and go back to the original at any time.
 - **Steam integration:** add any game to Steam (for Steam Deck and Big Picture), or create a desktop shortcut that opens the game through Cerberus.
-- **Standalone emulators:** DuckStation, PCSX2, RPCS3, PPSSPP, Dolphin and Cemu, installed from their official releases or found on your PC, with a choice of who opens each console, and the games your emulators already know join your classics.
+- **Standalone emulators:** 20 of them, from DuckStation, PCSX2, RPCS3, PPSSPP, Dolphin and Cemu to shadPS4, Vita3K, Xenia, Azahar, melonDS, Flycast, Mesen, ares and MAME, installed from their official releases or found on your PC, with a choice of who opens each console (or any other program of yours), their saves backed up, and the games your emulators already know joining your classics.
 - **Multi-disc classics:** games on several discs show up as one game, and you swap discs from RetroArch's menu.
 - **Windows integration:** tray icon, start with Windows, notifications you choose one by one, and only one copy of Cerberus running at a time.
 - **Controllers:** **Settings → Controllers** lists the connected controllers (Xbox, PlayStation, Nintendo) and lets you test every button.
-- **Languages:** English and Brazilian Portuguese, following Windows or picked in the settings. The installer speaks both too.
+- **Languages:** English, Brazilian Portuguese and Spanish, following Windows or picked in the settings. The installer speaks all three too.
 
 ## Download and install
 
@@ -90,7 +90,7 @@ The first time Cerberus opens, a short setup guide asks a few questions. You can
 
 <img src="docs/screenshots/first-run.jpg" alt="First-run setup" width="700" />
 
-1. **Language:** automatic (follows Windows), Português (Brasil) or English.
+1. **Language:** automatic (follows Windows), Português (Brasil), English or Español.
 2. **How you play:** at a desk, or on a TV. If you pick TV, Cerberus starts straight in Big Picture Mode.
 3. **Your ROM folders:** Cerberus scans them and shows which of your games already have a recomp.
 4. **Where recomps are installed,** with the free space on each drive.
@@ -206,7 +206,7 @@ Bug reports, recomp requests and pull requests are welcome. Start with [CONTRIBU
 - Some behavior ideas come from [RecompLauncher](https://github.com/elripalda/RecompLauncher) and [Hydra](https://github.com/hydralauncher/hydra). Cerberus reimplements them from scratch.
 - The recomp catalog combines Cerberus's own list with the public list from [recomplauncher.com](https://recomplauncher.com). You can turn that list off in the settings.
 - Classic covers come from [libretro-thumbnails](https://github.com/libretro-thumbnails). Community art comes from [SteamGridDB](https://www.steamgriddb.com), using your own free API key.
-- Console artwork and emulator icons in Settings › Emulation come from [Hydra](https://github.com/hydralauncher/hydra) (MIT); see `ui/emulation/LICENSE.md`.
+- Console artwork in Settings › Emulation comes from [Hydra](https://github.com/hydralauncher/hydra) (MIT) and public-domain photos by Evan Amos (Wikimedia Commons); emulator icons come from each project. See `ui/emulation/LICENSE.md`.
 - Fonts: [Figtree](https://github.com/erikdkennedy/figtree) and [Archivo](https://github.com/Omnibus-Type/Archivo), under the SIL Open Font License 1.1.
 - Every recomp belongs to its developers. Please support their projects.
 

@@ -71,15 +71,20 @@ fn windows_region() -> Option<String> {
 /// Portugal's catalog, Brazil Brazil's, whatever the app's language), the
 /// texts in the app's language. No region known: by the language, as before.
 fn market_for(region: &'static str, lang: cerberus_shared::i18n::Lang) -> (&'static str, &'static str) {
-    let pt = lang == cerberus_shared::i18n::Lang::Pt;
-    let market = match region {
-        "" => if pt { "BR" } else { "US" },
-        other => other,
+    use cerberus_shared::i18n::Lang;
+    let market = match (region, lang) {
+        ("", Lang::Pt) => "BR",
+        ("", Lang::Es) => "ES",
+        ("", Lang::En) => "US",
+        (other, _) => other,
     };
-    let language = match (pt, market) {
-        (true, "BR") => "pt-br",
-        (true, _) => "pt-pt",
-        (false, _) => "en-us",
+    let language = match (lang, market) {
+        (Lang::Pt, "BR") => "pt-br",
+        (Lang::Pt, _) => "pt-pt",
+        (Lang::Es, "ES") => "es-es",
+        // Spanish anywhere else: the Latin American one.
+        (Lang::Es, _) => "es-mx",
+        (Lang::En, _) => "en-us",
     };
     (market, language)
 }
@@ -329,6 +334,8 @@ mod tests {
         assert_eq!(market_for("BR", Lang::En), ("BR", "en-us"), "living in Brazil with the app in English: still Brazil's");
         assert_eq!(market_for("", Lang::Pt), ("BR", "pt-br"), "no region known: as before");
         assert_eq!(market_for("", Lang::En), ("US", "en-us"));
+        assert_eq!(market_for("MX", Lang::Es), ("MX", "es-mx"));
+        assert_eq!(market_for("", Lang::Es), ("ES", "es-es"));
     }
 
     #[test]

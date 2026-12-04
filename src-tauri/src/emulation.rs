@@ -35,6 +35,13 @@ pub const CORES: &[(&str, &str, &str)] = &[
     ("gc", "dolphin", "GameCube"),
     ("wii", "dolphin", "Wii"),
     ("ps2", "pcsx2", "PlayStation 2"),
+    // These run without BIOS files: melonDS DS, Flycast and Yabause bring their own.
+    ("ds", "melondsds", "Nintendo DS"),
+    ("32x", "picodrive", "32X"),
+    ("pce", "mednafen_pce_fast", "PC Engine"),
+    ("dc", "flycast", "Dreamcast"),
+    ("saturn", "yabause", "Saturn"),
+    ("arcade", "fbneo", "Arcade"),
 ];
 
 /// A PlayStation BIOS is 512 KB; a PlayStation 2 BIOS, 4 MB.

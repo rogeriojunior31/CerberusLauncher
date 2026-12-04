@@ -18,7 +18,11 @@ use serde_json::Value;
 const FRESH: Duration = Duration::from_secs(3 * 24 * 3600);
 
 fn steam_lang() -> &'static str {
-    if lang() == Lang::Pt { "brazilian" } else { "english" }
+    match lang() {
+        Lang::Pt => "brazilian",
+        Lang::Es => "spanish",
+        Lang::En => "english",
+    }
 }
 
 fn file(data_dir: &Path, app: u32) -> PathBuf {

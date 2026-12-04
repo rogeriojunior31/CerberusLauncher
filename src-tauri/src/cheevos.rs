@@ -28,6 +28,8 @@ pub enum Format {
     Pcsx2,
     /// `Achievement unlocked: 'Title' (1234)`.
     Ppsspp,
+    /// `RA: Achievement Title (1234) for game Name unlocked`.
+    Flycast,
 }
 
 /// An achievement unlocked, by its RetroAchievements id and title.
@@ -91,6 +93,12 @@ pub fn parse(format: Format, line: &str) -> Option<Unlock> {
             let rest = &line[line.find("Achievement unlocked: '")? + "Achievement unlocked: '".len()..];
             let (title, id) = rest.rsplit_once("' (")?;
             Unlock { id: id.split(')').next()?.trim().parse().ok()?, title: title.to_string(), game: None }
+        }
+        Format::Flycast => {
+            let rest = &line[line.find("RA: Achievement ")? + "RA: Achievement ".len()..];
+            let (head, _) = rest.rsplit_once(") for game ")?;
+            let (title, id) = head.rsplit_once(" (")?;
+            Unlock { id: id.trim().parse().ok()?, title: title.to_string(), game: None }
         }
     };
     real(unlock.id, &unlock.title).then_some(unlock)
@@ -512,6 +520,20 @@ pub fn prepare(data: &Path, emulator: &str, exe: &Path, account: Option<Account>
             session.log = Some(log);
             session.format = Some(Format::Ppsspp);
         }
+        "flycast" => {
+            // Its settings are always beside it. Signed in with the linked account
+            // (unless another one is there), and its log comes to Cerberus.
+            let cfg = dir.join("emu.cfg");
+            if let Some(a) = account {
+                let text = fs::read_to_string(&cfg).unwrap_or_default();
+                if may_sign_in(ini_value(&text, "achievements", "UserName"), a.user) {
+                    keep(&cfg, Some("achievements"), &[("Enabled", "yes"), ("UserName", a.user), ("Token", a.token)]);
+                }
+            }
+            session.edits = apply(&cfg, Some("log"), &[("LogToFile", "1")]);
+            session.log = Some(dir.join("flycast.log"));
+            session.format = Some(Format::Flycast);
+        }
         _ => {}
     }
     session.from = session.log.as_ref().and_then(|l| fs::metadata(l).ok()).map_or(0, |m| m.len());
@@ -688,6 +710,9 @@ mod tests {
         assert!(parse(Format::RetroArch, "[INFO] [RCHEEVOS] Awarding achievement 101000001: Warning: Unsupported Core").is_none());
         let pp = parse(Format::Ppsspp, "I[ACHIEVEMENTS]: Achievement unlocked: 'Prinny's Promise' (55501)").unwrap();
         assert_eq!((pp.id, pp.title.as_str()), (55501, "Prinny's Promise"));
+        let fc = parse(Format::Flycast, "00:01:23 achievements.cpp:617 N[COMMON]: RA: Achievement Chao Garden (Rings) (31337) for game Sonic Adventure unlocked").unwrap();
+        assert_eq!((fc.id, fc.title.as_str()), (31337, "Chao Garden (Rings)"));
+        assert!(parse(Format::Flycast, "RA: Resetting runtime due to reset event").is_none());
         assert!(parse(Format::DuckStation, "Achievement 5 (x) for game 1 primed").is_none());
         assert!(parse(Format::RetroArch, "[RCHEEVOS]: Error awarding achievement 12: Speedy, retrying").is_none());
     }
