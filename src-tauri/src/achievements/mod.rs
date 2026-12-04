@@ -19,7 +19,10 @@ pub(crate) fn save_xbox_refresh(data_dir: &Path, started_with: &str, session: &c
     if started_with != session.refresh {
         crate::settings::renew_token(data_dir, crate::settings::Account::Xbox, started_with, &session.refresh);
     }
-    learned_account_id(data_dir, crate::settings::Account::Xbox, &session.xuid);
+    // Another account signed in while this renewal ran: its id isn't this one.
+    if crate::settings::load(data_dir).xbox_refresh.as_deref() == Some(session.refresh.as_str()) {
+        learned_account_id(data_dir, crate::settings::Account::Xbox, &session.xuid);
+    }
 }
 
 /// The account's id, once known: kept in the settings, and the achievements
@@ -40,6 +43,11 @@ pub(crate) fn learned_account_id(data_dir: &Path, account: crate::settings::Acco
             Account::Xbox => &mut s.xbox_xuid,
         };
         if slot.as_deref() == Some(id) {
+            return None;
+        }
+        // An id already known is never replaced: achievements kept under one
+        // account's id never move to another's.
+        if slot.as_deref().is_some_and(|known| !known.trim().is_empty()) {
             return None;
         }
         *slot = Some(id.to_string());
@@ -1198,6 +1206,18 @@ pub async fn game(
 
 #[cfg(test)]
 mod tests {
+    #[test]
+    fn an_accounts_id_is_learned_once_and_never_swapped_for_another() {
+        use crate::settings::{self, Account};
+        let dir = tempfile::tempdir().unwrap();
+        settings::update(dir.path(), |s| s.xbox_user = Some("B".into())).unwrap();
+        super::learned_account_id(dir.path(), Account::Xbox, "B-id");
+        assert_eq!(settings::load(dir.path()).xbox_xuid.as_deref(), Some("B-id"));
+        // A late renewal of another account, or a copy from another PC: B keeps its id.
+        super::learned_account_id(dir.path(), Account::Xbox, "A-id");
+        assert_eq!(settings::load(dir.path()).xbox_account().as_deref(), Some("id:B-id"));
+    }
+
     #[test]
     fn a_failing_game_waits_and_a_second_failure_in_a_row_stops_the_round() {
         use super::*;

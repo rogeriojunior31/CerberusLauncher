@@ -821,7 +821,7 @@ pub fn player_files(id: &str) -> &'static [&'static str] {
         "gopher64" => &["portable.txt", "portable_data"],
         "shadps4" => &["user"],
         "vita3k" => &["portable", "config.yml"],
-        "mame" => &["mame.ini", "ini", "cfg", "nvram", "sta", "memcard", "hi", "diff", "inp", "snap", "roms"],
+        "mame" => &["mame.ini", "plugin.ini", "ini", "cfg", "nvram", "sta", "memcard", "hi", "hiscore", "diff", "inp", "snap", "roms"],
         _ => &[],
     }
 }

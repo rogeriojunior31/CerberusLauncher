@@ -91,7 +91,7 @@ pub fn places(id: &str, exe: &Path) -> Option<Places> {
         // The first user's saves; never the system or the games.
         "shadps4" => &["home/1000/savedata"],
         // Battery memory, states, settings per game and high scores.
-        "mame" => &["nvram", "sta", "cfg", "hiscore"],
+        "mame" => &["nvram", "sta", "cfg", "hiscore", "hi"],
         // Memory cards and states, beside the BIOS (dc_boot.bin) and the console's
         // own memory (dc_nvmem.bin), which stay out.
         "flycast" => &["data/*vmu_save*.bin", "data/*.state"],
@@ -201,19 +201,52 @@ fn vita3k(exe: &Path) -> Option<Places> {
 fn mgba(exe: &Path) -> Option<Places> {
     let text = std::fs::read_to_string(exe.parent()?.join("config.ini")).ok()?;
     let saves = PathBuf::from(setting(&text, "savegamePath=")?);
-    let root = saves.parent()?.to_path_buf();
-    let mut folders = vec![saves.file_name()?.to_string_lossy().into_owned()];
-    if let Some(states) = setting(&text, "savestatePath=").map(PathBuf::from).filter(|s| s.parent() == Some(root.as_path())) {
-        folders.extend(states.file_name().map(|n| n.to_string_lossy().into_owned()));
+    saves_and_states(saves, setting(&text, "savestatePath=").map(PathBuf::from))
+}
+
+/// Files that are games, not saves: a folder holding them is a game folder.
+const GAME_FILES: &[&str] = &[
+    "nes", "fds", "sfc", "smc", "n64", "z64", "v64", "gb", "gbc", "gba", "nds", "dsi", "3ds", "cia", "md", "gen", "smd", "32x", "sms", "gg", "pce", "iso",
+    "cue", "chd", "gdi", "cdi", "rvz", "wbfs", "zip", "7z",
+];
+
+/// A folder the player's settings name for saves is copied (and put back) whole:
+/// never their Documents or home, nor one that also holds games (the saves
+/// "beside each game", in the ROM folder itself).
+fn only_saves(dir: &Path) -> bool {
+    let home = std::env::var_os("USERPROFILE").map(PathBuf::from);
+    if Some(dir) == crate::standalone::documents().as_deref() || Some(dir) == home.as_deref() {
+        return false;
     }
-    Some(Places { root, folders })
+    let game = |p: &Path| p.extension().is_some_and(|x| GAME_FILES.contains(&x.to_string_lossy().to_lowercase().as_str()));
+    let mut seen = 0;
+    let mut stack = vec![(dir.to_path_buf(), 0)];
+    while let Some((at, depth)) = stack.pop() {
+        let Ok(entries) = std::fs::read_dir(&at) else { continue };
+        for entry in entries.flatten() {
+            seen += 1;
+            if seen > 5000 {
+                return false;
+            }
+            let path = entry.path();
+            match entry.file_type() {
+                Ok(t) if t.is_dir() && depth < 2 => stack.push((path, depth + 1)),
+                Ok(t) if t.is_file() && game(&path) => return false,
+                _ => {}
+            }
+        }
+    }
+    true
 }
 
 /// Saves and states in two folders side by side: both copied. Else the saves alone.
 fn saves_and_states(saves: PathBuf, states: Option<PathBuf>) -> Option<Places> {
+    if !only_saves(&saves) {
+        return None;
+    }
     let root = saves.parent()?.to_path_buf();
     let mut folders = vec![saves.file_name()?.to_string_lossy().into_owned()];
-    if let Some(states) = states.filter(|s| s.parent() == Some(root.as_path()) && s != &saves) {
+    if let Some(states) = states.filter(|s| s.parent() == Some(root.as_path()) && s != &saves && only_saves(s)) {
         folders.extend(states.file_name().map(|n| n.to_string_lossy().into_owned()));
     }
     Some(Places { root, folders })
@@ -471,6 +504,9 @@ mod tests {
         touch(&states.join("Pokemon Emerald.ss1"));
         let names = taken("mgba", &exe);
         assert_eq!(names.len(), 2, "{names:?}");
+        // Saves set beside the games themselves: the ROM folder is never copied.
+        touch(&saves.join("Pokemon Emerald.gba"));
+        assert!(places("mgba", &exe).is_none(), "a game folder isn't a saves folder");
     }
 
     #[test]

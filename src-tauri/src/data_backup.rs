@@ -37,9 +37,9 @@ const MARK: &str = "cerberus-backup.json";
 const SECRETS: [&str; 6] = ["steam_key", "ra_key", "ra_token", "steamgriddb_key", "epic_refresh", "xbox_refresh"];
 /// Belong to this PC: a restore leaves them as they are.
 /// (The store accounts signed in here stay too: a restore never swaps or signs out an account.)
-const THIS_PC: [&str; 15] = [
+const THIS_PC: [&str; 17] = [
     "steam_key", "steam_id", "ra_user", "ra_key", "ra_token", "steamgriddb_key", "recomps_dir", "rom_dirs", "cloud_dir", "retroarch", "monitor",
-    "epic_user", "epic_refresh", "xbox_user", "xbox_refresh",
+    "epic_user", "epic_refresh", "epic_id", "xbox_user", "xbox_refresh", "xbox_xuid",
 ];
 
 fn now() -> u64 {
