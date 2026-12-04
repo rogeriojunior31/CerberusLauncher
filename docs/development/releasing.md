@@ -25,6 +25,7 @@ How to cut a new version of Cerberus.
    - Create a GitHub release for the tag.
    - Name the installer `Cerberus-Launcher_<version>_x64-setup.exe`, with no spaces, since GitHub replaces them with dots.
    - Paste the changelog section as the notes and add the installer's SHA-256.
+   - Publish it as a full release (not a draft or pre-release): the app's own update check (`self_update.rs`) asks GitHub for the latest release and offers its `_x64-setup.exe`, checked against the SHA-256 GitHub lists for it.
 
 ## The installer
 
@@ -42,7 +43,6 @@ The Windows installer is built by Tauri's NSIS bundler (`bundle` in `src-tauri/t
 ## Not done yet
 
 - **Code signing.** Without it, Windows SmartScreen warns on first run.
-- **In-app updates.** Players download new versions by hand for now.
 
 ## See also
 

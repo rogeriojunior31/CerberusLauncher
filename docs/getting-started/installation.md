@@ -24,7 +24,7 @@ The installer isn't code-signed yet, so Windows SmartScreen may block the first 
 To make sure the file is the one we published, compare its SHA-256 with the one in the release notes:
 
 ```powershell
-Get-FileHash .\Cerberus-Launcher_0.10.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Cerberus-Launcher_0.13.0_x64-setup.exe -Algorithm SHA256
 ```
 
 ## Update

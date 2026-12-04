@@ -1,6 +1,8 @@
 # Novidades
 
-## Próxima versão
+## 0.13.0 — 20 emuladores, todos os consoles e em espanhol
+
+Baixe `Cerberus-Launcher_0.13.0_x64-setup.exe` em Assets e instale, ou use **Nova versão** no próprio Cerberus. Quem já tem a 0.12.0 pode instalar por cima: biblioteca, saves, conquistas e configurações continuam.
 
 ### Em espanhol
 
@@ -44,6 +46,10 @@
   - Emuladores sem backup conhecido não deixam mais um erro no histórico depois de cada partida.
 - **Outro emulador:** em cada console de Configurações › Emulação dá para escolher qualquer programa que você já usa e dizer como ele recebe o jogo (`{rom}` é o caminho). O tempo de jogo e o histórico contam como nos outros.
 - Arquivos `.gdi` são reconhecidos como Dreamcast, e `.pce` como PC Engine, em qualquer pasta. Pedido na [issue #27](https://github.com/rogeriojunior31/CerberusLauncher/issues/27).
+
+### Recomps
+
+- **12 recomps novos no catálogo**, com os builds de Windows conferidos. Recomps recusados não voltam mais a aparecer como candidatos.
 
 ### Biblioteca
 
