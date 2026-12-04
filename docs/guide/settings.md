@@ -95,7 +95,7 @@ Lists the controllers connected now, with their button layout (Xbox, PlayStation
 
 ### Emulation
 
-RetroArch (install or use yours), **Cores**, **BIOS** and **Achievements in RetroArch**; then the standalone **Emulators** (DuckStation, PCSX2, RPCS3, PPSSPP, Dolphin, Cemu), **Who opens each console**, and **Use the emulators' folders**. See [Classics](classics.md#standalone-emulators).
+RetroArch (install or use yours), **Cores**, **BIOS** and **Achievements in RetroArch**; then a page per console with **who opens it** (RetroArch, one of 20 standalone emulators, or another program of yours), its BIOS or firmware, and **Use the emulators' folders**. See [Classics](classics.md#standalone-emulators).
 
 ## Accounts
 

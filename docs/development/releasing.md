@@ -33,10 +33,10 @@ The Windows installer is built by Tauri's NSIS bundler (`bundle` in `src-tauri/t
 | Setting | Value |
 |---|---|
 | Install mode | Current user only, no administrator rights |
-| Languages | English and Brazilian Portuguese, picked by Windows' language |
+| Languages | English, Brazilian Portuguese and Spanish, picked by Windows' language |
 | WebView2 | Bootstrapper embedded, installs it when missing |
 | Pictures | `src-tauri/installer/sidebar.bmp`, `header.bmp` |
-| Texts | `src-tauri/installer/English.nsh`, `PortugueseBR.nsh` (based on Tauri's, with clearer wording) |
+| Texts | `src-tauri/installer/English.nsh`, `PortugueseBR.nsh`, `Spanish.nsh` (based on Tauri's, with clearer wording) |
 | Hooks | `src-tauri/installer/hooks.nsh`: uninstalling removes the "Start with Windows" entry and the installer's registry keys, but keeps them during updates |
 
 ## Not done yet
