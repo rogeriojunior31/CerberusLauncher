@@ -1,5 +1,43 @@
 [
   {
+    "id": "sh1pc",
+    "title": "sh1pc",
+    "name": "sh1pc",
+    "repo": "SlickAmogus/sh1pc",
+    "about": "Multiplatform and Feature-rich Port based on PSX decompilation of Silent Hill 1 made with Claude and Psycross. Still in beta and is in active development.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "crossplatform-beta",
+    "released": "2026-09-04",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "SHPC_beta-2026.10.02.1_OLD.zip",
+      "linux": "SHPC-linux-x64_2026.09.27.1.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "SHPC_beta-2026.10.02.1_OLD.zip",
+        "sha256": "cd967fad61c700da637535fa0ac0d2b61f8b3020d4ac760e9a4c2ffab2b3fdf9"
+      },
+      "linux": {
+        "name": "SHPC-linux-x64_2026.09.27.1.tar.gz",
+        "sha256": "e2b8521c49341691e36800ebfdae0cf7f126498dc3b14efb7c0c8ab05387a974"
+      }
+    },
+    "size_text": "79 MB",
+    "stars": 948
+  },
+  {
     "id": "kartpad",
     "title": "kartpad",
     "name": "kartpad",
@@ -29,7 +67,45 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 778
+    "stars": 782
+  },
+  {
+    "id": "xcx-recomp",
+    "title": "xcx-recomp",
+    "name": "xcx recomp",
+    "repo": "jmars125/xcx-recomp",
+    "about": "Static recompilation of Xenoblade Chronicles X : Definitive Edition to native Windows x86-64, with a Vulkan renderer. Game files not included.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.23",
+    "released": "2026-12-03",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "XCX-Setup-*-windows.zip",
+      "linux": "XCX-Setup-*-linux.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "XCX-Setup-0.1.23-windows.zip",
+        "sha256": "35a8ef6b6dae9f3138a258fa14b5ae8dfa38edbae3c933945482922779a1f272"
+      },
+      "linux": {
+        "name": "XCX-Setup-0.1.23-linux.AppImage",
+        "sha256": "001109a5836855b8f56db7c2b73b5fea51ed3d6d09c05c0840d31392445e9b1b"
+      }
+    },
+    "size_text": "141 MB",
+    "stars": 432
   },
   {
     "id": "nfsu2recomp",
@@ -61,7 +137,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 361
+    "stars": 370
   },
   {
     "id": "switchwakerhd",
@@ -105,7 +181,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 299
+    "stars": 324
   },
   {
     "id": "bo2-mac",
@@ -137,7 +213,39 @@
       }
     },
     "size_text": "107 MB",
-    "stars": 284
+    "stars": 286
+  },
+  {
+    "id": "opentricky",
+    "title": "opentricky",
+    "name": "OpenTricky",
+    "repo": "GiZcesi/OpenTricky",
+    "about": "OpenTricky is an unofficial PC port of SSX Tricky, made by static recompilation. Bring your own disc.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.6",
+    "released": "2026-11-13",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "OpenTricky-*-win64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "OpenTricky-0.1.6-win64.zip",
+        "sha256": "4aa84e7a99d593c2c1db97e6b3126ba43e5b6d2dc11e5dc9188a4851e6917d9d"
+      }
+    },
+    "size_text": "70 MB",
+    "stars": 200
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -169,7 +277,45 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 171
+    "stars": 172
+  },
+  {
+    "id": "dq9recompiled",
+    "title": "dq9recompiled",
+    "name": "DQ9Recompiled",
+    "repo": "birabittoh/DQ9Recompiled",
+    "about": "Static recompilation of Dragon Quest IX: Sentinels of the Starry Skies.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.1.3",
+    "released": "2026-11-28",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "DQ9Recompiled-*-win-amd64.zip",
+      "linux": "DQ9Recompiled-*-linux-amd64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "DQ9Recompiled-v1.1.3-win-amd64.zip",
+        "sha256": "0799675977754cfaa39b8bec894801392989e71a68ee53a336f789d2c0ffd2b8"
+      },
+      "linux": {
+        "name": "DQ9Recompiled-v1.1.3-linux-amd64.tar.gz",
+        "sha256": "424c3067b9b475748a15b667c5f76c29a479e07387495d00f5f41062f7e1d74e"
+      }
+    },
+    "size_text": "128 MB",
+    "stars": 57
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -201,6 +347,38 @@
       }
     },
     "size_text": "12 MB",
-    "stars": 34
+    "stars": 35
+  },
+  {
+    "id": "ducktales-recompiled",
+    "title": "ducktales-recompiled",
+    "name": "ducktales recompiled",
+    "repo": "formae-group/ducktales-recompiled",
+    "about": "A native PC port of DuckTales (NES), powered by NESRecomp.",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.1.0",
+    "released": "2026-11-25",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "DuckTalesRecompiled-*-win64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "DuckTalesRecompiled-v1.1.0-win64.zip",
+        "sha256": "d7103ec7feb70c460624a1e6cb4c00c458db335469cc8bbdbe69a52cf7157df4"
+      }
+    },
+    "size_text": "2 MB",
+    "stars": 20
   }
 ]
