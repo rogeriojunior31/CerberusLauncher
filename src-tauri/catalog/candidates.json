@@ -35,7 +35,7 @@
       }
     },
     "size_text": "79 MB",
-    "stars": 948
+    "stars": 956
   },
   {
     "id": "kartpad",
@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 782
+    "stars": 783
   },
   {
     "id": "xcx-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "141 MB",
-    "stars": 432
+    "stars": 442
   },
   {
     "id": "nfsu2recomp",
@@ -137,7 +137,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 370
+    "stars": 380
   },
   {
     "id": "switchwakerhd",
@@ -181,7 +181,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 324
+    "stars": 332
   },
   {
     "id": "bo2-mac",
@@ -213,7 +213,7 @@
       }
     },
     "size_text": "107 MB",
-    "stars": 286
+    "stars": 295
   },
   {
     "id": "opentricky",
@@ -245,7 +245,7 @@
       }
     },
     "size_text": "70 MB",
-    "stars": 200
+    "stars": 201
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -262,8 +262,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.1.10",
-    "released": "2026-11-28",
+    "tag": "v1.1.11",
+    "released": "2026-12-06",
     "systems": [
       "linux"
     ],
@@ -272,12 +272,12 @@
     },
     "files": {
       "linux": {
-        "name": "Super-Mario-3D-Land-Linux-x64-v1.1.10.tar.gz",
-        "sha256": "35e29c2412fcedc9b14a97028939120c10185716046973bea25b840e5dfaa1ba"
+        "name": "Super-Mario-3D-Land-Linux-x64-v1.1.11.tar.gz",
+        "sha256": "2dc0dafe38e5905c2b66b6ee97beda7a6d895fd61976f53681147b7d6769a1f3"
       }
     },
     "size_text": "1 MB",
-    "stars": 172
+    "stars": 173
   },
   {
     "id": "dq9recompiled",
@@ -294,8 +294,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.1.3",
-    "released": "2026-11-28",
+    "tag": "v1.1.4",
+    "released": "2026-12-08",
     "systems": [
       "windows",
       "linux"
@@ -306,16 +306,16 @@
     },
     "files": {
       "windows": {
-        "name": "DQ9Recompiled-v1.1.3-win-amd64.zip",
-        "sha256": "0799675977754cfaa39b8bec894801392989e71a68ee53a336f789d2c0ffd2b8"
+        "name": "DQ9Recompiled-v1.1.4-win-amd64.zip",
+        "sha256": "e0382d27037f1dbb9d7c221fc4c3e8cffb921786c0c6eaed44ed5ff3295b45d0"
       },
       "linux": {
-        "name": "DQ9Recompiled-v1.1.3-linux-amd64.tar.gz",
-        "sha256": "424c3067b9b475748a15b667c5f76c29a479e07387495d00f5f41062f7e1d74e"
+        "name": "DQ9Recompiled-v1.1.4-linux-amd64.tar.gz",
+        "sha256": "0869a378f9a982deeab5db1aea4ef4cec154c22f798dbae69153cf8206e93a88"
       }
     },
-    "size_text": "128 MB",
-    "stars": 57
+    "size_text": "129 MB",
+    "stars": 60
   },
   {
     "id": "midtown-madness-3-recomp",
