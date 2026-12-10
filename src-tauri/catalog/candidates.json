@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 783
+    "stars": 785
   },
   {
     "id": "xcx-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "141 MB",
-    "stars": 442
+    "stars": 443
   },
   {
     "id": "nfsu2recomp",
@@ -137,7 +137,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 380
+    "stars": 384
   },
   {
     "id": "switchwakerhd",
@@ -181,7 +181,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 332
+    "stars": 334
   },
   {
     "id": "bo2-mac",
@@ -213,15 +213,15 @@
       }
     },
     "size_text": "107 MB",
-    "stars": 295
+    "stars": 297
   },
   {
-    "id": "opentricky",
-    "title": "opentricky",
-    "name": "OpenTricky",
-    "repo": "GiZcesi/OpenTricky",
-    "about": "OpenTricky is an unofficial PC port of SSX Tricky, made by static recompilation. Bring your own disc.",
-    "license": "GPL-3.0",
+    "id": "project-pyrrhus",
+    "title": "project-pyrrhus",
+    "name": "project pyrrhus",
+    "repo": "undecuple/project-pyrrhus",
+    "about": "Killzone 2 // Unofficial PC Port (static recompilation). Work in progress, partly playable. Builds on your PC from your own game.",
+    "license": "MIT",
     "game": "",
     "console": "",
     "origin": "",
@@ -230,21 +230,21 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.6",
-    "released": "2026-11-13",
+    "tag": "v0.1.14",
+    "released": "2026-12-01",
     "systems": [
       "windows"
     ],
     "assets": {
-      "windows": "OpenTricky-*-win64.zip"
+      "windows": "Project-Pyrrhus-*-Windows-x64.zip"
     },
     "files": {
       "windows": {
-        "name": "OpenTricky-0.1.6-win64.zip",
-        "sha256": "4aa84e7a99d593c2c1db97e6b3126ba43e5b6d2dc11e5dc9188a4851e6917d9d"
+        "name": "Project-Pyrrhus-0.1.14-Windows-x64.zip",
+        "sha256": "69902efc298cf7e2cd54f641e1a3d8335de9cfa7c886f46d01a871d174915c45"
       }
     },
-    "size_text": "70 MB",
+    "size_text": "158 MB",
     "stars": 201
   },
   {
@@ -277,7 +277,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 173
+    "stars": 176
   },
   {
     "id": "dq9recompiled",
@@ -315,7 +315,7 @@
       }
     },
     "size_text": "129 MB",
-    "stars": 60
+    "stars": 63
   },
   {
     "id": "midtown-madness-3-recomp",
