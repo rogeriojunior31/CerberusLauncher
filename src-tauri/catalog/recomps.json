@@ -42,7 +42,7 @@
       }
     },
     "size_text": "28 MB",
-    "stars": 7807
+    "stars": 7813
   },
   {
     "id": "starfox64recomp",
@@ -133,7 +133,7 @@
       }
     },
     "size_text": "23 MB",
-    "stars": 646
+    "stars": 647
   },
   {
     "id": "banjorecomp",
@@ -268,7 +268,7 @@
       }
     },
     "size_text": "70 MB",
-    "stars": 6228
+    "stars": 6234
   },
   {
     "id": "2ship2harkinian",
@@ -311,7 +311,7 @@
       }
     },
     "size_text": "43 MB",
-    "stars": 2572
+    "stars": 2576
   },
   {
     "id": "starship",
@@ -339,7 +339,7 @@
     },
     "files": {},
     "size_text": "5 MB",
-    "stars": 2165
+    "stars": 2166
   },
   {
     "id": "spaghettikart",
@@ -382,7 +382,7 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 2523
+    "stars": 2524
   },
   {
     "id": "unleashedrecomp",
@@ -411,7 +411,7 @@
     },
     "files": {},
     "size_text": "51 MB",
-    "stars": 5461
+    "stars": 5466
   },
   {
     "id": "symphonyrecomp",
@@ -456,7 +456,7 @@
       }
     },
     "size_text": "71 MB",
-    "stars": 1220,
+    "stars": 1224,
     "license": ""
   },
   {
@@ -502,7 +502,7 @@
       }
     },
     "size_text": "4 MB",
-    "stars": 1118,
+    "stars": 1120,
     "license": "BSD-3-Clause"
   },
   {
@@ -542,7 +542,7 @@
       }
     },
     "size_text": "148 MB",
-    "stars": 1093,
+    "stars": 1095,
     "license": "GPL-3.0"
   },
   {
@@ -582,7 +582,7 @@
       }
     },
     "size_text": "33 MB",
-    "stars": 1006,
+    "stars": 1017,
     "license": ""
   },
   {
@@ -616,7 +616,7 @@
       }
     },
     "size_text": "102 MB",
-    "stars": 760,
+    "stars": 762,
     "license": "MIT"
   },
   {
@@ -656,7 +656,7 @@
       }
     },
     "size_text": "211 MB",
-    "stars": 650,
+    "stars": 651,
     "license": "MIT"
   },
   {
@@ -696,7 +696,7 @@
       }
     },
     "size_text": "20 MB",
-    "stars": 604,
+    "stars": 607,
     "license": "GPL-3.0"
   },
   {
@@ -736,7 +736,7 @@
       }
     },
     "size_text": "40 MB",
-    "stars": 629,
+    "stars": 637,
     "license": "NOASSERTION"
   },
   {
@@ -776,7 +776,7 @@
       }
     },
     "size_text": "184 MB",
-    "stars": 545,
+    "stars": 547,
     "license": "BSD-3-Clause"
   },
   {
@@ -816,7 +816,7 @@
       }
     },
     "size_text": "128 MB",
-    "stars": 686,
+    "stars": 693,
     "license": "MIT"
   },
   {
@@ -896,7 +896,7 @@
       }
     },
     "size_text": "7 MB",
-    "stars": 470,
+    "stars": 472,
     "license": "NOASSERTION"
   },
   {
@@ -1010,7 +1010,7 @@
       }
     },
     "size_text": "85 MB",
-    "stars": 394,
+    "stars": 397,
     "license": ""
   },
   {
@@ -1050,7 +1050,7 @@
       }
     },
     "size_text": "21 MB",
-    "stars": 433,
+    "stars": 437,
     "license": "GPL-3.0"
   },
   {
@@ -1096,7 +1096,7 @@
       }
     },
     "size_text": "22 MB",
-    "stars": 359,
+    "stars": 360,
     "license": "MIT"
   },
   {
@@ -1170,7 +1170,7 @@
       }
     },
     "size_text": "24 MB",
-    "stars": 322,
+    "stars": 323,
     "license": "BSD-3-Clause"
   },
   {
@@ -1210,7 +1210,7 @@
       }
     },
     "size_text": "402 MB",
-    "stars": 314,
+    "stars": 315,
     "license": "NOASSERTION"
   },
   {
@@ -1341,7 +1341,7 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 286,
+    "stars": 287,
     "license": "GPL-3.0"
   },
   {
@@ -1415,7 +1415,7 @@
       }
     },
     "size_text": "55 MB",
-    "stars": 262,
+    "stars": 265,
     "license": "GPL-3.0"
   },
   {
@@ -1455,7 +1455,7 @@
       }
     },
     "size_text": "193 MB",
-    "stars": 254,
+    "stars": 253,
     "license": ""
   },
   {
@@ -1541,7 +1541,7 @@
       }
     },
     "size_text": "25 MB",
-    "stars": 276,
+    "stars": 279,
     "license": "GPL-3.0"
   },
   {
@@ -1587,7 +1587,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 233,
+    "stars": 234,
     "license": "GPL-3.0"
   },
   {
@@ -1621,7 +1621,7 @@
       }
     },
     "size_text": "49 MB",
-    "stars": 239,
+    "stars": 240,
     "license": "GPL-3.0"
   },
   {
@@ -1695,7 +1695,7 @@
       }
     },
     "size_text": "16 MB",
-    "stars": 237,
+    "stars": 239,
     "license": "GPL-3.0"
   },
   {
@@ -1741,7 +1741,7 @@
       }
     },
     "size_text": "316 MB",
-    "stars": 317,
+    "stars": 336,
     "license": "GPL-3.0"
   },
   {
@@ -1775,7 +1775,7 @@
       }
     },
     "size_text": "26 MB",
-    "stars": 224,
+    "stars": 226,
     "license": "MIT"
   },
   {
@@ -1889,7 +1889,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 194,
+    "stars": 195,
     "license": "MIT"
   },
   {
@@ -1923,7 +1923,7 @@
       }
     },
     "size_text": "353 MB",
-    "stars": 209,
+    "stars": 210,
     "license": "NOASSERTION"
   },
   {
@@ -2009,7 +2009,7 @@
       }
     },
     "size_text": "42 MB",
-    "stars": 155,
+    "stars": 158,
     "license": "GPL-2.0"
   },
   {
@@ -2028,8 +2028,8 @@
     "needs": "Sua cópia de Dragon Ball Z: Burst Limit (Xbox 360).",
     "saves": [],
     "start": "burstlimit.exe",
-    "tag": "v0.8.3",
-    "released": "2026-11-29",
+    "tag": "v0.8.4",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux"
@@ -2040,16 +2040,16 @@
     },
     "files": {
       "windows": {
-        "name": "DBZ-Burst-Limit-Recompiled-v0.8.3.zip",
-        "sha256": "7c3ea17422968e93fed590ce8846e538bb1e8bb75d1a878039dae4df8938ba07"
+        "name": "DBZ-Burst-Limit-Recompiled-v0.8.4.zip",
+        "sha256": "0ed9c0f8e1325fbf0b72819b53be5bd01d204cc3689213fcfab736614f9f0255"
       },
       "linux": {
-        "name": "DBZ-Burst-Limit-Recompiled-v0.8.3-linux.zip",
-        "sha256": "6dfaa648df3db92a3c97b7e7820f39e5ff325f4f5a44c51aafe233f9b0673890"
+        "name": "DBZ-Burst-Limit-Recompiled-v0.8.4-linux.zip",
+        "sha256": "c72f353702caf92d127654c2ca22ba8c00155e1616dcd11b579eead80b1154e8"
       }
     },
     "size_text": "68 MB",
-    "stars": 138,
+    "stars": 139,
     "license": ""
   },
   {
@@ -2068,8 +2068,8 @@
     "needs": "Sua cópia de Sonic Free Riders (Xbox 360).",
     "saves": [],
     "start": "FreeRidersRecompiled.exe",
-    "tag": "v0.10.78",
-    "released": "2026-11-27",
+    "tag": "v0.10.79",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux"
@@ -2080,16 +2080,16 @@
     },
     "files": {
       "windows": {
-        "name": "FreeRidersRecompiled-0.10.78-windows-x64.zip",
-        "sha256": "c5bf4d920b518d7fccfe9bacf9ab6da4d84851f48dc2d109012de2b21a994ef1"
+        "name": "FreeRidersRecompiled-0.10.79-windows-x64.zip",
+        "sha256": "7fafa88c382af0b4cee8069a6b14c6e8f56be9dcae56c6ec580ffd3e326409cd"
       },
       "linux": {
-        "name": "FreeRidersRecompiled-0.10.78-linux-x64.tar.gz",
-        "sha256": "9a769a20fbdb6f59750d7c0336be018e3a98ed8e81dbf5f4ef3fad05438ca2a2"
+        "name": "FreeRidersRecompiled-0.10.79-linux-x64.tar.gz",
+        "sha256": "e681801e144672522e48733d29f6f16e2896c671feda41d79217522b0e4865fb"
       }
     },
-    "size_text": "67 MB",
-    "stars": 134,
+    "size_text": "66 MB",
+    "stars": 136,
     "license": "GPL-3.0"
   },
   {
@@ -2129,7 +2129,7 @@
       }
     },
     "size_text": "117 MB",
-    "stars": 133,
+    "stars": 134,
     "license": ""
   },
   {
@@ -2169,7 +2169,7 @@
       }
     },
     "size_text": "32 MB",
-    "stars": 152,
+    "stars": 153,
     "license": ""
   },
   {
@@ -2209,7 +2209,7 @@
       }
     },
     "size_text": "35 MB",
-    "stars": 128,
+    "stars": 129,
     "license": "GPL-2.0"
   },
   {
@@ -2369,7 +2369,7 @@
       }
     },
     "size_text": "29 MB",
-    "stars": 109,
+    "stars": 110,
     "license": ""
   },
   {
@@ -2409,7 +2409,7 @@
       }
     },
     "size_text": "20 MB",
-    "stars": 94,
+    "stars": 95,
     "license": "GPL-2.0"
   },
   {
@@ -2637,7 +2637,7 @@
       }
     },
     "size_text": "26 MB",
-    "stars": 68,
+    "stars": 69,
     "license": "NOASSERTION"
   },
   {
@@ -2677,7 +2677,7 @@
       }
     },
     "size_text": "27 MB",
-    "stars": 51,
+    "stars": 52,
     "license": "GPL-3.0"
   },
   {
@@ -2803,7 +2803,7 @@
       }
     },
     "size_text": "27 MB",
-    "stars": 51,
+    "stars": 52,
     "license": "GPL-3.0"
   },
   {
@@ -2917,7 +2917,7 @@
       }
     },
     "size_text": "162 MB",
-    "stars": 8960,
+    "stars": 9000,
     "license": "MIT"
   },
   {
@@ -2935,8 +2935,8 @@
     "adds": "",
     "needs": "Sua cópia de Mario Kart World (Nintendo Switch 2).",
     "saves": [],
-    "tag": "v0.1.23",
-    "released": "2026-12-04",
+    "tag": "v0.1.24",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux"
@@ -2947,16 +2947,16 @@
     },
     "files": {
       "windows": {
-        "name": "mkw-recomp-0.1.23-windows-x64-noavx2.zip",
-        "sha256": "eba5f7388c1da0bc8dbf7a88813785beb382c6570748b8f1e6be9252b7352fc3"
+        "name": "mkw-recomp-0.1.24-windows-x64-noavx2.zip",
+        "sha256": "465c5a15cac0e999333c384b1578e5e4a981d81896d3e47d22e982686b5ea594"
       },
       "linux": {
-        "name": "mkw-recomp-0.1.23-x86_64-noavx2.AppImage",
-        "sha256": "0fe0e7658e1362fb0c1fddb9534506c0b5034dfe8cc509398144159cacf8458f"
+        "name": "mkw-recomp-0.1.24-x86_64-noavx2.AppImage",
+        "sha256": "bcd13253fb7a31c59a503613940490d2d74861532930cb31554e6906aa924c96"
       }
     },
-    "size_text": "218 MB",
-    "stars": 2132,
+    "size_text": "219 MB",
+    "stars": 2147,
     "license": "MIT"
   },
   {
@@ -2990,7 +2990,7 @@
       }
     },
     "size_text": "111 MB",
-    "stars": 1260,
+    "stars": 1261,
     "license": "GPL-3.0"
   },
   {
@@ -3029,7 +3029,7 @@
       }
     },
     "size_text": "127 MB",
-    "stars": 1670,
+    "stars": 1690,
     "license": "GPL-3.0"
   },
   {
@@ -3069,7 +3069,7 @@
       }
     },
     "size_text": "160 MB",
-    "stars": 1180,
+    "stars": 1182,
     "license": "GPL-2.0"
   },
   {
@@ -3108,7 +3108,7 @@
       }
     },
     "size_text": "154 MB",
-    "stars": 999,
+    "stars": 1000,
     "license": "GPL-3.0"
   },
   {
@@ -3147,7 +3147,7 @@
       }
     },
     "size_text": "191 MB",
-    "stars": 1242,
+    "stars": 1252,
     "license": "GPL-3.0"
   },
   {
@@ -3181,7 +3181,7 @@
       }
     },
     "size_text": "101 MB",
-    "stars": 668,
+    "stars": 665,
     "license": "GPL-3.0"
   },
   {
@@ -3221,7 +3221,7 @@
       }
     },
     "size_text": "145 MB",
-    "stars": 520,
+    "stars": 523,
     "license": "Apache-2.0"
   },
   {
@@ -3260,7 +3260,7 @@
       }
     },
     "size_text": "222 MB",
-    "stars": 860,
+    "stars": 869,
     "license": "NOASSERTION"
   },
   {
@@ -3359,15 +3359,15 @@
     "files": {
       "windows": {
         "name": "Infamous2-engine-win-x64.zip",
-        "sha256": "7bc64b7b3ed0dc3a28d314e0f4e90ead212d3f5124139a9b7ec9f39d93fdac75"
+        "sha256": "a641dff6f21c9aff4d8256e7821feaad583836c773d8128ec106c3fb85435270"
       },
       "linux": {
         "name": "inFAMOUS2-port-v0.6.4-Linux-x64.zip",
-        "sha256": "ff9eb432b494d80930b5ae8a11176621567c18c1edc4988abd86f4c7de16b8bb"
+        "sha256": "5e3b4193610a6ef89b9cde63e025c7886aeaf0e1cfddc197d96c069ad83acc09"
       }
     },
     "size_text": "67 MB",
-    "stars": 365,
+    "stars": 380,
     "license": "MIT"
   },
   {
@@ -3401,7 +3401,7 @@
       }
     },
     "size_text": "72 MB",
-    "stars": 191,
+    "stars": 192,
     "license": "NOASSERTION"
   },
   {
@@ -3419,8 +3419,8 @@
     "adds": "",
     "needs": "Sua cópia de God of War: Ascension (PlayStation 3).",
     "saves": [],
-    "tag": "v0.4.2",
-    "released": "2026-12-07",
+    "tag": "v0.4.3",
+    "released": "2026-12-09",
     "systems": [
       "windows"
     ],
@@ -3429,12 +3429,12 @@
     },
     "files": {
       "windows": {
-        "name": "Ascension-R-0.4.2-kit-win64.zip",
-        "sha256": "a57b5fe06babac84029721b975b83ad9e579487568d5c4d799d26bd55ae4b19b"
+        "name": "Ascension-R-0.4.3-kit-win64.zip",
+        "sha256": "c02d9e0f55d7ed1b0e7aa40f6a8e3fc0426cf2c89087db486475111b78f5915c"
       }
     },
     "size_text": "150 MB",
-    "stars": 235,
+    "stars": 238,
     "license": "NOASSERTION"
   },
   {
@@ -3479,7 +3479,7 @@
       }
     },
     "size_text": "38 MB",
-    "stars": 4250,
+    "stars": 4252,
     "license": "NOASSERTION"
   },
   {
@@ -3524,7 +3524,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 1865,
+    "stars": 1866,
     "license": ""
   },
   {
@@ -3557,7 +3557,7 @@
       }
     },
     "size_text": "38 MB",
-    "stars": 1043,
+    "stars": 1046,
     "license": "GPL-3.0"
   },
   {
@@ -3596,7 +3596,7 @@
       }
     },
     "size_text": "81 MB",
-    "stars": 847,
+    "stars": 851,
     "license": "GPL-3.0"
   },
   {
@@ -3614,8 +3614,8 @@
     "adds": "",
     "needs": "Sua cópia de Pokémon Crystal (Game Boy Color).",
     "saves": [],
-    "tag": "v0.8.62",
-    "released": "2026-11-30",
+    "tag": "v0.8.63",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux",
@@ -3628,20 +3628,20 @@
     },
     "files": {
       "windows": {
-        "name": "Gen2Recomped-0.8.62-windows.zip",
-        "sha256": "cbc4095220d140d51db4918082c2163675a3f6a53801018026fe05f9a0a96dda"
+        "name": "Gen2Recomped-0.8.63-windows.zip",
+        "sha256": "7003f43ecb3e95ddfdaf3b76c389075282f39eb1bde5f897566ee6ab375a4558"
       },
       "linux": {
-        "name": "Gen2Recomped-0.8.62-linux.zip",
-        "sha256": "0eb04ad1538c145aeaeb33e5b59600f51cec5c0efad0dd630298a187bb9c8093"
+        "name": "Gen2Recomped-0.8.63-linux.zip",
+        "sha256": "0578fb3fe387632fe29531373556f08aec320092660028296d50e1c8e58857e4"
       },
       "macos": {
-        "name": "Gen2Recomped-0.8.62-macos.zip",
-        "sha256": "df4469595874e46067736c203644f6bbc14362c1d63bcc176447fa5bddc67c96"
+        "name": "Gen2Recomped-0.8.63-macos.zip",
+        "sha256": "fc88a8dc1549fdb839ccea3a4b5ede29e06a24919181234a35ff41a14ce8ef9a"
       }
     },
-    "size_text": "72 MB",
-    "stars": 485,
+    "size_text": "73 MB",
+    "stars": 487,
     "license": "NOASSERTION"
   },
   {
@@ -3680,7 +3680,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 477,
+    "stars": 479,
     "license": "GPL-3.0"
   },
   {
@@ -3713,7 +3713,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 356,
+    "stars": 357,
     "license": "MIT"
   },
   {
@@ -3752,7 +3752,7 @@
       }
     },
     "size_text": "136 MB",
-    "stars": 405,
+    "stars": 411,
     "license": "GPL-3.0"
   },
   {
@@ -3791,7 +3791,7 @@
       }
     },
     "size_text": "19 MB",
-    "stars": 261,
+    "stars": 264,
     "license": "MIT"
   },
   {
@@ -3908,7 +3908,7 @@
       }
     },
     "size_text": "52 MB",
-    "stars": 152,
+    "stars": 153,
     "license": "GPL-3.0"
   },
   {
@@ -3980,7 +3980,7 @@
       }
     },
     "size_text": "7 MB",
-    "stars": 116,
+    "stars": 118,
     "license": "GPL-3.0"
   },
   {
@@ -4025,7 +4025,7 @@
       }
     },
     "size_text": "51 MB",
-    "stars": 87,
+    "stars": 89,
     "license": "NOASSERTION"
   },
   {
@@ -4097,7 +4097,7 @@
       }
     },
     "size_text": "26 MB",
-    "stars": 61,
+    "stars": 60,
     "license": "GPL-2.0"
   },
   {
@@ -4241,7 +4241,7 @@
       }
     },
     "size_text": "136 MB",
-    "stars": 76,
+    "stars": 77,
     "license": "GPL-3.0"
   },
   {
@@ -4386,7 +4386,7 @@
       }
     },
     "size_text": "149 MB",
-    "stars": 569
+    "stars": 575
   },
   {
     "id": "yfm-redecomp",
@@ -4424,7 +4424,7 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 361
+    "stars": 362
   },
   {
     "id": "khdays-port",
@@ -4489,7 +4489,7 @@
       }
     },
     "size_text": "44 MB",
-    "stars": 109
+    "stars": 110
   },
   {
     "id": "mhgurecomp",
@@ -4527,7 +4527,7 @@
       }
     },
     "size_text": "48 MB",
-    "stars": 886,
+    "stars": 891,
     "handoff": {
       "kind": "folder",
       "folder": "data"
@@ -4555,8 +4555,8 @@
     "adds": "",
     "needs": "Sua cópia de Dragon Ball Z: Budokai Tenkaichi 3 (mod Tenkaichi 4) (PlayStation 2).",
     "saves": [],
-    "tag": "v0.1.40.0-R4.2",
-    "released": "2026-12-08",
+    "tag": "v0.1.40.0-R4.4",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux"
@@ -4568,15 +4568,15 @@
     "files": {
       "windows": {
         "name": "BT4decomp-windows-x64.zip",
-        "sha256": "941b46a88d8a9176dd5a11372fa5b1d45be07f4d9d3236fc6b3082db4e7050ab"
+        "sha256": "5ea5d8e49dbc929b095184347985f52f2558655c97dac79359e165889e232903"
       },
       "linux": {
         "name": "BT4decomp-linux-x64.zip",
-        "sha256": "ab24e26a1feda3b003500b45fa0ef217c75c976baa699d4bb7605d806e8c8a31"
+        "sha256": "480cb7596f7a2724a064126c5930f7efe1a66d9d9191bcac992e1729585f409a"
       }
     },
     "size_text": "115 MB",
-    "stars": 148
+    "stars": 151
   },
   {
     "id": "bluewake",
@@ -4617,7 +4617,7 @@
       }
     },
     "size_text": "222 MB",
-    "stars": 716,
+    "stars": 719,
     "license": "GPL-3.0"
   },
   {
@@ -4659,7 +4659,7 @@
       }
     },
     "size_text": "159 MB",
-    "stars": 636,
+    "stars": 651,
     "license": "GPL-3.0"
   },
   {
@@ -4702,7 +4702,7 @@
       }
     },
     "size_text": "183 MB",
-    "stars": 447,
+    "stars": 448,
     "license": "MIT"
   },
   {
@@ -4742,7 +4742,7 @@
       }
     },
     "size_text": "51 MB",
-    "stars": 368,
+    "stars": 371,
     "license": "GPL-3.0"
   },
   {
@@ -4785,7 +4785,7 @@
       }
     },
     "size_text": "12 MB",
-    "stars": 137,
+    "stars": 146,
     "license": "NOASSERTION"
   },
   {
@@ -4806,8 +4806,8 @@
       "{install}/work/gamedata/dev_hdd0/home/00000001/savedata"
     ],
     "start": "Kenzan Launcher.exe",
-    "tag": "v1.2.0",
-    "released": "2026-12-08",
+    "tag": "v1.2.1",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux"
@@ -4819,15 +4819,15 @@
     "files": {
       "windows": {
         "name": "Kenzan-Windows-Japanese.zip",
-        "sha256": "7bbf81d129edd40a7f4703992300c7616d2af8ce35895901fcc72b967941225d"
+        "sha256": "ade3f11ce69b8ba8d004f1e481d3608964f88e201c4000e74936c23ae4c6f400"
       },
       "linux": {
         "name": "Kenzan-Japanese-x86_64.AppImage",
-        "sha256": "30474119d88ed40a8044c199873c0b8a4188c9822ec8fa640eb3b12a69905e74"
+        "sha256": "5127caf5fb5ca1b427abbd92a5b43e8b43a26cabc765cf99b8b267d7a6cc35bc"
       }
     },
     "size_text": "704 MB",
-    "stars": 88,
+    "stars": 89,
     "license": "NOASSERTION"
   },
   {
@@ -4869,7 +4869,7 @@
       }
     },
     "size_text": "98 MB",
-    "stars": 75,
+    "stars": 76,
     "license": "MIT"
   },
   {
@@ -4892,8 +4892,8 @@
       "{install}/tm2pc.ini"
     ],
     "start": "OpenTM2.exe",
-    "tag": "v1.1.17",
-    "released": "2026-12-08",
+    "tag": "v1.1.19",
+    "released": "2026-12-10",
     "systems": [
       "windows",
       "linux"
@@ -4904,15 +4904,15 @@
     },
     "files": {
       "windows": {
-        "name": "OpenTM2-v1.1.17-Windows-x64.zip",
-        "sha256": "8267c68f877cf4954fb241020dd0e6b028e7f10b29489930a3fb8eea743ef524"
+        "name": "OpenTM2-v1.1.19-Windows-x64.zip",
+        "sha256": "3a86fa147b9f10d1aaeedbe1e5a75cc1c934da2c8a842be64dd40596d689c25d"
       },
       "linux": {
         "name": "OpenTM2-Linux-x86_64.AppImage",
-        "sha256": "4b360010f5746eb07e9b8f0e549a7e6e3451ce4e7d89c2cc18b2a414c21c1d80"
+        "sha256": "66e7ca35656b4a3fcaf9a04b61a6a798f076df5f77ff5ce6a11df326e137eb03"
       }
     },
-    "size_text": "18 MB",
+    "size_text": "19 MB",
     "stars": 72,
     "license": "NOASSERTION"
   },
@@ -4962,7 +4962,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 68,
+    "stars": 90,
     "license": "GPL-3.0"
   },
   {
@@ -4983,8 +4983,8 @@
       "{install}/game/save"
     ],
     "start": "game/smrpg-recomp.exe",
-    "tag": "0.64.0-beta",
-    "released": "2026-12-08",
+    "tag": "0.64.1-beta",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux"
@@ -4995,16 +4995,16 @@
     },
     "files": {
       "windows": {
-        "name": "SMRPG-Recomp-0.64.0-beta-Windows-x64.zip",
-        "sha256": "691e31fd5023d51fdb6232ccc2e5acdcbcf939f6faa5b6b66395eca8490388ae"
+        "name": "SMRPG-Recomp-0.64.1-beta-Windows-x64.zip",
+        "sha256": "01cf6092d2646e6bacd83dff73a1c07ebacf1acd499aab566a3a5244cc41621c"
       },
       "linux": {
-        "name": "SMRPG-Recomp-0.64.0-beta-Linux-x64.AppImage",
-        "sha256": "6efbd33810fab318f0d35c0d456efa825097d4bae3d07fe568015e738bdea88b"
+        "name": "SMRPG-Recomp-0.64.1-beta-Linux-x64.AppImage",
+        "sha256": "45cebc6e6ee3fcd19dd5525ec9e42899f9ef97480d955f294ece53c36c79f76f"
       }
     },
     "size_text": "170 MB",
-    "stars": 92,
+    "stars": 94,
     "license": "MIT"
   },
   {
@@ -5046,7 +5046,7 @@
       }
     },
     "size_text": "10 MB",
-    "stars": 51,
+    "stars": 52,
     "license": "MIT"
   },
   {
@@ -5067,8 +5067,8 @@
       "{appdata}/xenogears"
     ],
     "start": "xenogears.exe",
-    "tag": "v2026.12.07.2",
-    "released": "2026-12-08",
+    "tag": "v2026.12.09.0",
+    "released": "2026-12-09",
     "systems": [
       "windows",
       "linux"
@@ -5079,15 +5079,15 @@
     },
     "files": {
       "windows": {
-        "name": "xenogears-pc-2026.12.07.2-windows-x64.zip",
-        "sha256": "f99b72a6c10ebdbfff488aa764e5d9936cbccaae0d7b4474ce6866b6fa19eff4"
+        "name": "xenogears-pc-2026.12.09.0-windows-x64.zip",
+        "sha256": "1d0f50d6c430f4d11fe19242a2af50d90bdec843b13a5238762aa9ec2f041e63"
       },
       "linux": {
-        "name": "xenogears-pc-2026.12.07.2-linux-x86_64.tar.gz",
-        "sha256": "4196875f636ea419f77c4143310a5dd5a34207e0b48e736fa2c1e6ddcad7e976"
+        "name": "xenogears-pc-2026.12.09.0-linux-x86_64.tar.gz",
+        "sha256": "8146a8d1b8e25508ad0a9ee7c4a01665a81479546f82f70312b4b8e5eddfb897"
       }
     },
-    "size_text": "27 MB",
+    "size_text": "28 MB",
     "stars": 27,
     "license": "GPL-3.0"
   }
