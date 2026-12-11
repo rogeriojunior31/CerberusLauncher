@@ -35,7 +35,7 @@
       }
     },
     "size_text": "79 MB",
-    "stars": 956
+    "stars": 960
   },
   {
     "id": "kartpad",
@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 785
+    "stars": 784
   },
   {
     "id": "xcx-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "141 MB",
-    "stars": 443
+    "stars": 444
   },
   {
     "id": "nfsu2recomp",
@@ -137,7 +137,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 384
+    "stars": 385
   },
   {
     "id": "switchwakerhd",
@@ -181,7 +181,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 334
+    "stars": 338
   },
   {
     "id": "bo2-mac",
@@ -198,8 +198,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.3.1",
-    "released": "2026-11-23",
+    "tag": "v0.3.2",
+    "released": "2026-12-10",
     "systems": [
       "macos"
     ],
@@ -209,11 +209,87 @@
     "files": {
       "macos": {
         "name": "bo2-mac.zip",
-        "sha256": "c2763ba54fb8622d8ad06811af12cd5e2672e79aafcb413193d384e87d187713"
+        "sha256": "d3c3b47011079888b6a62e5cd3e7baff06eca1045725959c6a58c82ff622d488"
       }
     },
     "size_text": "107 MB",
-    "stars": 297
+    "stars": 299
+  },
+  {
+    "id": "shizzox",
+    "title": "shizzox",
+    "name": "ShizzoX",
+    "repo": "NoRain211/ShizzoX",
+    "about": "Native Windows port of an Xbox game, built by static recompilation with a hand-written runtime. Requires your own copy of the game.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.8.1",
+    "released": "2026-11-28",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "DOAXBV-*.zip",
+      "linux": "DOAXBV-*-Linux.zip",
+      "macos": "DOAXBV-*-macOS.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "DOAXBV-0.8.1.zip",
+        "sha256": "a9c603b7e59113cf547f9968de6423fa31ece8f693228754618ceb3c6e03c693"
+      },
+      "linux": {
+        "name": "DOAXBV-0.8.1-Linux.zip",
+        "sha256": "7bb61539acf3931fb43cde958602eaca92dbca0ffd43277328d3fe30203fd76b"
+      },
+      "macos": {
+        "name": "DOAXBV-0.8.1-macOS.zip",
+        "sha256": "3929175ac6cf46f7f1534315e88e8ef228093cf7f3be813b7b506b70aa2e74cb"
+      }
+    },
+    "size_text": "105 MB",
+    "stars": 287
+  },
+  {
+    "id": "opentricky",
+    "title": "opentricky",
+    "name": "OpenTricky",
+    "repo": "GiZcesi/OpenTricky",
+    "about": "OpenTricky is an unofficial PC port of SSX Tricky, made by static recompilation. Bring your own disc.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.6",
+    "released": "2026-11-13",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "OpenTricky-*-win64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "OpenTricky-0.1.6-win64.zip",
+        "sha256": "4aa84e7a99d593c2c1db97e6b3126ba43e5b6d2dc11e5dc9188a4851e6917d9d"
+      }
+    },
+    "size_text": "70 MB",
+    "stars": 204
   },
   {
     "id": "project-pyrrhus",
@@ -230,8 +306,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.14",
-    "released": "2026-12-01",
+    "tag": "v0.1.16",
+    "released": "2026-12-11",
     "systems": [
       "windows"
     ],
@@ -240,12 +316,12 @@
     },
     "files": {
       "windows": {
-        "name": "Project-Pyrrhus-0.1.14-Windows-x64.zip",
-        "sha256": "69902efc298cf7e2cd54f641e1a3d8335de9cfa7c886f46d01a871d174915c45"
+        "name": "Project-Pyrrhus-0.1.16-Windows-x64.zip",
+        "sha256": "f8bc46d5fc36af8b6aca255890c674c719757888e4ccbc39eb570f885197ccfa"
       }
     },
     "size_text": "158 MB",
-    "stars": 201
+    "stars": 203
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -277,7 +353,45 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 176
+    "stars": 177
+  },
+  {
+    "id": "medievil-dans-revival",
+    "title": "medievil-dans-revival",
+    "name": "medievil dans revival",
+    "repo": "BevelTipDrip/medievil-dans-revival",
+    "about": "This is a port for the 2019 MediEvil PS4 Remake for the PC & Steamdeck ( Linux / Windows ). The goal of this project is to optimize performance to the highest degree possible. The project can currently exceed 60 FPS on steam deck, and hold 60 in the heaviest areas. DLSS, custom Glyphs, Mouse input, HDR, native PC menus, and more.",
+    "license": "GPL-2.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2.5.1",
+    "released": "2026-11-25",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "medievil-windows.zip",
+      "linux": "MediEvil-x86_64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "medievil-windows.zip",
+        "sha256": "fdd513e1c04d9179328c472c5d57a9941aec5f163f5321e8f20ac5243d2059d3"
+      },
+      "linux": {
+        "name": "MediEvil-x86_64.AppImage",
+        "sha256": "eaa4a970882e19cb3767721af26306357869736008d942319b4b903e2276c4f1"
+      }
+    },
+    "size_text": "77 MB",
+    "stars": 115
   },
   {
     "id": "dq9recompiled",
@@ -350,6 +464,44 @@
     "stars": 35
   },
   {
+    "id": "mkdsrust",
+    "title": "mkdsrust",
+    "name": "MKDSrust",
+    "repo": "CameronStorer/MKDSrust",
+    "about": "Mario Kart DS native PC and Android port: a static recompilation and decompilation in Rust, with widescreen and mods. Bring your own ROM.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2.5.4",
+    "released": "2026-12-10",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "MKDSrust-windows-x64.zip",
+      "linux": "MKDSrust-linux-x64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "MKDSrust-windows-x64.zip",
+        "sha256": "0b25029d9749f42d6160e0f024adb4f77a397a94ed101b580f9418578ec6d1d1"
+      },
+      "linux": {
+        "name": "MKDSrust-linux-x64.tar.gz",
+        "sha256": "69c2632a6c0b29581526cb3cce58d8c7c6928e7dec66fad36f09189d5eb33b7e"
+      }
+    },
+    "size_text": "8 MB",
+    "stars": 22
+  },
+  {
     "id": "ducktales-recompiled",
     "title": "ducktales-recompiled",
     "name": "ducktales recompiled",
@@ -379,6 +531,6 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 20
+    "stars": 21
   }
 ]
