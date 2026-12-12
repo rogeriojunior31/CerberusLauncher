@@ -35,7 +35,7 @@
       }
     },
     "size_text": "79 MB",
-    "stars": 960
+    "stars": 962
   },
   {
     "id": "kartpad",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "141 MB",
-    "stars": 444
+    "stars": 447
   },
   {
     "id": "nfsu2recomp",
@@ -137,7 +137,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 385
+    "stars": 389
   },
   {
     "id": "switchwakerhd",
@@ -181,7 +181,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 338
+    "stars": 340
   },
   {
     "id": "bo2-mac",
@@ -198,8 +198,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.3.2",
-    "released": "2026-12-10",
+    "tag": "v0.4.1",
+    "released": "2026-12-12",
     "systems": [
       "macos"
     ],
@@ -209,11 +209,11 @@
     "files": {
       "macos": {
         "name": "bo2-mac.zip",
-        "sha256": "d3c3b47011079888b6a62e5cd3e7baff06eca1045725959c6a58c82ff622d488"
+        "sha256": "32500265ea45ca6db54d66cef21f4adeb0428ca35a87a311e4c1642f230daa41"
       }
     },
-    "size_text": "107 MB",
-    "stars": 299
+    "size_text": "99 MB",
+    "stars": 301
   },
   {
     "id": "shizzox",
@@ -257,7 +257,39 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 287
+    "stars": 289
+  },
+  {
+    "id": "project-pyrrhus",
+    "title": "project-pyrrhus",
+    "name": "project pyrrhus",
+    "repo": "undecuple/project-pyrrhus",
+    "about": "Killzone 2 // Unofficial PC Port (static recompilation). Work in progress, partly playable. Builds on your PC from your own game.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.16",
+    "released": "2026-12-11",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "Project-Pyrrhus-*-Windows-x64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "Project-Pyrrhus-0.1.16-Windows-x64.zip",
+        "sha256": "f8bc46d5fc36af8b6aca255890c674c719757888e4ccbc39eb570f885197ccfa"
+      }
+    },
+    "size_text": "158 MB",
+    "stars": 205
   },
   {
     "id": "opentricky",
@@ -292,38 +324,6 @@
     "stars": 204
   },
   {
-    "id": "project-pyrrhus",
-    "title": "project-pyrrhus",
-    "name": "project pyrrhus",
-    "repo": "undecuple/project-pyrrhus",
-    "about": "Killzone 2 // Unofficial PC Port (static recompilation). Work in progress, partly playable. Builds on your PC from your own game.",
-    "license": "MIT",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.1.16",
-    "released": "2026-12-11",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "Project-Pyrrhus-*-Windows-x64.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "Project-Pyrrhus-0.1.16-Windows-x64.zip",
-        "sha256": "f8bc46d5fc36af8b6aca255890c674c719757888e4ccbc39eb570f885197ccfa"
-      }
-    },
-    "size_text": "158 MB",
-    "stars": 203
-  },
-  {
     "id": "super-mario-3d-land-recompiled",
     "title": "super-mario-3d-land-recompiled",
     "name": "super mario 3d land recompiled",
@@ -354,6 +354,50 @@
     },
     "size_text": "1 MB",
     "stars": 177
+  },
+  {
+    "id": "gta-sa-ps2-recompiled",
+    "title": "gta-sa-ps2-recompiled",
+    "name": "gta sa ps2 recompiled",
+    "repo": "batinium/gta-sa-ps2-recompiled",
+    "about": "GTA San Andreas (PS2) statically recompiled into a native program, with mod support. Bring your own disc.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.1",
+    "released": "2026-12-11",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "GTA-SA-PS2-Recompiled-*-Windows-x64.zip",
+      "linux": "GTA-SA-PS2-Recompiled-*-Linux-x64.zip",
+      "macos": "GTA-SA-PS2-Recompiled-*-macOS.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "GTA-SA-PS2-Recompiled-0.1.1-Windows-x64.zip",
+        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+      },
+      "linux": {
+        "name": "GTA-SA-PS2-Recompiled-0.1.1-Linux-x64.zip",
+        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+      },
+      "macos": {
+        "name": "GTA-SA-PS2-Recompiled-0.1.1-macOS.zip",
+        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+      }
+    },
+    "size_text": "9 MB",
+    "stars": 156
   },
   {
     "id": "medievil-dans-revival",
@@ -391,7 +435,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 115
+    "stars": 116
   },
   {
     "id": "dq9recompiled",
@@ -429,7 +473,7 @@
       }
     },
     "size_text": "129 MB",
-    "stars": 63
+    "stars": 64
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -499,7 +543,7 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 22
+    "stars": 23
   },
   {
     "id": "ducktales-recompiled",
