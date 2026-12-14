@@ -35,7 +35,7 @@
       }
     },
     "size_text": "79 MB",
-    "stars": 962
+    "stars": 968
   },
   {
     "id": "kartpad",
@@ -52,8 +52,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.8.13",
-    "released": "2026-11-28",
+    "tag": "v0.8.14",
+    "released": "2026-12-13",
     "systems": [
       "windows"
     ],
@@ -62,12 +62,12 @@
     },
     "files": {
       "windows": {
-        "name": "KartPad-v0.8.13-notices.zip",
-        "sha256": "b113d8299b09f46c2c0acff6ab5674c61562aa20305686d24ba2393c62d5c06b"
+        "name": "KartPad-v0.8.14-notices.zip",
+        "sha256": "d94a82c7d2a78122972266cf76324260deed362e41d994a8eee2096c6f2482b3"
       }
     },
     "size_text": "1 MB",
-    "stars": 784
+    "stars": 785
   },
   {
     "id": "xcx-recomp",
@@ -105,6 +105,44 @@
       }
     },
     "size_text": "141 MB",
+    "stars": 454
+  },
+  {
+    "id": "gtav-recomp",
+    "title": "gtav-recomp",
+    "name": "gtav recomp",
+    "repo": "andrewnakas/gtav-recomp",
+    "about": "GTA V (Xbox 360, TU27) static recompilation with ReXGlue",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.5.0",
+    "released": "2026-11-28",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "gtav-recomp-windows-x64.zip",
+      "linux": "gtav-recomp-linux-x64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "gtav-recomp-windows-x64.zip",
+        "sha256": "fa01ec56916615bfc1ce860fd344928592c47a95cea5e4bad1cb9ff2d8d4613b"
+      },
+      "linux": {
+        "name": "gtav-recomp-linux-x64.tar.gz",
+        "sha256": "ee5c82779917a92f069dadfbdc888f7466170f978b3c853f19ec4218c77d9ed4"
+      }
+    },
+    "size_text": "150 MB",
     "stars": 447
   },
   {
@@ -137,7 +175,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 389
+    "stars": 392
   },
   {
     "id": "switchwakerhd",
@@ -181,7 +219,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 340
+    "stars": 341
   },
   {
     "id": "bo2-mac",
@@ -198,7 +236,7 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.4.1",
+    "tag": "v0.4.2",
     "released": "2026-12-12",
     "systems": [
       "macos"
@@ -209,7 +247,7 @@
     "files": {
       "macos": {
         "name": "bo2-mac.zip",
-        "sha256": "32500265ea45ca6db54d66cef21f4adeb0428ca35a87a311e4c1642f230daa41"
+        "sha256": "6ece2f8fd691c67a62ac281b7ed4a61c93814c9668c35178ad762478c4b78786"
       }
     },
     "size_text": "99 MB",
@@ -257,7 +295,51 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 289
+    "stars": 290
+  },
+  {
+    "id": "gta-sa-ps2-recompiled",
+    "title": "gta-sa-ps2-recompiled",
+    "name": "gta sa ps2 recompiled",
+    "repo": "batinium/gta-sa-ps2-recompiled",
+    "about": "GTA San Andreas (PS2) statically recompiled into a native program, with mod support. Bring your own disc.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.1",
+    "released": "2026-12-11",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "GTA-SA-PS2-Recompiled-*-Windows-x64.zip",
+      "linux": "GTA-SA-PS2-Recompiled-*-Linux-x64.zip",
+      "macos": "GTA-SA-PS2-Recompiled-*-macOS.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "GTA-SA-PS2-Recompiled-0.1.1-Windows-x64.zip",
+        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+      },
+      "linux": {
+        "name": "GTA-SA-PS2-Recompiled-0.1.1-Linux-x64.zip",
+        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+      },
+      "macos": {
+        "name": "GTA-SA-PS2-Recompiled-0.1.1-macOS.zip",
+        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+      }
+    },
+    "size_text": "9 MB",
+    "stars": 266
   },
   {
     "id": "project-pyrrhus",
@@ -289,7 +371,7 @@
       }
     },
     "size_text": "158 MB",
-    "stars": 205
+    "stars": 211
   },
   {
     "id": "opentricky",
@@ -353,51 +435,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 177
-  },
-  {
-    "id": "gta-sa-ps2-recompiled",
-    "title": "gta-sa-ps2-recompiled",
-    "name": "gta sa ps2 recompiled",
-    "repo": "batinium/gta-sa-ps2-recompiled",
-    "about": "GTA San Andreas (PS2) statically recompiled into a native program, with mod support. Bring your own disc.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.1.1",
-    "released": "2026-12-11",
-    "systems": [
-      "windows",
-      "linux",
-      "macos"
-    ],
-    "assets": {
-      "windows": "GTA-SA-PS2-Recompiled-*-Windows-x64.zip",
-      "linux": "GTA-SA-PS2-Recompiled-*-Linux-x64.zip",
-      "macos": "GTA-SA-PS2-Recompiled-*-macOS.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "GTA-SA-PS2-Recompiled-0.1.1-Windows-x64.zip",
-        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
-      },
-      "linux": {
-        "name": "GTA-SA-PS2-Recompiled-0.1.1-Linux-x64.zip",
-        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
-      },
-      "macos": {
-        "name": "GTA-SA-PS2-Recompiled-0.1.1-macOS.zip",
-        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
-      }
-    },
-    "size_text": "9 MB",
-    "stars": 156
+    "stars": 179
   },
   {
     "id": "medievil-dans-revival",
@@ -435,7 +473,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 116
+    "stars": 120
   },
   {
     "id": "dq9recompiled",
@@ -473,7 +511,7 @@
       }
     },
     "size_text": "129 MB",
-    "stars": 64
+    "stars": 66
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -505,7 +543,7 @@
       }
     },
     "size_text": "12 MB",
-    "stars": 35
+    "stars": 36
   },
   {
     "id": "mkdsrust",
@@ -522,8 +560,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.5.4",
-    "released": "2026-12-10",
+    "tag": "v2.6.1",
+    "released": "2026-12-13",
     "systems": [
       "windows",
       "linux"
@@ -535,15 +573,15 @@
     "files": {
       "windows": {
         "name": "MKDSrust-windows-x64.zip",
-        "sha256": "0b25029d9749f42d6160e0f024adb4f77a397a94ed101b580f9418578ec6d1d1"
+        "sha256": "edd64976233be77995eeec17ee5a805df061b56dc4c0fac5c6af06e21672c5d6"
       },
       "linux": {
         "name": "MKDSrust-linux-x64.tar.gz",
-        "sha256": "69c2632a6c0b29581526cb3cce58d8c7c6928e7dec66fad36f09189d5eb33b7e"
+        "sha256": "5e845fe5fa89d5cdcedc99e12c7877d62e4c860c182d5336f1a098dc701ac7ac"
       }
     },
-    "size_text": "8 MB",
-    "stars": 23
+    "size_text": "9 MB",
+    "stars": 25
   },
   {
     "id": "ducktales-recompiled",
