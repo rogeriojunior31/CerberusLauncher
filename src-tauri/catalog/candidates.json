@@ -35,7 +35,7 @@
       }
     },
     "size_text": "79 MB",
-    "stars": 968
+    "stars": 969
   },
   {
     "id": "kartpad",
@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 785
+    "stars": 787
   },
   {
     "id": "xcx-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "141 MB",
-    "stars": 454
+    "stars": 457
   },
   {
     "id": "gtav-recomp",
@@ -143,7 +143,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 447
+    "stars": 456
   },
   {
     "id": "nfsu2recomp",
@@ -175,7 +175,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 392
+    "stars": 393
   },
   {
     "id": "switchwakerhd",
@@ -219,7 +219,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 341
+    "stars": 342
   },
   {
     "id": "bo2-mac",
@@ -251,51 +251,7 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 301
-  },
-  {
-    "id": "shizzox",
-    "title": "shizzox",
-    "name": "ShizzoX",
-    "repo": "NoRain211/ShizzoX",
-    "about": "Native Windows port of an Xbox game, built by static recompilation with a hand-written runtime. Requires your own copy of the game.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.8.1",
-    "released": "2026-11-28",
-    "systems": [
-      "windows",
-      "linux",
-      "macos"
-    ],
-    "assets": {
-      "windows": "DOAXBV-*.zip",
-      "linux": "DOAXBV-*-Linux.zip",
-      "macos": "DOAXBV-*-macOS.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "DOAXBV-0.8.1.zip",
-        "sha256": "a9c603b7e59113cf547f9968de6423fa31ece8f693228754618ceb3c6e03c693"
-      },
-      "linux": {
-        "name": "DOAXBV-0.8.1-Linux.zip",
-        "sha256": "7bb61539acf3931fb43cde958602eaca92dbca0ffd43277328d3fe30203fd76b"
-      },
-      "macos": {
-        "name": "DOAXBV-0.8.1-macOS.zip",
-        "sha256": "3929175ac6cf46f7f1534315e88e8ef228093cf7f3be813b7b506b70aa2e74cb"
-      }
-    },
-    "size_text": "105 MB",
-    "stars": 290
+    "stars": 304
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -339,7 +295,51 @@
       }
     },
     "size_text": "9 MB",
-    "stars": 266
+    "stars": 299
+  },
+  {
+    "id": "shizzox",
+    "title": "shizzox",
+    "name": "ShizzoX",
+    "repo": "NoRain211/ShizzoX",
+    "about": "Native Windows port of an Xbox game, built by static recompilation with a hand-written runtime. Requires your own copy of the game.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.8.1",
+    "released": "2026-11-28",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "DOAXBV-*.zip",
+      "linux": "DOAXBV-*-Linux.zip",
+      "macos": "DOAXBV-*-macOS.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "DOAXBV-0.8.1.zip",
+        "sha256": "a9c603b7e59113cf547f9968de6423fa31ece8f693228754618ceb3c6e03c693"
+      },
+      "linux": {
+        "name": "DOAXBV-0.8.1-Linux.zip",
+        "sha256": "7bb61539acf3931fb43cde958602eaca92dbca0ffd43277328d3fe30203fd76b"
+      },
+      "macos": {
+        "name": "DOAXBV-0.8.1-macOS.zip",
+        "sha256": "3929175ac6cf46f7f1534315e88e8ef228093cf7f3be813b7b506b70aa2e74cb"
+      }
+    },
+    "size_text": "105 MB",
+    "stars": 291
   },
   {
     "id": "project-pyrrhus",
@@ -356,8 +356,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.16",
-    "released": "2026-12-11",
+    "tag": "v0.1.17",
+    "released": "2026-12-15",
     "systems": [
       "windows"
     ],
@@ -366,12 +366,12 @@
     },
     "files": {
       "windows": {
-        "name": "Project-Pyrrhus-0.1.16-Windows-x64.zip",
-        "sha256": "f8bc46d5fc36af8b6aca255890c674c719757888e4ccbc39eb570f885197ccfa"
+        "name": "Project-Pyrrhus-0.1.17-Windows-x64.zip",
+        "sha256": "1acd57b9779a9284f42675d3e0a2279f9d94d138a4e6a13e8290b7e1bbb81900"
       }
     },
     "size_text": "158 MB",
-    "stars": 211
+    "stars": 210
   },
   {
     "id": "opentricky",
@@ -403,7 +403,7 @@
       }
     },
     "size_text": "70 MB",
-    "stars": 204
+    "stars": 205
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -473,7 +473,39 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 120
+    "stars": 123
+  },
+  {
+    "id": "resident-evil-4-native-port",
+    "title": "resident-evil-4-native-port",
+    "name": "Resident Evil 4 Native Port",
+    "repo": "st4rwhx/Resident-Evil-4-Native-Port",
+    "about": "Resident Evil 4 port for Android, iPhone, iPad & PC — Nightjar: native GameCube port built from the game's decompilation. No emulator, no JIT. Touch, controller, keyboard and mouse. Bring your own disc.",
+    "license": "CC0-1.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "nightly-20261204-2",
+    "released": "2026-12-04",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "Nightjar-Native-Nightly-Windows-x64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "Nightjar-Native-Nightly-Windows-x64.zip",
+        "sha256": "bd4f1b1f797c30a04fd9707df5dfb12a70fe349dfdd9af02d8142694f2d3224e"
+      }
+    },
+    "size_text": "11 MB",
+    "stars": 122
   },
   {
     "id": "dq9recompiled",
@@ -560,8 +592,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.6.1",
-    "released": "2026-12-13",
+    "tag": "v2.6.4",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux"
@@ -573,15 +605,15 @@
     "files": {
       "windows": {
         "name": "MKDSrust-windows-x64.zip",
-        "sha256": "edd64976233be77995eeec17ee5a805df061b56dc4c0fac5c6af06e21672c5d6"
+        "sha256": "8e2792178f619ff447e3a61e92c88b10a3c69e326183029a8342893f75a149c1"
       },
       "linux": {
         "name": "MKDSrust-linux-x64.tar.gz",
-        "sha256": "5e845fe5fa89d5cdcedc99e12c7877d62e4c860c182d5336f1a098dc701ac7ac"
+        "sha256": "a053e1ca7ab9f92b0032ea4d405c83f46b0051e286d674509310e33431b9ac13"
       }
     },
     "size_text": "9 MB",
-    "stars": 25
+    "stars": 24
   },
   {
     "id": "ducktales-recompiled",

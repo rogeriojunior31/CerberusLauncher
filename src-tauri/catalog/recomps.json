@@ -42,7 +42,7 @@
       }
     },
     "size_text": "28 MB",
-    "stars": 7819
+    "stars": 7818
   },
   {
     "id": "starfox64recomp",
@@ -178,7 +178,7 @@
       }
     },
     "size_text": "18 MB",
-    "stars": 2166
+    "stars": 2167
   },
   {
     "id": "goemon64recomp",
@@ -223,7 +223,7 @@
       }
     },
     "size_text": "24 MB",
-    "stars": 349
+    "stars": 348
   },
   {
     "id": "shipwright",
@@ -268,7 +268,7 @@
       }
     },
     "size_text": "70 MB",
-    "stars": 6251
+    "stars": 6254
   },
   {
     "id": "2ship2harkinian",
@@ -311,7 +311,7 @@
       }
     },
     "size_text": "43 MB",
-    "stars": 2585
+    "stars": 2589
   },
   {
     "id": "starship",
@@ -339,7 +339,7 @@
     },
     "files": {},
     "size_text": "5 MB",
-    "stars": 2167
+    "stars": 2166
   },
   {
     "id": "spaghettikart",
@@ -382,7 +382,7 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 2526
+    "stars": 2527
   },
   {
     "id": "unleashedrecomp",
@@ -411,7 +411,7 @@
     },
     "files": {},
     "size_text": "51 MB",
-    "stars": 5479
+    "stars": 5481
   },
   {
     "id": "symphonyrecomp",
@@ -456,7 +456,7 @@
       }
     },
     "size_text": "71 MB",
-    "stars": 1234,
+    "stars": 1239,
     "license": ""
   },
   {
@@ -502,7 +502,7 @@
       }
     },
     "size_text": "4 MB",
-    "stars": 1122,
+    "stars": 1125,
     "license": "BSD-3-Clause"
   },
   {
@@ -542,7 +542,7 @@
       }
     },
     "size_text": "148 MB",
-    "stars": 1101,
+    "stars": 1108,
     "license": "GPL-3.0"
   },
   {
@@ -582,7 +582,7 @@
       }
     },
     "size_text": "33 MB",
-    "stars": 1029,
+    "stars": 1031,
     "license": ""
   },
   {
@@ -616,7 +616,7 @@
       }
     },
     "size_text": "102 MB",
-    "stars": 764,
+    "stars": 766,
     "license": "MIT"
   },
   {
@@ -696,7 +696,7 @@
       }
     },
     "size_text": "20 MB",
-    "stars": 612,
+    "stars": 610,
     "license": "GPL-3.0"
   },
   {
@@ -736,7 +736,7 @@
       }
     },
     "size_text": "43 MB",
-    "stars": 643,
+    "stars": 647,
     "license": "NOASSERTION"
   },
   {
@@ -856,7 +856,7 @@
       }
     },
     "size_text": "379 MB",
-    "stars": 480,
+    "stars": 482,
     "license": "GPL-3.0"
   },
   {
@@ -936,7 +936,7 @@
       }
     },
     "size_text": "20 MB",
-    "stars": 450,
+    "stars": 451,
     "license": "MIT"
   },
   {
@@ -970,7 +970,7 @@
       }
     },
     "size_text": "40 MB",
-    "stars": 380,
+    "stars": 382,
     "license": "BSD-3-Clause"
   },
   {
@@ -1010,7 +1010,7 @@
       }
     },
     "size_text": "85 MB",
-    "stars": 404,
+    "stars": 407,
     "license": ""
   },
   {
@@ -1029,8 +1029,8 @@
     "needs": "Sua cópia de Ninja Gaiden Black (Xbox).",
     "saves": [],
     "start": "NinjaGaidenBlack.exe",
-    "tag": "v1.1.7",
-    "released": "2026-12-13",
+    "tag": "v1.1.8",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux"
@@ -1042,15 +1042,15 @@
     "files": {
       "windows": {
         "name": "NinjaGaidenBlack-windows-x64.zip",
-        "sha256": "2939414f21912c83cf2313bed66157837ce737f081c7d0392a60bbb862d4b5a9"
+        "sha256": "ab3b93e7da7df998a76e161f686b943903fb4c39d8bdd584372ba7decacbd616"
       },
       "linux": {
         "name": "NinjaGaidenBlack-x86_64.AppImage",
-        "sha256": "8f8e050673f67b7ea3e86876e239c61c4b92052805285df1ff69b8cc70516c8b"
+        "sha256": "324f6e17717f86084fd6feeac43d84ccfa261d49f71dfc6e51765b7b48b6f81a"
       }
     },
     "size_text": "21 MB",
-    "stars": 446,
+    "stars": 447,
     "license": "GPL-3.0"
   },
   {
@@ -1295,7 +1295,7 @@
       }
     },
     "size_text": "149 MB",
-    "stars": 311,
+    "stars": 312,
     "license": "NOASSERTION"
   },
   {
@@ -1341,7 +1341,7 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 290,
+    "stars": 291,
     "license": "GPL-3.0"
   },
   {
@@ -1415,7 +1415,7 @@
       }
     },
     "size_text": "55 MB",
-    "stars": 269,
+    "stars": 270,
     "license": "GPL-3.0"
   },
   {
@@ -1541,7 +1541,7 @@
       }
     },
     "size_text": "25 MB",
-    "stars": 299,
+    "stars": 302,
     "license": "GPL-3.0"
   },
   {
@@ -1587,7 +1587,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 236,
+    "stars": 237,
     "license": "GPL-3.0"
   },
   {
@@ -1695,7 +1695,7 @@
       }
     },
     "size_text": "17 MB",
-    "stars": 241,
+    "stars": 243,
     "license": "GPL-3.0"
   },
   {
@@ -1741,7 +1741,7 @@
       }
     },
     "size_text": "344 MB",
-    "stars": 355,
+    "stars": 357,
     "license": "GPL-3.0"
   },
   {
@@ -1815,7 +1815,7 @@
       }
     },
     "size_text": "40 MB",
-    "stars": 217,
+    "stars": 218,
     "license": "MIT"
   },
   {
@@ -1855,7 +1855,7 @@
       }
     },
     "size_text": "120 MB",
-    "stars": 218,
+    "stars": 219,
     "license": "BSD-3-Clause"
   },
   {
@@ -1889,7 +1889,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 200,
+    "stars": 202,
     "license": "MIT"
   },
   {
@@ -1923,7 +1923,7 @@
       }
     },
     "size_text": "353 MB",
-    "stars": 213,
+    "stars": 214,
     "license": "NOASSERTION"
   },
   {
@@ -2009,7 +2009,7 @@
       }
     },
     "size_text": "49 MB",
-    "stars": 169,
+    "stars": 173,
     "license": "GPL-2.0"
   },
   {
@@ -2089,7 +2089,7 @@
       }
     },
     "size_text": "66 MB",
-    "stars": 139,
+    "stars": 140,
     "license": "GPL-3.0"
   },
   {
@@ -2209,7 +2209,7 @@
       }
     },
     "size_text": "35 MB",
-    "stars": 131,
+    "stars": 132,
     "license": "GPL-2.0"
   },
   {
@@ -2323,7 +2323,7 @@
       }
     },
     "size_text": "48 MB",
-    "stars": 115,
+    "stars": 116,
     "license": "BSD-3-Clause"
   },
   {
@@ -2563,7 +2563,7 @@
       }
     },
     "size_text": "42 MB",
-    "stars": 84,
+    "stars": 85,
     "license": "GPL-3.0"
   },
   {
@@ -2809,7 +2809,7 @@
       }
     },
     "size_text": "27 MB",
-    "stars": 53,
+    "stars": 54,
     "license": "GPL-3.0"
   },
   {
@@ -2849,7 +2849,7 @@
       }
     },
     "size_text": "21 MB",
-    "stars": 27,
+    "stars": 28,
     "license": "GPL-3.0"
   },
   {
@@ -2902,8 +2902,8 @@
     "needs": "Sua cópia de The Legend of Zelda: Tears of the Kingdom (Nintendo Switch).",
     "saves": [],
     "kind": "installer",
-    "tag": "v0.5.2",
-    "released": "2026-12-05",
+    "tag": "v0.5.3",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux"
@@ -2914,16 +2914,16 @@
     },
     "files": {
       "windows": {
-        "name": "TotK-Setup-0.5.2-windows.zip",
-        "sha256": "efd557e3fde696798c546dd455da1042520da359659b69f683edadc4e1af5e95"
+        "name": "TotK-Setup-0.5.3-windows.zip",
+        "sha256": "2d9580b10699c7e22fa5bd65b4b1a9a4659b535ac36f519b2c95e6b786fecc3f"
       },
       "linux": {
-        "name": "TotK-Setup-0.5.2-x86_64-pgo.AppImage",
-        "sha256": "bf4eb21876a7e6c4f19f63066e0b9ae8f2491046f25434cb835599c639310461"
+        "name": "TotK-Setup-0.5.3-x86_64-pgo.AppImage",
+        "sha256": "0b192a0a014f5efea2e3770d304f0baaf15f7b5cf0c848ad8b82a5562de3628b"
       }
     },
-    "size_text": "162 MB",
-    "stars": 9120,
+    "size_text": "164 MB",
+    "stars": 9148,
     "license": "MIT"
   },
   {
@@ -2962,7 +2962,7 @@
       }
     },
     "size_text": "219 MB",
-    "stars": 2205,
+    "stars": 2221,
     "license": "MIT"
   },
   {
@@ -2996,7 +2996,7 @@
       }
     },
     "size_text": "111 MB",
-    "stars": 1263,
+    "stars": 1262,
     "license": "GPL-3.0"
   },
   {
@@ -3035,7 +3035,7 @@
       }
     },
     "size_text": "127 MB",
-    "stars": 1739,
+    "stars": 1748,
     "license": "GPL-3.0"
   },
   {
@@ -3075,7 +3075,7 @@
       }
     },
     "size_text": "164 MB",
-    "stars": 1199,
+    "stars": 1204,
     "license": "GPL-2.0"
   },
   {
@@ -3132,8 +3132,8 @@
     "adds": "",
     "needs": "Sua cópia de Pokemon Pokopia (Nintendo Switch 2).",
     "saves": [],
-    "tag": "v0.25.4",
-    "released": "2026-12-12",
+    "tag": "v0.25.5",
+    "released": "2026-12-15",
     "systems": [
       "windows",
       "linux"
@@ -3144,16 +3144,16 @@
     },
     "files": {
       "windows": {
-        "name": "Recompia-0.25.4-windows-x64.zip",
-        "sha256": "06dd8ba0b5998ebda4f40736f4e29d7032d97bd1d649210eefeaacd389a66922"
+        "name": "Recompia-0.25.5-windows-x64.zip",
+        "sha256": "569cb2a961ce74a49c21f1fe5053ceb0ee1a8b62c9cd6facc4116774a09e9387"
       },
       "linux": {
-        "name": "Recompia-0.25.4-linux-x86_64.tar.gz",
-        "sha256": "4d23719eb3d02541a09cbd9ccb49f90ef9ad2b93353c3304ec029b7a780ee283"
+        "name": "Recompia-0.25.5-linux-x86_64.tar.gz",
+        "sha256": "59eafebb1284d037c497b90f257e3dcff330df5b49398462a4c6bbe8230d9aa9"
       }
     },
     "size_text": "197 MB",
-    "stars": 1296,
+    "stars": 1309,
     "license": "GPL-3.0"
   },
   {
@@ -3227,7 +3227,7 @@
       }
     },
     "size_text": "146 MB",
-    "stars": 534,
+    "stars": 537,
     "license": "Apache-2.0"
   },
   {
@@ -3245,8 +3245,8 @@
     "adds": "",
     "needs": "Sua cópia de Super Mario Odyssey (Nintendo Switch).",
     "saves": [],
-    "tag": "v1.4.5",
-    "released": "2026-12-13",
+    "tag": "v1.4.7",
+    "released": "2026-12-15",
     "systems": [
       "windows",
       "linux"
@@ -3257,16 +3257,16 @@
     },
     "files": {
       "windows": {
-        "name": "Super.Odyssey.PC.Recomp-1.4.5-windows.zip",
-        "sha256": "4577e114860aafea7bbfbf623a4378f68f408a7590d2665aeb89ff03910d3657"
+        "name": "Super.Odyssey.PC.Recomp-1.4.7-windows.zip",
+        "sha256": "cd2809eed775a0ac220cf8dc8e1b01b685b002545f79cf90b8c11cff741bd643"
       },
       "linux": {
-        "name": "Super.Odyssey.PC.Recomp-1.4.5-linux-x86_64.AppImage",
-        "sha256": "62fd58be9c032386115ad138000590a96eb5e6f6e63772de58f4254e16cf19d3"
+        "name": "Super.Odyssey.PC.Recomp-1.4.7-linux-x86_64.AppImage",
+        "sha256": "b86950ee7ffc8c856aec13e4f8edf4fe750dfa330aca40343b76ca2163bdfd6d"
       }
     },
     "size_text": "222 MB",
-    "stars": 902,
+    "stars": 915,
     "license": "NOASSERTION"
   },
   {
@@ -3365,15 +3365,15 @@
     "files": {
       "windows": {
         "name": "Infamous2-engine-win-x64.zip",
-        "sha256": "ec04e50ff6dc91a67e65c6a96152c14906c1bba095287c88ef926e03b41ceb52"
+        "sha256": "458d3ae65af1f677e77160dce1dbb9685db2ea4ecb1e261d87bbe49994fe9b01"
       },
       "linux": {
         "name": "inFAMOUS2-port-v0.6.4-Linux-x64.zip",
-        "sha256": "4b087e5ab9c5a770145cd10e30632908a831d1a825396c45588c351298e3b961"
+        "sha256": "94aa5f4f5c0e31b30da1af777d97bd08d8a182e6e286303a73a9f0299ca5653b"
       }
     },
     "size_text": "67 MB",
-    "stars": 400,
+    "stars": 404,
     "license": "MIT"
   },
   {
@@ -3440,7 +3440,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 244,
+    "stars": 246,
     "license": "NOASSERTION"
   },
   {
@@ -3458,8 +3458,8 @@
     "adds": "",
     "needs": "Sua cópia de Pokemon Red (Game Boy).",
     "saves": [],
-    "tag": "v0.4.12",
-    "released": "2026-12-13",
+    "tag": "v0.4.13",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux",
@@ -3472,20 +3472,20 @@
     },
     "files": {
       "windows": {
-        "name": "gen1recomp-0.4.12-windows.zip",
-        "sha256": "d24b4d7d224945bba395da56834e9a51a8651118cc63f9ba12fef02151544a61"
+        "name": "gen1recomp-0.4.13-windows.zip",
+        "sha256": "bdb3a6160069b6bd40529769a057fffdcc329cbbac74b27f296c399066fa3c4d"
       },
       "linux": {
-        "name": "gen1recomp-0.4.12-linux-x86_64.AppImage",
-        "sha256": "a6da2263bb100c8a677a13e414340c4d3783aecc287d6737775f7e4c39f92aa7"
+        "name": "gen1recomp-0.4.13-linux-x86_64.AppImage",
+        "sha256": "dd760695e53145a2640136a3240d8ec83e23c43004818c8159c75c4472747498"
       },
       "macos": {
-        "name": "gen1recomp-0.4.12-macos.zip",
-        "sha256": "fedfc8df543bd5c8b64ec97418ad5fd3768ec8a613b03ce1564c0f02de982533"
+        "name": "gen1recomp-0.4.13-macos.zip",
+        "sha256": "249f8a45d1f441c1fd306dd07cce42c7c6c217c7a48a2eaa259556f39e3a52b6"
       }
     },
     "size_text": "38 MB",
-    "stars": 4270,
+    "stars": 4279,
     "license": "NOASSERTION"
   },
   {
@@ -3602,7 +3602,7 @@
       }
     },
     "size_text": "81 MB",
-    "stars": 860,
+    "stars": 865,
     "license": "GPL-3.0"
   },
   {
@@ -3647,7 +3647,7 @@
       }
     },
     "size_text": "73 MB",
-    "stars": 491,
+    "stars": 493,
     "license": "NOASSERTION"
   },
   {
@@ -3686,7 +3686,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 486,
+    "stars": 487,
     "license": "GPL-3.0"
   },
   {
@@ -3719,7 +3719,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 354,
+    "stars": 355,
     "license": "MIT"
   },
   {
@@ -3758,7 +3758,7 @@
       }
     },
     "size_text": "135 MB",
-    "stars": 418,
+    "stars": 423,
     "license": "GPL-3.0"
   },
   {
@@ -3797,7 +3797,7 @@
       }
     },
     "size_text": "19 MB",
-    "stars": 273,
+    "stars": 275,
     "license": "MIT"
   },
   {
@@ -3830,7 +3830,7 @@
       }
     },
     "size_text": "60 MB",
-    "stars": 202,
+    "stars": 203,
     "license": "MIT"
   },
   {
@@ -3914,7 +3914,7 @@
       }
     },
     "size_text": "52 MB",
-    "stars": 156,
+    "stars": 157,
     "license": "GPL-3.0"
   },
   {
@@ -3986,7 +3986,7 @@
       }
     },
     "size_text": "7 MB",
-    "stars": 118,
+    "stars": 119,
     "license": "GPL-3.0"
   },
   {
@@ -4031,7 +4031,7 @@
       }
     },
     "size_text": "51 MB",
-    "stars": 92,
+    "stars": 93,
     "license": "NOASSERTION"
   },
   {
@@ -4103,7 +4103,7 @@
       }
     },
     "size_text": "26 MB",
-    "stars": 63,
+    "stars": 64,
     "license": "GPL-2.0"
   },
   {
@@ -4392,7 +4392,7 @@
       }
     },
     "size_text": "171 MB",
-    "stars": 589
+    "stars": 591
   },
   {
     "id": "yfm-redecomp",
@@ -4430,7 +4430,7 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 362
+    "stars": 364
   },
   {
     "id": "khdays-port",
@@ -4463,7 +4463,7 @@
       }
     },
     "size_text": "31 MB",
-    "stars": 263
+    "stars": 264
   },
   {
     "id": "rayman3-hd-recompiled",
@@ -4480,22 +4480,28 @@
     "adds": "",
     "needs": "Sua cópia de Rayman 3 HD (Xbox 360).",
     "saves": [],
-    "tag": "v1.6.0",
-    "released": "2026-12-12",
+    "tag": "v1.7.0",
+    "released": "2026-12-15",
     "systems": [
-      "windows"
+      "windows",
+      "linux"
     ],
     "assets": {
-      "windows": "Rayman3HDRecompiled-*-windows-x64-portable.zip"
+      "windows": "Rayman3HDRecompiled-*-windows-x64-portable.zip",
+      "linux": "Rayman3HDRecompiled-*-linux-x86_64.tar.gz"
     },
     "files": {
       "windows": {
-        "name": "Rayman3HDRecompiled-1.6.0-windows-x64-portable.zip",
-        "sha256": "b92360550f7d58995cf1fdca368101ad7bc92382de19b5e198caba9be8470389"
+        "name": "Rayman3HDRecompiled-1.7.0-windows-x64-portable.zip",
+        "sha256": "8378d20f312cc2d9db7d937eedad0cb92f7b1b22321ed54a92156cb299b1257b"
+      },
+      "linux": {
+        "name": "Rayman3HDRecompiled-1.7.0-linux-x86_64.tar.gz",
+        "sha256": "64cac3bfd0322dba65bb16ef508b64fbdaa6969bad4081665b47ec441a29c302"
       }
     },
     "size_text": "44 MB",
-    "stars": 123
+    "stars": 124
   },
   {
     "id": "mhgurecomp",
@@ -4512,8 +4518,8 @@
     "adds": "",
     "needs": "Sua cópia de Monster Hunter Generations Ultimate (Nintendo Switch), versão 1.4.0, já extraída nas pastas exefs e romfs.",
     "saves": [],
-    "tag": "0.22.2",
-    "released": "2026-12-11",
+    "tag": "0.22.4",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux"
@@ -4524,16 +4530,16 @@
     },
     "files": {
       "windows": {
-        "name": "Windows-MHGURecomp.0.22.2.zip",
-        "sha256": "1d9095df82c7ad5bd00d6e90433a5677248a0989f1d0c6ce48e07cebf34e237a"
+        "name": "Windows-MHGURecomp.0.22.4.zip",
+        "sha256": "dbb41e5839a7fe7c5675fc661c79fe0f4f0efc095cbd2f1faa768c45eb99fab7"
       },
       "linux": {
-        "name": "Linux-MHGURecomp.0.22.2.tar.gz",
-        "sha256": "e4130311d015e1d60791e81d67f6f71046de36af9ff5022e8561002e57741c1b"
+        "name": "Linux-MHGURecomp.0.22.4.tar.gz",
+        "sha256": "82354299ec9558bc3e2a01f28a8917ae2e24484cb6daaad2896e4a4fbdb880ce"
       }
     },
     "size_text": "48 MB",
-    "stars": 920,
+    "stars": 934,
     "handoff": {
       "kind": "folder",
       "folder": "data"
@@ -4582,7 +4588,7 @@
       }
     },
     "size_text": "116 MB",
-    "stars": 151
+    "stars": 152
   },
   {
     "id": "bluewake",
@@ -4623,7 +4629,7 @@
       }
     },
     "size_text": "223 MB",
-    "stars": 729,
+    "stars": 732,
     "license": "GPL-3.0"
   },
   {
@@ -4665,7 +4671,7 @@
       }
     },
     "size_text": "159 MB",
-    "stars": 691,
+    "stars": 703,
     "license": "GPL-3.0"
   },
   {
@@ -4708,7 +4714,7 @@
       }
     },
     "size_text": "183 MB",
-    "stars": 454,
+    "stars": 456,
     "license": "MIT"
   },
   {
@@ -4748,7 +4754,7 @@
       }
     },
     "size_text": "51 MB",
-    "stars": 387,
+    "stars": 391,
     "license": "GPL-3.0"
   },
   {
@@ -4791,7 +4797,7 @@
       }
     },
     "size_text": "19 MB",
-    "stars": 164,
+    "stars": 167,
     "license": "NOASSERTION"
   },
   {
@@ -4898,8 +4904,8 @@
       "{install}/tm2pc.ini"
     ],
     "start": "OpenTM2.exe",
-    "tag": "v1.1.21",
-    "released": "2026-12-13",
+    "tag": "v1.1.22",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux"
@@ -4910,12 +4916,12 @@
     },
     "files": {
       "windows": {
-        "name": "OpenTM2-v1.1.21-Windows-x64.zip",
-        "sha256": "6fa69117dd1b2e180d287399536904a1170e49616212ddaa6e4f3311a448fa26"
+        "name": "OpenTM2-v1.1.22-Windows-x64.zip",
+        "sha256": "d2741bef9404f383208b2fe3552f96c720f13584e83252ce4082f1b4a00023cf"
       },
       "linux": {
         "name": "OpenTM2-Linux-x86_64.AppImage",
-        "sha256": "417fc2776053bbb54d47d0873da340041c87e7bdd0d7985dcf65f7df203fc2ef"
+        "sha256": "6447462e2f2e7181e1f65dbd31513836d8c724d779663789362b36801afb2084"
       }
     },
     "size_text": "19 MB",
@@ -4968,7 +4974,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 123,
+    "stars": 126,
     "license": "GPL-3.0"
   },
   {
@@ -4989,8 +4995,8 @@
       "{install}/game/save"
     ],
     "start": "game/smrpg-recomp.exe",
-    "tag": "0.64.1-beta",
-    "released": "2026-12-09",
+    "tag": "0.68.0-beta",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux"
@@ -5001,16 +5007,16 @@
     },
     "files": {
       "windows": {
-        "name": "SMRPG-Recomp-0.64.1-beta-Windows-x64.zip",
-        "sha256": "01cf6092d2646e6bacd83dff73a1c07ebacf1acd499aab566a3a5244cc41621c"
+        "name": "SMRPG-Recomp-0.68.0-beta-Windows-x64.zip",
+        "sha256": "54665198324c1b48dad90b5a155b51e75c2390418bfb4f8be2bf58f271269157"
       },
       "linux": {
-        "name": "SMRPG-Recomp-0.64.1-beta-Linux-x64.AppImage",
-        "sha256": "45cebc6e6ee3fcd19dd5525ec9e42899f9ef97480d955f294ece53c36c79f76f"
+        "name": "SMRPG-Recomp-0.68.0-beta-Linux-x64.AppImage",
+        "sha256": "8c9b75d7b01109128444b95d506b7bfacf6a727e9b58aa89d2c88f0926c28790"
       }
     },
     "size_text": "170 MB",
-    "stars": 117,
+    "stars": 124,
     "license": "MIT"
   },
   {
@@ -5052,7 +5058,7 @@
       }
     },
     "size_text": "10 MB",
-    "stars": 54,
+    "stars": 56,
     "license": "MIT"
   },
   {
@@ -5073,8 +5079,8 @@
       "{appdata}/xenogears"
     ],
     "start": "xenogears.exe",
-    "tag": "v2026.12.11.0",
-    "released": "2026-12-11",
+    "tag": "v2026.12.14.0",
+    "released": "2026-12-14",
     "systems": [
       "windows",
       "linux"
@@ -5085,16 +5091,16 @@
     },
     "files": {
       "windows": {
-        "name": "xenogears-pc-2026.12.11.0-windows-x64.zip",
-        "sha256": "f2874d42829503c28d02ed14e77fe2d0774d2be26109f18df52ffb6eebbfaf85"
+        "name": "xenogears-pc-2026.12.14.0-windows-x64.zip",
+        "sha256": "a622e6c656b53d4122949cfb81d116eb7c35551862b84d7bf83b9b8932d2f174"
       },
       "linux": {
-        "name": "xenogears-pc-2026.12.11.0-linux-x86_64.tar.gz",
-        "sha256": "40e72c8e5ec93cbd619bc67f200589e1b1c055e87d3ce317189a96ca963a2f59"
+        "name": "xenogears-pc-2026.12.14.0-linux-x86_64.tar.gz",
+        "sha256": "38f067ecfe71085481af373f4f5cc8cf8e35ba0df79f7b8bd4f54f03f810ac92"
       }
     },
     "size_text": "28 MB",
-    "stars": 33,
+    "stars": 35,
     "license": "GPL-3.0"
   }
 ]
