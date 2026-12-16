@@ -35,7 +35,7 @@
       }
     },
     "size_text": "79 MB",
-    "stars": 969
+    "stars": 975
   },
   {
     "id": "kartpad",
@@ -67,45 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 787
-  },
-  {
-    "id": "xcx-recomp",
-    "title": "xcx-recomp",
-    "name": "xcx recomp",
-    "repo": "jmars125/xcx-recomp",
-    "about": "Static recompilation of Xenoblade Chronicles X : Definitive Edition to native Windows x86-64, with a Vulkan renderer. Game files not included.",
-    "license": "MIT",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.1.23",
-    "released": "2026-12-03",
-    "systems": [
-      "windows",
-      "linux"
-    ],
-    "assets": {
-      "windows": "XCX-Setup-*-windows.zip",
-      "linux": "XCX-Setup-*-linux.AppImage"
-    },
-    "files": {
-      "windows": {
-        "name": "XCX-Setup-0.1.23-windows.zip",
-        "sha256": "35a8ef6b6dae9f3138a258fa14b5ae8dfa38edbae3c933945482922779a1f272"
-      },
-      "linux": {
-        "name": "XCX-Setup-0.1.23-linux.AppImage",
-        "sha256": "001109a5836855b8f56db7c2b73b5fea51ed3d6d09c05c0840d31392445e9b1b"
-      }
-    },
-    "size_text": "141 MB",
-    "stars": 457
+    "stars": 788
   },
   {
     "id": "gtav-recomp",
@@ -143,7 +105,45 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 456
+    "stars": 461
+  },
+  {
+    "id": "xcx-recomp",
+    "title": "xcx-recomp",
+    "name": "xcx recomp",
+    "repo": "jmars125/xcx-recomp",
+    "about": "Static recompilation of Xenoblade Chronicles X : Definitive Edition to native Windows x86-64, with a Vulkan renderer. Game files not included.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.23",
+    "released": "2026-12-03",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "XCX-Setup-*-windows.zip",
+      "linux": "XCX-Setup-*-linux.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "XCX-Setup-0.1.23-windows.zip",
+        "sha256": "35a8ef6b6dae9f3138a258fa14b5ae8dfa38edbae3c933945482922779a1f272"
+      },
+      "linux": {
+        "name": "XCX-Setup-0.1.23-linux.AppImage",
+        "sha256": "001109a5836855b8f56db7c2b73b5fea51ed3d6d09c05c0840d31392445e9b1b"
+      }
+    },
+    "size_text": "141 MB",
+    "stars": 460
   },
   {
     "id": "nfsu2recomp",
@@ -175,7 +175,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 393
+    "stars": 395
   },
   {
     "id": "switchwakerhd",
@@ -219,39 +219,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 342
-  },
-  {
-    "id": "bo2-mac",
-    "title": "bo2-mac",
-    "name": "bo2 mac",
-    "repo": "adrbn/bo2-mac",
-    "about": "Call of Duty: Black Ops II statically recompiled from 32-bit x86 Windows to native ARM64 macOS: Remill → LLVM IR, a hand-written Win32 runtime, Direct3D 11 drawn by Metal. No Wine, no game files.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.4.2",
-    "released": "2026-12-12",
-    "systems": [
-      "macos"
-    ],
-    "assets": {
-      "macos": "bo2-mac.zip"
-    },
-    "files": {
-      "macos": {
-        "name": "bo2-mac.zip",
-        "sha256": "6ece2f8fd691c67a62ac281b7ed4a61c93814c9668c35178ad762478c4b78786"
-      }
-    },
-    "size_text": "99 MB",
-    "stars": 304
+    "stars": 344
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -295,7 +263,39 @@
       }
     },
     "size_text": "9 MB",
-    "stars": 299
+    "stars": 342
+  },
+  {
+    "id": "bo2-mac",
+    "title": "bo2-mac",
+    "name": "bo2 mac",
+    "repo": "adrbn/bo2-mac",
+    "about": "Call of Duty: Black Ops II statically recompiled from 32-bit x86 Windows to native ARM64 macOS: Remill → LLVM IR, a hand-written Win32 runtime, Direct3D 11 drawn by Metal. No Wine, no game files.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.4.2",
+    "released": "2026-12-12",
+    "systems": [
+      "macos"
+    ],
+    "assets": {
+      "macos": "bo2-mac.zip"
+    },
+    "files": {
+      "macos": {
+        "name": "bo2-mac.zip",
+        "sha256": "6ece2f8fd691c67a62ac281b7ed4a61c93814c9668c35178ad762478c4b78786"
+      }
+    },
+    "size_text": "99 MB",
+    "stars": 303
   },
   {
     "id": "shizzox",
@@ -339,7 +339,7 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 291
+    "stars": 292
   },
   {
     "id": "project-pyrrhus",
@@ -371,14 +371,14 @@
       }
     },
     "size_text": "158 MB",
-    "stars": 210
+    "stars": 211
   },
   {
-    "id": "opentricky",
-    "title": "opentricky",
-    "name": "OpenTricky",
-    "repo": "GiZcesi/OpenTricky",
-    "about": "OpenTricky is an unofficial PC port of SSX Tricky, made by static recompilation. Bring your own disc.",
+    "id": "longshot-oberon",
+    "title": "longshot-oberon",
+    "name": "longshot oberon",
+    "repo": "rimidalv333/longshot-oberon",
+    "about": "Port of Longshot targeting 0400486024****** rev 1.1.1 NS2 for Oberon APU optimized for RDNA2-class GPU (compute shaders) and a stable 30 (up to 60 with framegen) on PS5. Build on Linux/Windows(WSL) - No copyrighted files included ",
     "license": "GPL-3.0",
     "game": "",
     "console": "",
@@ -388,21 +388,21 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.6",
-    "released": "2026-11-13",
+    "tag": "v3.3.0-bugfix",
+    "released": "2026-12-14",
     "systems": [
       "windows"
     ],
     "assets": {
-      "windows": "OpenTricky-*-win64.zip"
+      "windows": "longshot-oberon-*.zip"
     },
     "files": {
       "windows": {
-        "name": "OpenTricky-0.1.6-win64.zip",
-        "sha256": "4aa84e7a99d593c2c1db97e6b3126ba43e5b6d2dc11e5dc9188a4851e6917d9d"
+        "name": "longshot-oberon-3.3.0-bugfix.zip",
+        "sha256": "0f5d981b514f40dbbb11f914deb9e8e871fe14bb1c28ff0887d22751365ea69e"
       }
     },
-    "size_text": "70 MB",
+    "size_text": "434 MB",
     "stars": 205
   },
   {
@@ -435,7 +435,39 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 179
+    "stars": 180
+  },
+  {
+    "id": "resident-evil-4-native-port",
+    "title": "resident-evil-4-native-port",
+    "name": "Resident Evil 4 Native Port",
+    "repo": "st4rwhx/Resident-Evil-4-Native-Port",
+    "about": "Resident Evil 4 port for Android, iPhone, iPad & PC — Nightjar: native GameCube port built from the game's decompilation. No emulator, no JIT. Touch, controller, keyboard and mouse. Bring your own disc.",
+    "license": "CC0-1.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "nightly-20261204-2",
+    "released": "2026-12-04",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "Nightjar-Native-Nightly-Windows-x64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "Nightjar-Native-Nightly-Windows-x64.zip",
+        "sha256": "bd4f1b1f797c30a04fd9707df5dfb12a70fe349dfdd9af02d8142694f2d3224e"
+      }
+    },
+    "size_text": "11 MB",
+    "stars": 123
   },
   {
     "id": "medievil-dans-revival",
@@ -476,38 +508,6 @@
     "stars": 123
   },
   {
-    "id": "resident-evil-4-native-port",
-    "title": "resident-evil-4-native-port",
-    "name": "Resident Evil 4 Native Port",
-    "repo": "st4rwhx/Resident-Evil-4-Native-Port",
-    "about": "Resident Evil 4 port for Android, iPhone, iPad & PC — Nightjar: native GameCube port built from the game's decompilation. No emulator, no JIT. Touch, controller, keyboard and mouse. Bring your own disc.",
-    "license": "CC0-1.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "nightly-20261204-2",
-    "released": "2026-12-04",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "Nightjar-Native-Nightly-Windows-x64.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "Nightjar-Native-Nightly-Windows-x64.zip",
-        "sha256": "bd4f1b1f797c30a04fd9707df5dfb12a70fe349dfdd9af02d8142694f2d3224e"
-      }
-    },
-    "size_text": "11 MB",
-    "stars": 122
-  },
-  {
     "id": "dq9recompiled",
     "title": "dq9recompiled",
     "name": "DQ9Recompiled",
@@ -543,7 +543,7 @@
       }
     },
     "size_text": "129 MB",
-    "stars": 66
+    "stars": 67
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -576,6 +576,38 @@
     },
     "size_text": "12 MB",
     "stars": 36
+  },
+  {
+    "id": "sonic-advance-2-redux",
+    "title": "sonic-advance-2-redux",
+    "name": "Sonic Advance 2 Redux",
+    "repo": "KillerBunny12/Sonic-Advance-2-Redux",
+    "about": "A native Windows PC port of Sonic Advance 2",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "1.0.2",
+    "released": "2026-12-16",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "Redux.Launcher.exe"
+    },
+    "files": {
+      "windows": {
+        "name": "Redux.Launcher.exe",
+        "sha256": "d270697066a252b690c2abeaf9ad4b7ac0c0e40530526e21a2bef1f86922a033"
+      }
+    },
+    "size_text": "30 MB",
+    "stars": 29
   },
   {
     "id": "mkdsrust",
@@ -646,5 +678,43 @@
     },
     "size_text": "2 MB",
     "stars": 21
+  },
+  {
+    "id": "shinobido-wotn-recomp",
+    "title": "shinobido-wotn-recomp",
+    "name": "Shinobido WOTN Recomp",
+    "repo": "TheBozos/Shinobido_WOTN_Recomp",
+    "about": "Native PC port of Shinobido: Way of the Ninja (PS2, SCES-53931): static recompilation on BozoEngine",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.1.9",
+    "released": "2026-12-16",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "Shinobido_WOTN_Recomp-*-bozo.zip",
+      "linux": "Shinobido_WOTN_Recomp-*-linux.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "Shinobido_WOTN_Recomp-0.1.9-bozo.zip",
+        "sha256": "e8484c33ca301a96071f59d8a52e8c6aa3edf0bab1bda37fb2ce24cdd7240484"
+      },
+      "linux": {
+        "name": "Shinobido_WOTN_Recomp-0.1.9-linux.tar.gz",
+        "sha256": "1409e8a6d06f23811dac8ad3b3be72fd3e7f13a18cf9c6a577bfe330f7066650"
+      }
+    },
+    "size_text": "144 MB",
+    "stars": 20
   }
 ]
