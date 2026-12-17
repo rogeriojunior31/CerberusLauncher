@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 788
+    "stars": 790
   },
   {
     "id": "gtav-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 461
+    "stars": 464
   },
   {
     "id": "xcx-recomp",
@@ -122,8 +122,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.23",
-    "released": "2026-12-03",
+    "tag": "v0.2.0",
+    "released": "2026-12-17",
     "systems": [
       "windows",
       "linux"
@@ -134,16 +134,16 @@
     },
     "files": {
       "windows": {
-        "name": "XCX-Setup-0.1.23-windows.zip",
-        "sha256": "35a8ef6b6dae9f3138a258fa14b5ae8dfa38edbae3c933945482922779a1f272"
+        "name": "XCX-Setup-0.2.0-windows.zip",
+        "sha256": "6490d3cfed30b5d65ac07bd19f7598ed4fc0d669765853a4569f30fe962da32e"
       },
       "linux": {
-        "name": "XCX-Setup-0.1.23-linux.AppImage",
-        "sha256": "001109a5836855b8f56db7c2b73b5fea51ed3d6d09c05c0840d31392445e9b1b"
+        "name": "XCX-Setup-0.2.0-linux.AppImage",
+        "sha256": "bb5846d2f3faf9ba8d6659bd0716984ec50ec4b149ee50313b22c58ff1befeb0"
       }
     },
-    "size_text": "141 MB",
-    "stars": 460
+    "size_text": "144 MB",
+    "stars": 464
   },
   {
     "id": "nfsu2recomp",
@@ -176,50 +176,6 @@
     },
     "size_text": "95 MB",
     "stars": 395
-  },
-  {
-    "id": "switchwakerhd",
-    "title": "switchwakerhd",
-    "name": "SwitchWakerHD",
-    "repo": "centollOS/SwitchWakerHD",
-    "about": "Wind Waker HD (Wii U) static recompilation for Nintendo Switch, deko3d renderer. Requires your own game dump.",
-    "license": "MPL-2.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v1.3.0",
-    "released": "2026-11-12",
-    "systems": [
-      "windows",
-      "linux",
-      "macos"
-    ],
-    "assets": {
-      "windows": "pgo-profile-EU.zip",
-      "linux": "SwitchWakerHD-Installer-linux-x64.tar.gz",
-      "macos": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "pgo-profile-EU.zip",
-        "sha256": "d40070c52e5c3cb6a80304967942a2d57c1c21563ebd82ff679ec72f53f0b62f"
-      },
-      "linux": {
-        "name": "SwitchWakerHD-Installer-linux-x64.tar.gz",
-        "sha256": "23543cc6fcccbbf0ee9b0c1ea9ced76cae3896aefdc642521ce43ecea5149969"
-      },
-      "macos": {
-        "name": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip",
-        "sha256": "8dfe644f7edfe0b097e182302542077ab00e9592d5f3fbb98d4de9210d4c2433"
-      }
-    },
-    "size_text": "2 MB",
-    "stars": 344
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -263,7 +219,51 @@
       }
     },
     "size_text": "9 MB",
-    "stars": 342
+    "stars": 350
+  },
+  {
+    "id": "switchwakerhd",
+    "title": "switchwakerhd",
+    "name": "SwitchWakerHD",
+    "repo": "centollOS/SwitchWakerHD",
+    "about": "Wind Waker HD (Wii U) static recompilation for Nintendo Switch, deko3d renderer. Requires your own game dump.",
+    "license": "MPL-2.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.3.0",
+    "released": "2026-11-12",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "pgo-profile-EU.zip",
+      "linux": "SwitchWakerHD-Installer-linux-x64.tar.gz",
+      "macos": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "pgo-profile-EU.zip",
+        "sha256": "d40070c52e5c3cb6a80304967942a2d57c1c21563ebd82ff679ec72f53f0b62f"
+      },
+      "linux": {
+        "name": "SwitchWakerHD-Installer-linux-x64.tar.gz",
+        "sha256": "23543cc6fcccbbf0ee9b0c1ea9ced76cae3896aefdc642521ce43ecea5149969"
+      },
+      "macos": {
+        "name": "SwitchWakerHD-Installer-macOS-AppleSilicon.zip",
+        "sha256": "8dfe644f7edfe0b097e182302542077ab00e9592d5f3fbb98d4de9210d4c2433"
+      }
+    },
+    "size_text": "2 MB",
+    "stars": 345
   },
   {
     "id": "bo2-mac",
@@ -295,7 +295,7 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 303
+    "stars": 306
   },
   {
     "id": "shizzox",
@@ -371,39 +371,7 @@
       }
     },
     "size_text": "158 MB",
-    "stars": 211
-  },
-  {
-    "id": "longshot-oberon",
-    "title": "longshot-oberon",
-    "name": "longshot oberon",
-    "repo": "rimidalv333/longshot-oberon",
-    "about": "Port of Longshot targeting 0400486024****** rev 1.1.1 NS2 for Oberon APU optimized for RDNA2-class GPU (compute shaders) and a stable 30 (up to 60 with framegen) on PS5. Build on Linux/Windows(WSL) - No copyrighted files included ",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v3.3.0-bugfix",
-    "released": "2026-12-14",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "longshot-oberon-*.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "longshot-oberon-3.3.0-bugfix.zip",
-        "sha256": "0f5d981b514f40dbbb11f914deb9e8e871fe14bb1c28ff0887d22751365ea69e"
-      }
-    },
-    "size_text": "434 MB",
-    "stars": 205
+    "stars": 213
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -438,6 +406,44 @@
     "stars": 180
   },
   {
+    "id": "medievil-dans-revival",
+    "title": "medievil-dans-revival",
+    "name": "medievil dans revival",
+    "repo": "BevelTipDrip/medievil-dans-revival",
+    "about": "This is a port for the 2019 MediEvil PS4 Remake for the PC & Steamdeck ( Linux / Windows ). The goal of this project is to optimize performance to the highest degree possible. The project can currently exceed 60 FPS on steam deck, and hold 60 in the heaviest areas. DLSS, custom Glyphs, Mouse input, HDR, native PC menus, and more.",
+    "license": "GPL-2.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2.5.3",
+    "released": "2026-12-17",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "MediEvil-Windows-x64.zip",
+      "linux": "MediEvil-Linux-x64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "MediEvil-Windows-x64.zip",
+        "sha256": "e7e5d818b4707fd83775c77e4b72e281d747931d5716ed82e1014752d8188caf"
+      },
+      "linux": {
+        "name": "MediEvil-Linux-x64.AppImage",
+        "sha256": "cf95b7ccfbc17c8a256a627b60f08a5e13217da12b92f80aec5a51c8e4c8f63b"
+      }
+    },
+    "size_text": "77 MB",
+    "stars": 126
+  },
+  {
     "id": "resident-evil-4-native-port",
     "title": "resident-evil-4-native-port",
     "name": "Resident Evil 4 Native Port",
@@ -467,45 +473,7 @@
       }
     },
     "size_text": "11 MB",
-    "stars": 123
-  },
-  {
-    "id": "medievil-dans-revival",
-    "title": "medievil-dans-revival",
-    "name": "medievil dans revival",
-    "repo": "BevelTipDrip/medievil-dans-revival",
-    "about": "This is a port for the 2019 MediEvil PS4 Remake for the PC & Steamdeck ( Linux / Windows ). The goal of this project is to optimize performance to the highest degree possible. The project can currently exceed 60 FPS on steam deck, and hold 60 in the heaviest areas. DLSS, custom Glyphs, Mouse input, HDR, native PC menus, and more.",
-    "license": "GPL-2.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v2.5.1",
-    "released": "2026-11-25",
-    "systems": [
-      "windows",
-      "linux"
-    ],
-    "assets": {
-      "windows": "medievil-windows.zip",
-      "linux": "MediEvil-x86_64.AppImage"
-    },
-    "files": {
-      "windows": {
-        "name": "medievil-windows.zip",
-        "sha256": "fdd513e1c04d9179328c472c5d57a9941aec5f163f5321e8f20ac5243d2059d3"
-      },
-      "linux": {
-        "name": "MediEvil-x86_64.AppImage",
-        "sha256": "eaa4a970882e19cb3767721af26306357869736008d942319b4b903e2276c4f1"
-      }
-    },
-    "size_text": "77 MB",
-    "stars": 123
+    "stars": 124
   },
   {
     "id": "dq9recompiled",
@@ -543,7 +511,7 @@
       }
     },
     "size_text": "129 MB",
-    "stars": 67
+    "stars": 68
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -607,7 +575,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 29
+    "stars": 33
   },
   {
     "id": "mkdsrust",
@@ -624,8 +592,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.6.4",
-    "released": "2026-12-14",
+    "tag": "v2.6.6",
+    "released": "2026-12-17",
     "systems": [
       "windows",
       "linux"
@@ -637,15 +605,15 @@
     "files": {
       "windows": {
         "name": "MKDSrust-windows-x64.zip",
-        "sha256": "8e2792178f619ff447e3a61e92c88b10a3c69e326183029a8342893f75a149c1"
+        "sha256": "d9f8b359afa901a7c1a8b973197a6d71b378c021527d5ea8715bd83938b9f1ba"
       },
       "linux": {
         "name": "MKDSrust-linux-x64.tar.gz",
-        "sha256": "a053e1ca7ab9f92b0032ea4d405c83f46b0051e286d674509310e33431b9ac13"
+        "sha256": "4e731393485ac6a20afd4623f4fafda01be77517501a26a83577e210780bb637"
       }
     },
     "size_text": "9 MB",
-    "stars": 24
+    "stars": 25
   },
   {
     "id": "ducktales-recompiled",
@@ -715,6 +683,6 @@
       }
     },
     "size_text": "144 MB",
-    "stars": 20
+    "stars": 21
   }
 ]
