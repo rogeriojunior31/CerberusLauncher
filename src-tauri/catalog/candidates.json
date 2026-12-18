@@ -35,7 +35,7 @@
       }
     },
     "size_text": "79 MB",
-    "stars": 975
+    "stars": 977
   },
   {
     "id": "kartpad",
@@ -52,8 +52,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.8.14",
-    "released": "2026-12-13",
+    "tag": "v0.8.15",
+    "released": "2026-12-18",
     "systems": [
       "windows"
     ],
@@ -62,12 +62,12 @@
     },
     "files": {
       "windows": {
-        "name": "KartPad-v0.8.14-notices.zip",
-        "sha256": "d94a82c7d2a78122972266cf76324260deed362e41d994a8eee2096c6f2482b3"
+        "name": "KartPad-v0.8.15-notices.zip",
+        "sha256": "8971cb9609dbfdca11424f6248f46ec960ae43280ff774ff92e6887308f2e371"
       }
     },
     "size_text": "1 MB",
-    "stars": 790
+    "stars": 791
   },
   {
     "id": "gtav-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 464
+    "stars": 467
   },
   {
     "id": "xcx-recomp",
@@ -143,7 +143,7 @@
       }
     },
     "size_text": "144 MB",
-    "stars": 464
+    "stars": 466
   },
   {
     "id": "nfsu2recomp",
@@ -192,8 +192,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.1",
-    "released": "2026-12-11",
+    "tag": "v0.1.2",
+    "released": "2026-12-17",
     "systems": [
       "windows",
       "linux",
@@ -201,25 +201,25 @@
     ],
     "assets": {
       "windows": "GTA-SA-PS2-Recompiled-*-Windows-x64.zip",
-      "linux": "GTA-SA-PS2-Recompiled-*-Linux-x64.zip",
+      "linux": "GTA-SA-PS2-Recompiled-*-Linux-x64.AppImage",
       "macos": "GTA-SA-PS2-Recompiled-*-macOS.zip"
     },
     "files": {
       "windows": {
-        "name": "GTA-SA-PS2-Recompiled-0.1.1-Windows-x64.zip",
-        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+        "name": "GTA-SA-PS2-Recompiled-0.1.2-Windows-x64.zip",
+        "sha256": "dea2c547d2e3a262b996187b659d3a41041786d0c31fb47459f60b2bdbdb2cf3"
       },
       "linux": {
-        "name": "GTA-SA-PS2-Recompiled-0.1.1-Linux-x64.zip",
-        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+        "name": "GTA-SA-PS2-Recompiled-0.1.2-Linux-x64.AppImage",
+        "sha256": "c37692d0c087a0d7122fa0f0b9e771ed917855232bf88b538e166d4989b1c982"
       },
       "macos": {
-        "name": "GTA-SA-PS2-Recompiled-0.1.1-macOS.zip",
-        "sha256": "74cfedaf1b6b2f596de913deae01852e25745128c5b0ec7d8e8419d10eb834b2"
+        "name": "GTA-SA-PS2-Recompiled-0.1.2-macOS.zip",
+        "sha256": "0c3c95e99de912de7e10c7905c065e6a511e72c28ca1453b327ae41608ce417b"
       }
     },
-    "size_text": "9 MB",
-    "stars": 350
+    "size_text": "13 MB",
+    "stars": 361
   },
   {
     "id": "switchwakerhd",
@@ -263,7 +263,39 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 345
+    "stars": 347
+  },
+  {
+    "id": "projectrecity",
+    "title": "projectrecity",
+    "name": "ProjectReCity",
+    "repo": "pixl27/ProjectReCity",
+    "about": "Project ReCity: GTA VI (Xbox Series) static recompilation for Windows, built on your PC from your own copy. No game files included.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "recity-2026.12.18.2",
+    "released": "2026-12-18",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "ReCity-2026.12.18.2-windows.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "ReCity-2026.12.18.2-windows.zip",
+        "sha256": "5cc0bbdefe3b56137101ca10afce9e30d9392da17af736556b653fd83d5a140d"
+      }
+    },
+    "size_text": "247 MB",
+    "stars": 326
   },
   {
     "id": "bo2-mac",
@@ -295,7 +327,7 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 306
+    "stars": 307
   },
   {
     "id": "shizzox",
@@ -403,7 +435,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 180
+    "stars": 181
   },
   {
     "id": "medievil-dans-revival",
@@ -441,7 +473,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 126
+    "stars": 127
   },
   {
     "id": "resident-evil-4-native-port",
@@ -514,6 +546,38 @@
     "stars": 68
   },
   {
+    "id": "sonic-advance-2-redux",
+    "title": "sonic-advance-2-redux",
+    "name": "Sonic Advance 2 Redux",
+    "repo": "KillerBunny12/Sonic-Advance-2-Redux",
+    "about": "A native Windows PC port of Sonic Advance 2",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "1.0.2",
+    "released": "2026-12-16",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "Redux.Launcher.exe"
+    },
+    "files": {
+      "windows": {
+        "name": "Redux.Launcher.exe",
+        "sha256": "d270697066a252b690c2abeaf9ad4b7ac0c0e40530526e21a2bef1f86922a033"
+      }
+    },
+    "size_text": "30 MB",
+    "stars": 38
+  },
+  {
     "id": "midtown-madness-3-recomp",
     "title": "midtown-madness-3-recomp",
     "name": "midtown madness 3 recomp",
@@ -546,38 +610,6 @@
     "stars": 36
   },
   {
-    "id": "sonic-advance-2-redux",
-    "title": "sonic-advance-2-redux",
-    "name": "Sonic Advance 2 Redux",
-    "repo": "KillerBunny12/Sonic-Advance-2-Redux",
-    "about": "A native Windows PC port of Sonic Advance 2",
-    "license": "NOASSERTION",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "1.0.2",
-    "released": "2026-12-16",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "Redux.Launcher.exe"
-    },
-    "files": {
-      "windows": {
-        "name": "Redux.Launcher.exe",
-        "sha256": "d270697066a252b690c2abeaf9ad4b7ac0c0e40530526e21a2bef1f86922a033"
-      }
-    },
-    "size_text": "30 MB",
-    "stars": 33
-  },
-  {
     "id": "mkdsrust",
     "title": "mkdsrust",
     "name": "MKDSrust",
@@ -592,8 +624,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.6.6",
-    "released": "2026-12-17",
+    "tag": "v2.6.10",
+    "released": "2026-12-18",
     "systems": [
       "windows",
       "linux"
@@ -605,11 +637,11 @@
     "files": {
       "windows": {
         "name": "MKDSrust-windows-x64.zip",
-        "sha256": "d9f8b359afa901a7c1a8b973197a6d71b378c021527d5ea8715bd83938b9f1ba"
+        "sha256": "139547cfbbdc6daf886ce1397749147fa731b1db2fb7daed1e76dfc36323ec0b"
       },
       "linux": {
         "name": "MKDSrust-linux-x64.tar.gz",
-        "sha256": "4e731393485ac6a20afd4623f4fafda01be77517501a26a83577e210780bb637"
+        "sha256": "5cb6ed6c3e3979445b5e51871288deaf93509a952d1dbb205753b6d2047f71c7"
       }
     },
     "size_text": "9 MB",
@@ -662,8 +694,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.9",
-    "released": "2026-12-16",
+    "tag": "v0.1.10",
+    "released": "2026-12-18",
     "systems": [
       "windows",
       "linux"
@@ -674,12 +706,12 @@
     },
     "files": {
       "windows": {
-        "name": "Shinobido_WOTN_Recomp-0.1.9-bozo.zip",
-        "sha256": "e8484c33ca301a96071f59d8a52e8c6aa3edf0bab1bda37fb2ce24cdd7240484"
+        "name": "Shinobido_WOTN_Recomp-0.1.10-bozo.zip",
+        "sha256": "3cd3ff85dba6612e0ef30103f2b6e244b34a075bd7b15638dc2ccb59fe4e972b"
       },
       "linux": {
-        "name": "Shinobido_WOTN_Recomp-0.1.9-linux.tar.gz",
-        "sha256": "1409e8a6d06f23811dac8ad3b3be72fd3e7f13a18cf9c6a577bfe330f7066650"
+        "name": "Shinobido_WOTN_Recomp-0.1.10-linux.tar.gz",
+        "sha256": "34dee3ac255e115c5dbf481cd2d1960180132d2f61f4c6107217051a3b749c68"
       }
     },
     "size_text": "144 MB",
