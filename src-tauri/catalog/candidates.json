@@ -14,28 +14,28 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "crossplatform-beta",
-    "released": "2026-09-04",
+    "tag": "final-beta",
+    "released": "2026-12-19",
     "systems": [
       "windows",
       "linux"
     ],
     "assets": {
-      "windows": "SHPC_beta-2026.10.02.1_OLD.zip",
-      "linux": "SHPC-linux-x64_2026.09.27.1.tar.gz"
+      "windows": "SHPC_rt-2026.12.19.7.zip",
+      "linux": "SHPC-linux-x64.tar.gz"
     },
     "files": {
       "windows": {
-        "name": "SHPC_beta-2026.10.02.1_OLD.zip",
-        "sha256": "cd967fad61c700da637535fa0ac0d2b61f8b3020d4ac760e9a4c2ffab2b3fdf9"
+        "name": "SHPC_rt-2026.12.19.7.zip",
+        "sha256": "f6b59f211598f7e351a08900174c3307dd7b72d9e16f11cd6349aee7276f08b4"
       },
       "linux": {
-        "name": "SHPC-linux-x64_2026.09.27.1.tar.gz",
-        "sha256": "e2b8521c49341691e36800ebfdae0cf7f126498dc3b14efb7c0c8ab05387a974"
+        "name": "SHPC-linux-x64.tar.gz",
+        "sha256": "353fbff8c277e8817e69288bbcdd1f8ce9809a63f807ecf463a03f3aae5dade8"
       }
     },
-    "size_text": "79 MB",
-    "stars": 977
+    "size_text": "45 MB",
+    "stars": 980
   },
   {
     "id": "kartpad",
@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 791
+    "stars": 794
   },
   {
     "id": "gtav-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 467
+    "stars": 475
   },
   {
     "id": "xcx-recomp",
@@ -143,7 +143,7 @@
       }
     },
     "size_text": "144 MB",
-    "stars": 466
+    "stars": 467
   },
   {
     "id": "nfsu2recomp",
@@ -175,7 +175,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 395
+    "stars": 397
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -219,7 +219,7 @@
       }
     },
     "size_text": "13 MB",
-    "stars": 361
+    "stars": 374
   },
   {
     "id": "switchwakerhd",
@@ -263,7 +263,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 347
+    "stars": 355
   },
   {
     "id": "projectrecity",
@@ -295,7 +295,7 @@
       }
     },
     "size_text": "247 MB",
-    "stars": 326
+    "stars": 328
   },
   {
     "id": "bo2-mac",
@@ -327,7 +327,7 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 307
+    "stars": 311
   },
   {
     "id": "shizzox",
@@ -371,7 +371,39 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 292
+    "stars": 293
+  },
+  {
+    "id": "longshot-oberon",
+    "title": "longshot-oberon",
+    "name": "longshot oberon",
+    "repo": "rimidalv333/longshot-oberon",
+    "about": "Port of Longshot targeting 0400486024*** rev 1.1.1 NS2 for Oberon APU optimised for RDNA2-class GPU (compute shaders) and a stable 30 (up to 60 with framegen) on PS5. Build on Linux/Windows/MacOS - No copyrighted files included",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v4.0.0",
+    "released": "2026-12-17",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "longshot-oberon-*.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "longshot-oberon-4.0.0.zip",
+        "sha256": "8ee68103d41d307f5fb52ef85d46ecfa52cb1ab8c2b4c63331de6d382b473259"
+      }
+    },
+    "size_text": "433 MB",
+    "stars": 219
   },
   {
     "id": "project-pyrrhus",
@@ -403,7 +435,7 @@
       }
     },
     "size_text": "158 MB",
-    "stars": 213
+    "stars": 217
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -473,7 +505,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 127
+    "stars": 128
   },
   {
     "id": "resident-evil-4-native-port",
@@ -505,7 +537,45 @@
       }
     },
     "size_text": "11 MB",
-    "stars": 124
+    "stars": 126
+  },
+  {
+    "id": "jet2",
+    "title": "jet2",
+    "name": "Jet2",
+    "repo": "2Jet2Set/Jet2",
+    "about": "Jet Set Radio Future for PC, Mac, Linux and Android: a source port from a 100% byte-matching decompilation, with 64-player multiplayer",
+    "license": "",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.9.16",
+    "released": "2026-12-20",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "Jet2-*-windows.zip",
+      "linux": "Jet2-*-linux.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "Jet2-v0.9.16-windows.zip",
+        "sha256": "398e9e5e084a5275f426a47317e29237b150e9ad51ba88554b8369d979e914c4"
+      },
+      "linux": {
+        "name": "Jet2-v0.9.16-linux.tar.gz",
+        "sha256": "c8f434e8f4a59c77a085c003ea77e7b4fc4f88e2d63f2be324fdf1dbdc8bc05d"
+      }
+    },
+    "size_text": "58 MB",
+    "stars": 74
   },
   {
     "id": "dq9recompiled",
@@ -543,7 +613,7 @@
       }
     },
     "size_text": "129 MB",
-    "stars": 68
+    "stars": 69
   },
   {
     "id": "sonic-advance-2-redux",
@@ -560,22 +630,22 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "1.0.2",
-    "released": "2026-12-16",
+    "tag": "1.1.0",
+    "released": "2026-12-20",
     "systems": [
       "windows"
     ],
     "assets": {
-      "windows": "Redux.Launcher.exe"
+      "windows": "Redux.Launcher.*.exe"
     },
     "files": {
       "windows": {
-        "name": "Redux.Launcher.exe",
-        "sha256": "d270697066a252b690c2abeaf9ad4b7ac0c0e40530526e21a2bef1f86922a033"
+        "name": "Redux.Launcher.1.1.0.exe",
+        "sha256": "8120547c1df3fd446f4fb3ee58689daf440c8df6f79d2969bf253944d6628726"
       }
     },
     "size_text": "30 MB",
-    "stars": 38
+    "stars": 39
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -592,8 +662,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2026.11.21.27.1",
-    "released": "2026-11-21",
+    "tag": "v2026.12.19.28.1",
+    "released": "2026-12-19",
     "systems": [
       "windows"
     ],
@@ -603,7 +673,7 @@
     "files": {
       "windows": {
         "name": "mm3-builder-windows.exe",
-        "sha256": "38377507c162867ff2ccf2458fdf7fc1eeacd22d6e92d8a7027a3a381e4d72a4"
+        "sha256": "b47f66f4bc8247427ef8936836b599f2ae9c2b4eca4d619bdde1c34979970fd4"
       }
     },
     "size_text": "12 MB",
@@ -645,7 +715,7 @@
       }
     },
     "size_text": "9 MB",
-    "stars": 25
+    "stars": 26
   },
   {
     "id": "ducktales-recompiled",
