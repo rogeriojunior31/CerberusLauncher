@@ -35,7 +35,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 980
+    "stars": 981
   },
   {
     "id": "kartpad",
@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 794
+    "stars": 793
   },
   {
     "id": "gtav-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 475
+    "stars": 482
   },
   {
     "id": "xcx-recomp",
@@ -143,7 +143,7 @@
       }
     },
     "size_text": "144 MB",
-    "stars": 467
+    "stars": 470
   },
   {
     "id": "nfsu2recomp",
@@ -175,7 +175,7 @@
       }
     },
     "size_text": "95 MB",
-    "stars": 397
+    "stars": 400
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -219,7 +219,7 @@
       }
     },
     "size_text": "13 MB",
-    "stars": 374
+    "stars": 382
   },
   {
     "id": "switchwakerhd",
@@ -327,7 +327,7 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 311
+    "stars": 314
   },
   {
     "id": "shizzox",
@@ -388,8 +388,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v4.0.0",
-    "released": "2026-12-17",
+    "tag": "v4.0.2",
+    "released": "2026-12-21",
     "systems": [
       "windows"
     ],
@@ -398,12 +398,12 @@
     },
     "files": {
       "windows": {
-        "name": "longshot-oberon-4.0.0.zip",
-        "sha256": "8ee68103d41d307f5fb52ef85d46ecfa52cb1ab8c2b4c63331de6d382b473259"
+        "name": "longshot-oberon-4.0.2.zip",
+        "sha256": "5f155e37ceb79c4b64c20fb844f50c212ffaee9658a4c3df8b10271bc131134c"
       }
     },
-    "size_text": "433 MB",
-    "stars": 219
+    "size_text": "432 MB",
+    "stars": 227
   },
   {
     "id": "project-pyrrhus",
@@ -435,7 +435,7 @@
       }
     },
     "size_text": "158 MB",
-    "stars": 217
+    "stars": 227
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -467,7 +467,39 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 181
+    "stars": 182
+  },
+  {
+    "id": "gta-stories-recompiled",
+    "title": "gta-stories-recompiled",
+    "name": "gta stories recompiled",
+    "repo": "batinium/gta-stories-recompiled",
+    "about": "GTA Liberty City Stories and Vice City Stories recompiled for PC (Windows, Mac) and Android, joined into one world, with a mod loader. Unofficial fan project: bring your own discs.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.3.4",
+    "released": "2026-12-20",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "GTA-Stories-Recompiled-*-recomplauncher.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "GTA-Stories-Recompiled-0.3.4-recomplauncher.zip",
+        "sha256": "26c091d977fe051ed0f886871c658ecc8676401f579203689935588cc8227a4d"
+      }
+    },
+    "size_text": "22 MB",
+    "stars": 155
   },
   {
     "id": "medievil-dans-revival",
@@ -505,7 +537,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 128
+    "stars": 130
   },
   {
     "id": "resident-evil-4-native-port",
@@ -554,8 +586,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.9.16",
-    "released": "2026-12-20",
+    "tag": "v0.9.21",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -566,16 +598,16 @@
     },
     "files": {
       "windows": {
-        "name": "Jet2-v0.9.16-windows.zip",
-        "sha256": "398e9e5e084a5275f426a47317e29237b150e9ad51ba88554b8369d979e914c4"
+        "name": "Jet2-v0.9.21-windows.zip",
+        "sha256": "6c81b29dab3d309ef8f7cc18be48bf29ff643f26621c163dbc2e65d3c4e9bd8c"
       },
       "linux": {
-        "name": "Jet2-v0.9.16-linux.tar.gz",
-        "sha256": "c8f434e8f4a59c77a085c003ea77e7b4fc4f88e2d63f2be324fdf1dbdc8bc05d"
+        "name": "Jet2-v0.9.21-linux.tar.gz",
+        "sha256": "5e2de6649f1c5bfe33a7d9e2847d0b42cfa49b7e1fd23a010d091109b85aeb2b"
       }
     },
-    "size_text": "58 MB",
-    "stars": 74
+    "size_text": "30 MB",
+    "stars": 85
   },
   {
     "id": "dq9recompiled",
@@ -613,7 +645,7 @@
       }
     },
     "size_text": "129 MB",
-    "stars": 69
+    "stars": 70
   },
   {
     "id": "sonic-advance-2-redux",
@@ -645,7 +677,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 39
+    "stars": 42
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -764,8 +796,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.10",
-    "released": "2026-12-18",
+    "tag": "v0.1.11",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -776,12 +808,12 @@
     },
     "files": {
       "windows": {
-        "name": "Shinobido_WOTN_Recomp-0.1.10-bozo.zip",
-        "sha256": "3cd3ff85dba6612e0ef30103f2b6e244b34a075bd7b15638dc2ccb59fe4e972b"
+        "name": "Shinobido_WOTN_Recomp-0.1.11-bozo.zip",
+        "sha256": "558cd4e08896b2d0c0cfccf3c9ed0769fbc91fb2f55dcc8e2593852f72461710"
       },
       "linux": {
-        "name": "Shinobido_WOTN_Recomp-0.1.10-linux.tar.gz",
-        "sha256": "34dee3ac255e115c5dbf481cd2d1960180132d2f61f4c6107217051a3b749c68"
+        "name": "Shinobido_WOTN_Recomp-0.1.11-linux.tar.gz",
+        "sha256": "4dd34c8df8fb3f2fc457472e0345ee3a7702f940786a5a89e34e86ef576c3655"
       }
     },
     "size_text": "144 MB",
