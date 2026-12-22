@@ -42,7 +42,7 @@
       }
     },
     "size_text": "28 MB",
-    "stars": 7830
+    "stars": 7833
   },
   {
     "id": "starfox64recomp",
@@ -87,7 +87,7 @@
       }
     },
     "size_text": "24 MB",
-    "stars": 416
+    "stars": 417
   },
   {
     "id": "mariokart64recomp",
@@ -133,7 +133,7 @@
       }
     },
     "size_text": "23 MB",
-    "stars": 650
+    "stars": 651
   },
   {
     "id": "banjorecomp",
@@ -268,7 +268,7 @@
       }
     },
     "size_text": "70 MB",
-    "stars": 6266
+    "stars": 6272
   },
   {
     "id": "2ship2harkinian",
@@ -411,7 +411,7 @@
     },
     "files": {},
     "size_text": "51 MB",
-    "stars": 5499
+    "stars": 5504
   },
   {
     "id": "symphonyrecomp",
@@ -456,7 +456,7 @@
       }
     },
     "size_text": "71 MB",
-    "stars": 1255,
+    "stars": 1261,
     "license": ""
   },
   {
@@ -502,7 +502,7 @@
       }
     },
     "size_text": "4 MB",
-    "stars": 1132,
+    "stars": 1134,
     "license": "BSD-3-Clause"
   },
   {
@@ -542,7 +542,7 @@
       }
     },
     "size_text": "148 MB",
-    "stars": 1118,
+    "stars": 1117,
     "license": "GPL-3.0"
   },
   {
@@ -582,7 +582,7 @@
       }
     },
     "size_text": "33 MB",
-    "stars": 1043,
+    "stars": 1047,
     "license": ""
   },
   {
@@ -622,7 +622,7 @@
       }
     },
     "size_text": "86 MB",
-    "stars": 783,
+    "stars": 786,
     "license": "MIT"
   },
   {
@@ -702,7 +702,7 @@
       }
     },
     "size_text": "20 MB",
-    "stars": 615,
+    "stars": 616,
     "license": "GPL-3.0"
   },
   {
@@ -742,7 +742,7 @@
       }
     },
     "size_text": "44 MB",
-    "stars": 653,
+    "stars": 652,
     "license": "NOASSERTION"
   },
   {
@@ -902,7 +902,7 @@
       }
     },
     "size_text": "7 MB",
-    "stars": 483,
+    "stars": 486,
     "license": "NOASSERTION"
   },
   {
@@ -1035,8 +1035,8 @@
     "needs": "Sua cópia de Ninja Gaiden Black (Xbox).",
     "saves": [],
     "start": "NinjaGaidenBlack.exe",
-    "tag": "v1.1.12",
-    "released": "2026-12-20",
+    "tag": "v1.2.2",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -1048,15 +1048,15 @@
     "files": {
       "windows": {
         "name": "NinjaGaidenBlack-windows-x64.zip",
-        "sha256": "5c897f546b007d16c47c7d9bcbb104428995bfb51ec00422b16e50e5a2015b87"
+        "sha256": "5b01390f7a82adae410577dbfb4bfebf679729876d4ce063f133d44d2e06861c"
       },
       "linux": {
         "name": "NinjaGaidenBlack-x86_64.AppImage",
-        "sha256": "67f05988d31dce16dd2d8ba3a02b5f3198f02e28a624905740d2e65f104ad9d0"
+        "sha256": "5588be0a3489ef368c2b583f776e9876a4cfd1e1011cf8f989e539d3743cbd6a"
       }
     },
     "size_text": "21 MB",
-    "stars": 461,
+    "stars": 462,
     "license": "GPL-3.0"
   },
   {
@@ -1102,7 +1102,7 @@
       }
     },
     "size_text": "22 MB",
-    "stars": 369,
+    "stars": 371,
     "license": "MIT"
   },
   {
@@ -1142,7 +1142,7 @@
       }
     },
     "size_text": "32 MB",
-    "stars": 369,
+    "stars": 372,
     "license": "MIT"
   },
   {
@@ -1176,7 +1176,7 @@
       }
     },
     "size_text": "24 MB",
-    "stars": 324,
+    "stars": 325,
     "license": "BSD-3-Clause"
   },
   {
@@ -1195,8 +1195,8 @@
     "needs": "Sua cópia de Peter Jackson's King Kong (Xbox 360).",
     "saves": [],
     "start": "king_kong.exe",
-    "tag": "v2.1.4",
-    "released": "2026-12-01",
+    "tag": "v2.1.5",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -1207,16 +1207,16 @@
     },
     "files": {
       "windows": {
-        "name": "KingKong-v2.1.4-windows-x64.zip",
-        "sha256": "ef6664bb0f371543aa7102ac50d90eca676890f4b48b2e6c6ed72ff77378cf5e"
+        "name": "KingKong-v2.1.5-windows-x64.zip",
+        "sha256": "521fd9d897e5af2daceebfea2c500c5a93e25a005fcd96aeaeca7dceed690e20"
       },
       "linux": {
         "name": "KingKong-linux-x86_64.AppImage",
-        "sha256": "1144f668b56fbd12e4a5f995c50e50c3a6aed42efc96a124e2615f2a492fe299"
+        "sha256": "a2123af6d8f6db6bd1ca75f0cb83e7dbf444fb8e62d0e4e3280a4dbe3831bd64"
       }
     },
     "size_text": "402 MB",
-    "stars": 327,
+    "stars": 328,
     "license": "NOASSERTION"
   },
   {
@@ -1387,7 +1387,7 @@
       }
     },
     "size_text": "40 MB",
-    "stars": 312,
+    "stars": 311,
     "license": "GPL-3.0"
   },
   {
@@ -1547,7 +1547,7 @@
       }
     },
     "size_text": "25 MB",
-    "stars": 317,
+    "stars": 325,
     "license": "GPL-3.0"
   },
   {
@@ -1593,7 +1593,7 @@
       }
     },
     "size_text": "101 MB",
-    "stars": 238,
+    "stars": 240,
     "license": "GPL-3.0"
   },
   {
@@ -1627,7 +1627,7 @@
       }
     },
     "size_text": "49 MB",
-    "stars": 248,
+    "stars": 249,
     "license": "GPL-3.0"
   },
   {
@@ -1747,7 +1747,7 @@
       }
     },
     "size_text": "358 MB",
-    "stars": 371,
+    "stars": 376,
     "license": "GPL-3.0"
   },
   {
@@ -1781,7 +1781,7 @@
       }
     },
     "size_text": "26 MB",
-    "stars": 229,
+    "stars": 230,
     "license": "MIT"
   },
   {
@@ -1821,7 +1821,7 @@
       }
     },
     "size_text": "40 MB",
-    "stars": 222,
+    "stars": 225,
     "license": "MIT"
   },
   {
@@ -1861,7 +1861,7 @@
       }
     },
     "size_text": "120 MB",
-    "stars": 222,
+    "stars": 224,
     "license": "BSD-3-Clause"
   },
   {
@@ -1895,7 +1895,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 204,
+    "stars": 205,
     "license": "MIT"
   },
   {
@@ -1929,7 +1929,7 @@
       }
     },
     "size_text": "353 MB",
-    "stars": 214,
+    "stars": 215,
     "license": "NOASSERTION"
   },
   {
@@ -1994,8 +1994,8 @@
     "needs": "Sua cópia de Crackdown (Xbox 360).",
     "saves": [],
     "start": "crackdown.exe",
-    "tag": "v1.0.0",
-    "released": "2026-12-12",
+    "tag": "v1.1.0",
+    "released": "2026-12-20",
     "systems": [
       "windows",
       "linux"
@@ -2006,16 +2006,16 @@
     },
     "files": {
       "windows": {
-        "name": "Crackdown-v1.0.0-windows-x64.zip",
-        "sha256": "3f1bed6bb980c99f355b97fb8112f29a8a95f99405dded5c710a51983726a8ee"
+        "name": "Crackdown-v1.1.0-windows-x64.zip",
+        "sha256": "bd46f3bee0c33af88c690f2e260bf8245cf06b0156f511deba158c158a690fc7"
       },
       "linux": {
-        "name": "CrackdownRecompiled-v1.0.0-x86_64.AppImage",
-        "sha256": "d4d7b6900c158582b36fb5600b38c80849a5674c60edc4dc94a67b50c3b48626"
+        "name": "CrackdownRecompiled-v1.1.0-x86_64.AppImage",
+        "sha256": "e4dbb4740fcbae1fe3a65c43d825f433e2fa523068492621b5875a1eb4413ff9"
       }
     },
     "size_text": "49 MB",
-    "stars": 179,
+    "stars": 181,
     "license": "GPL-2.0"
   },
   {
@@ -2055,7 +2055,7 @@
       }
     },
     "size_text": "68 MB",
-    "stars": 143,
+    "stars": 145,
     "license": ""
   },
   {
@@ -2135,7 +2135,7 @@
       }
     },
     "size_text": "117 MB",
-    "stars": 137,
+    "stars": 138,
     "license": ""
   },
   {
@@ -2154,8 +2154,8 @@
     "needs": "Sua cópia de Earthworm Jim HD (Xbox 360).",
     "saves": [],
     "start": "earthworm_jim_hd.exe",
-    "tag": "v2.0.0",
-    "released": "2026-12-03",
+    "tag": "v2.1.0",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -2166,16 +2166,16 @@
     },
     "files": {
       "windows": {
-        "name": "EarthwormJimHD-v2.0.0-windows-x64.zip",
-        "sha256": "e1fc77ac4c26deb90e820f306e81e9e6001cdb79b5c9545a9c806a1a8655756e"
+        "name": "EarthwormJimHD-v2.1.0-windows-x64.zip",
+        "sha256": "275c3d551aa171965c26504dfc186b209a70cccdebddf5f2d6c77421ae176921"
       },
       "linux": {
-        "name": "EarthwormJimHD-v2.0.0-linux-x86_64.AppImage",
-        "sha256": "d6b04d980054564f19c88e399f8287af3fe34a4a66f061b2c93334527196120d"
+        "name": "EarthwormJimHD-v2.1.0-linux-x86_64.AppImage",
+        "sha256": "046b594155cd3ea3c87ec7d9cced3f58ad883d3dddc26336a33bd8c9dc58478c"
       }
     },
     "size_text": "32 MB",
-    "stars": 153,
+    "stars": 154,
     "license": ""
   },
   {
@@ -2215,7 +2215,7 @@
       }
     },
     "size_text": "35 MB",
-    "stars": 134,
+    "stars": 135,
     "license": "GPL-2.0"
   },
   {
@@ -2255,7 +2255,7 @@
       }
     },
     "size_text": "85 MB",
-    "stars": 139,
+    "stars": 140,
     "license": ""
   },
   {
@@ -2274,8 +2274,8 @@
     "needs": "Sua cópia de Road Rash 64 (Nintendo 64).",
     "saves": [],
     "start": "RoadRash64Recompiled.exe",
-    "tag": "v1.5.1",
-    "released": "2026-12-05",
+    "tag": "v1.5.2",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -2286,12 +2286,12 @@
     },
     "files": {
       "windows": {
-        "name": "RoadRash64Recompiled-v1.5.1-Win64.zip",
-        "sha256": "805c63c0450adb1e5e590c1ec451c2d4ecc3487602e8a5fa39a7e70f563cb1fb"
+        "name": "RoadRash64Recompiled-v1.5.2-Win64.zip",
+        "sha256": "5a2c4927a12c9324f721dcaed3fa91a1f72962e8247c50f28a427f49061f31bb"
       },
       "linux": {
-        "name": "RoadRash64Recompiled-v1.5.1-Linux-Experimental.zip",
-        "sha256": "06b50ec362483c8f9b3bdfb57eca6e91f571f2d1f878cbb2220d30d8390c8b4b"
+        "name": "RoadRash64Recompiled-v1.5.2-Linux-Experimental.zip",
+        "sha256": "3addbc760855555b29d342f34fd8049d4ed8155f213553fed5d07dec3e426105"
       }
     },
     "size_text": "44 MB",
@@ -2535,7 +2535,7 @@
       }
     },
     "size_text": "10 MB",
-    "stars": 87,
+    "stars": 86,
     "license": "MIT"
   },
   {
@@ -2649,7 +2649,7 @@
       }
     },
     "size_text": "26 MB",
-    "stars": 70,
+    "stars": 71,
     "license": "NOASSERTION"
   },
   {
@@ -2929,7 +2929,7 @@
       }
     },
     "size_text": "164 MB",
-    "stars": 9314,
+    "stars": 9350,
     "license": "MIT"
   },
   {
@@ -2968,7 +2968,7 @@
       }
     },
     "size_text": "219 MB",
-    "stars": 2266,
+    "stars": 2278,
     "license": "MIT"
   },
   {
@@ -3002,7 +3002,7 @@
       }
     },
     "size_text": "111 MB",
-    "stars": 1263,
+    "stars": 1265,
     "license": "GPL-3.0"
   },
   {
@@ -3041,7 +3041,7 @@
       }
     },
     "size_text": "127 MB",
-    "stars": 1794,
+    "stars": 1798,
     "license": "GPL-3.0"
   },
   {
@@ -3081,7 +3081,7 @@
       }
     },
     "size_text": "164 MB",
-    "stars": 1222,
+    "stars": 1224,
     "license": "GPL-2.0"
   },
   {
@@ -3120,7 +3120,7 @@
       }
     },
     "size_text": "154 MB",
-    "stars": 1003,
+    "stars": 1004,
     "license": "GPL-3.0"
   },
   {
@@ -3138,8 +3138,8 @@
     "adds": "",
     "needs": "Sua cópia de Pokemon Pokopia (Nintendo Switch 2).",
     "saves": [],
-    "tag": "v0.25.9",
-    "released": "2026-12-20",
+    "tag": "v0.25.10",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -3150,16 +3150,16 @@
     },
     "files": {
       "windows": {
-        "name": "Recompia-0.25.9-windows-x64.zip",
-        "sha256": "c8b2789116c2f3a0c369d6242c27ccf262da06a100d164c6542ffa03dddb57f2"
+        "name": "Recompia-0.25.10-windows-x64.zip",
+        "sha256": "d457abeb1e99fe8f6d789c1ae9bb283f72f42a6e471bfd7022f755289fa34c45"
       },
       "linux": {
-        "name": "Recompia-0.25.9-linux-x86_64.tar.gz",
-        "sha256": "0229f69259391a60a28c2d0df0a52af1d46392071981bbacc3c1b65fbb6f129a"
+        "name": "Recompia-0.25.10-linux-x86_64.tar.gz",
+        "sha256": "7d5504e0c5867491e918fb3aec63ff7e5c6481a2fa2c393a139cc767510107ba"
       }
     },
     "size_text": "199 MB",
-    "stars": 1339,
+    "stars": 1348,
     "license": "GPL-3.0"
   },
   {
@@ -3193,7 +3193,7 @@
       }
     },
     "size_text": "101 MB",
-    "stars": 680,
+    "stars": 681,
     "license": "GPL-3.0"
   },
   {
@@ -3233,7 +3233,7 @@
       }
     },
     "size_text": "146 MB",
-    "stars": 548,
+    "stars": 549,
     "license": "Apache-2.0"
   },
   {
@@ -3251,8 +3251,8 @@
     "adds": "",
     "needs": "Sua cópia de Super Mario Odyssey (Nintendo Switch).",
     "saves": [],
-    "tag": "v1.5.0",
-    "released": "2026-12-20",
+    "tag": "v1.5.1",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -3263,16 +3263,16 @@
     },
     "files": {
       "windows": {
-        "name": "Super.Odyssey.PC.Recomp-1.5.0-windows.zip",
-        "sha256": "3026d345307804d6360e9f4acbd8a1fe82ef07ba7b829a58aa5039e3fc919aab"
+        "name": "Super.Odyssey.PC.Recomp-1.5.1-windows.zip",
+        "sha256": "e8f38d1990ff5a2b7753c10a5b7ea7691a94b7838d460278a3f829d8e1d7f709"
       },
       "linux": {
-        "name": "Super.Odyssey.PC.Recomp-1.5.0-linux-x86_64.AppImage",
-        "sha256": "f5d3d45558f1873f1ddd181036fae8f5d01da50faf195be268b5f97dbef0b51f"
+        "name": "Super.Odyssey.PC.Recomp-1.5.1-linux-x86_64.AppImage",
+        "sha256": "717013643ceaabb4e1a355d7ea102e19c6fc3a5f6716f5f358c3a174cb709155"
       }
     },
     "size_text": "222 MB",
-    "stars": 979,
+    "stars": 983,
     "license": "NOASSERTION"
   },
   {
@@ -3306,7 +3306,7 @@
       }
     },
     "size_text": "142 MB",
-    "stars": 414,
+    "stars": 415,
     "license": "MIT"
   },
   {
@@ -3379,7 +3379,7 @@
       }
     },
     "size_text": "67 MB",
-    "stars": 424,
+    "stars": 430,
     "license": "MIT"
   },
   {
@@ -3413,7 +3413,7 @@
       }
     },
     "size_text": "72 MB",
-    "stars": 197,
+    "stars": 200,
     "license": "NOASSERTION"
   },
   {
@@ -3431,8 +3431,8 @@
     "adds": "",
     "needs": "Sua cópia de God of War: Ascension (PlayStation 3).",
     "saves": [],
-    "tag": "v0.4.4",
-    "released": "2026-12-10",
+    "tag": "v0.4.5",
+    "released": "2026-12-20",
     "systems": [
       "windows"
     ],
@@ -3441,12 +3441,12 @@
     },
     "files": {
       "windows": {
-        "name": "Ascension-R-0.4.4-kit-win64.zip",
-        "sha256": "d93113c010eb2999a444f242a57255657cd78a5d02ff870d8d6354206aa1baae"
+        "name": "Ascension-R-0.4.5-kit-win64.zip",
+        "sha256": "b99e2725b2539c0833a3ac4febcc3ce39653df36c8797c9d15945ff338f7004a"
       }
     },
     "size_text": "150 MB",
-    "stars": 260,
+    "stars": 261,
     "license": "NOASSERTION"
   },
   {
@@ -3491,7 +3491,7 @@
       }
     },
     "size_text": "38 MB",
-    "stars": 4297,
+    "stars": 4298,
     "license": "NOASSERTION"
   },
   {
@@ -3536,7 +3536,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 1887,
+    "stars": 1890,
     "license": ""
   },
   {
@@ -3569,7 +3569,7 @@
       }
     },
     "size_text": "38 MB",
-    "stars": 1065,
+    "stars": 1069,
     "license": "GPL-3.0"
   },
   {
@@ -3608,7 +3608,7 @@
       }
     },
     "size_text": "81 MB",
-    "stars": 876,
+    "stars": 879,
     "license": "GPL-3.0"
   },
   {
@@ -3626,8 +3626,8 @@
     "adds": "",
     "needs": "Sua cópia de Pokémon Crystal (Game Boy Color).",
     "saves": [],
-    "tag": "v0.8.73",
-    "released": "2026-12-19",
+    "tag": "v0.8.75",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux",
@@ -3640,19 +3640,19 @@
     },
     "files": {
       "windows": {
-        "name": "Gen2Recomped-0.8.73-windows.zip",
-        "sha256": "50880ff9fdda6b97b314b120eb6ac260a9fc0088693b454aeb8f3a9ce2898025"
+        "name": "Gen2Recomped-0.8.75-windows.zip",
+        "sha256": "1cd623d505a0e1bcfccde45161b8fe22e4ac441f05f59a344f8585339f052869"
       },
       "linux": {
-        "name": "Gen2Recomped-0.8.73-linux.zip",
-        "sha256": "64d872a5776afeb1bd1c04db435f66de739fca8b1874407ffaec32c09b337785"
+        "name": "Gen2Recomped-0.8.75-linux.zip",
+        "sha256": "b7d22ae3e406381ae212bb1fb5f620776cff5a3c4db4e858e3126102819e00fa"
       },
       "macos": {
-        "name": "Gen2Recomped-0.8.73-macos.zip",
-        "sha256": "b0f708e8a07da728c0f2fa1995cb34cda618e7e4fb594dcb7793a5d318811c8a"
+        "name": "Gen2Recomped-0.8.75-macos.zip",
+        "sha256": "ee2220fdbe47c23769de29a823f295abfd8f55d8d7500b4ec0cca5051f2683d8"
       }
     },
-    "size_text": "79 MB",
+    "size_text": "81 MB",
     "stars": 496,
     "license": "NOASSERTION"
   },
@@ -3692,7 +3692,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 493,
+    "stars": 494,
     "license": "GPL-3.0"
   },
   {
@@ -3764,7 +3764,7 @@
       }
     },
     "size_text": "136 MB",
-    "stars": 434,
+    "stars": 437,
     "license": "GPL-3.0"
   },
   {
@@ -3803,7 +3803,7 @@
       }
     },
     "size_text": "19 MB",
-    "stars": 284,
+    "stars": 290,
     "license": "MIT"
   },
   {
@@ -3875,7 +3875,7 @@
       }
     },
     "size_text": "133 MB",
-    "stars": 206,
+    "stars": 207,
     "license": "GPL-3.0"
   },
   {
@@ -3920,7 +3920,7 @@
       }
     },
     "size_text": "52 MB",
-    "stars": 158,
+    "stars": 160,
     "license": "GPL-3.0"
   },
   {
@@ -3992,7 +3992,7 @@
       }
     },
     "size_text": "7 MB",
-    "stars": 124,
+    "stars": 126,
     "license": "GPL-3.0"
   },
   {
@@ -4070,7 +4070,7 @@
       }
     },
     "size_text": "6 MB",
-    "stars": 89,
+    "stars": 90,
     "license": "NOASSERTION"
   },
   {
@@ -4175,7 +4175,7 @@
       }
     },
     "size_text": "4 MB",
-    "stars": 73,
+    "stars": 74,
     "license": ""
   },
   {
@@ -4232,8 +4232,8 @@
     "adds": "",
     "needs": "Sua cópia de Conker: Live & Reloaded (Xbox).",
     "saves": [],
-    "tag": "v7.0.0",
-    "released": "2026-12-05",
+    "tag": "v8.0.1",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -4244,16 +4244,16 @@
     },
     "files": {
       "windows": {
-        "name": "LiveAndRecompiled-v7.0.0-windows-x86_64.zip",
-        "sha256": "61d55a75b5c8a1a10b2d19bea68dfab423ce596b6fc35f5b2623253729be4877"
+        "name": "LiveAndRecompiled-v8.0.1-windows-x86_64.zip",
+        "sha256": "bf27d5b128a0cf2bd6da009cc0763837ff480423f41bd4a9d1de81d016c07491"
       },
       "linux": {
-        "name": "LiveAndRecompiled-v7.0.0-linux-x86_64.tar.gz",
-        "sha256": "b370c18cf87f566590df215248c91369d5252ddbf8f69b119e14c3c4cc68178a"
+        "name": "LiveAndRecompiled-v8.0.1-linux-x86_64.tar.gz",
+        "sha256": "fd837e91ad3a650570f54f263de956bef95e224130537934a3c22471eef16faf"
       }
     },
-    "size_text": "136 MB",
-    "stars": 82,
+    "size_text": "97 MB",
+    "stars": 83,
     "license": "GPL-3.0"
   },
   {
@@ -4398,7 +4398,7 @@
       }
     },
     "size_text": "171 MB",
-    "stars": 605
+    "stars": 606
   },
   {
     "id": "yfm-redecomp",
@@ -4436,7 +4436,7 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 371
+    "stars": 372
   },
   {
     "id": "khdays-port",
@@ -4469,7 +4469,7 @@
       }
     },
     "size_text": "31 MB",
-    "stars": 270
+    "stars": 271
   },
   {
     "id": "rayman3-hd-recompiled",
@@ -4524,8 +4524,8 @@
     "adds": "",
     "needs": "Sua cópia de Monster Hunter Generations Ultimate (Nintendo Switch), versão 1.4.0, já extraída nas pastas exefs e romfs.",
     "saves": [],
-    "tag": "0.23.2",
-    "released": "2026-12-19",
+    "tag": "0.23.5",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -4536,16 +4536,16 @@
     },
     "files": {
       "windows": {
-        "name": "Windows-MHGURecomp.0.23.2.zip",
-        "sha256": "c9bb260721f55a24991c27459b8add917d771c7c2e88acd61eba5c2751023cdc"
+        "name": "Windows-MHGURecomp.0.23.5.zip",
+        "sha256": "a0e7517cdc954eaeb77a1822159468400cd28dab2163f0200ba3a8cd9a9b5f25"
       },
       "linux": {
-        "name": "Linux-MHGURecomp.0.23.2.tar.gz",
-        "sha256": "4b8cec10d61cc266cedbea3ecb581e18e5cf9196fccab270d0b3540d2fdca37c"
+        "name": "Linux-MHGURecomp.0.23.5.tar.gz",
+        "sha256": "3814249fa1a222d209baa56614480219550dbb6e945e33b76ca5cb752c48606b"
       }
     },
     "size_text": "48 MB",
-    "stars": 970,
+    "stars": 976,
     "handoff": {
       "kind": "folder",
       "folder": "data"
@@ -4573,8 +4573,8 @@
     "adds": "",
     "needs": "Sua cópia de Dragon Ball Z: Budokai Tenkaichi 3 (mod Tenkaichi 4) (PlayStation 2).",
     "saves": [],
-    "tag": "v0.1.40.0-R5.2",
-    "released": "2026-12-18",
+    "tag": "v0.1.40.0-R5.4",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -4586,11 +4586,11 @@
     "files": {
       "windows": {
         "name": "BT4decomp-windows-x64.zip",
-        "sha256": "ca9670a9a5ffbbcdfb822ad201bcb25556f615ca750b242e2e82d8bd9f389ead"
+        "sha256": "94993c413d537bbb1b2a7e7066acb1c001deb76b0f507eecae41b0ee14dd0f67"
       },
       "linux": {
         "name": "BT4decomp-linux-x64.zip",
-        "sha256": "87b7c1f73278246efcebd22872bff2df9752c62e86479280949edd555f2afe69"
+        "sha256": "898311e6760cf51b286fabafbdb502cd027042f47174cb15a2eddb7811086521"
       }
     },
     "size_text": "757 MB",
@@ -4677,7 +4677,7 @@
       }
     },
     "size_text": "159 MB",
-    "stars": 733,
+    "stars": 740,
     "license": "GPL-3.0"
   },
   {
@@ -4699,8 +4699,8 @@
     ],
     "start": "game/xc2.exe",
     "kind": "installer",
-    "tag": "v0.1.15",
-    "released": "2026-12-02",
+    "tag": "v0.1.16",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -4711,16 +4711,16 @@
     },
     "files": {
       "windows": {
-        "name": "XC2-Setup-0.1.15-windows.zip",
-        "sha256": "2447234a6887f8cc2f6c8a13cee6d91e6376f37827ebe8aa694c6196ce357387"
+        "name": "XC2-Setup-0.1.16-windows.zip",
+        "sha256": "3f2c5427018dcc8a9a9dadb17acad727ce507b356328105c2989df76361d68ff"
       },
       "linux": {
-        "name": "XC2-Setup-0.1.15-linux.AppImage",
-        "sha256": "8d513fb2dfd185a191394a151e5f86600e0421214d0ed132e11172418de784c1"
+        "name": "XC2-Setup-0.1.16-linux.AppImage",
+        "sha256": "5944c21c3a122a6f584b5c6fa7961ffbb6952b9bd2dc55742709c023f9a40e16"
       }
     },
-    "size_text": "183 MB",
-    "stars": 459,
+    "size_text": "184 MB",
+    "stars": 460,
     "license": "MIT"
   },
   {
@@ -4760,7 +4760,7 @@
       }
     },
     "size_text": "52 MB",
-    "stars": 402,
+    "stars": 404,
     "license": "GPL-3.0"
   },
   {
@@ -4803,7 +4803,7 @@
       }
     },
     "size_text": "19 MB",
-    "stars": 178,
+    "stars": 185,
     "license": "NOASSERTION"
   },
   {
@@ -4910,8 +4910,8 @@
       "{install}/tm2pc.ini"
     ],
     "start": "OpenTM2.exe",
-    "tag": "v1.1.27",
-    "released": "2026-12-19",
+    "tag": "v1.1.29",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -4922,12 +4922,12 @@
     },
     "files": {
       "windows": {
-        "name": "OpenTM2-v1.1.27-Windows-x64.zip",
-        "sha256": "ebe366ddac1c92d9d87881ba109ef05a40509150d5db382dc8a554598568826e"
+        "name": "OpenTM2-v1.1.29-Windows-x64.zip",
+        "sha256": "785032b5e7004d5a91c83bfaaf14469951a797464010a3de2123c1890da787ea"
       },
       "linux": {
         "name": "OpenTM2-Linux-x86_64.AppImage",
-        "sha256": "28239b8a4c9d0c0536b51096456e38cbda129a26d3c2e0fe7ea02624f7fb4cee"
+        "sha256": "3e1d5872ace16f1dc27049cb7906cb3501bcf974b6e94e84673e383f06c73e61"
       }
     },
     "size_text": "19 MB",
@@ -4980,7 +4980,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 139,
+    "stars": 140,
     "license": "GPL-3.0"
   },
   {
@@ -5001,8 +5001,8 @@
       "{install}/game/save"
     ],
     "start": "game/smrpg-recomp.exe",
-    "tag": "0.69.1-beta",
-    "released": "2026-12-18",
+    "tag": "0.69.2-beta",
+    "released": "2026-12-21",
     "systems": [
       "windows",
       "linux"
@@ -5013,16 +5013,16 @@
     },
     "files": {
       "windows": {
-        "name": "SMRPG-Recomp-0.69.1-beta-Windows-x64.zip",
-        "sha256": "42908fa2fdfd134560a47065fe35a1ca4950aea8da9b2a4e56a324689b787f7a"
+        "name": "SMRPG-Recomp-0.69.2-beta-Windows-x64.zip",
+        "sha256": "d9ac7fd37c17469f093eb22b0f155c60b16f4a79ec97f8866c3e35766d2fa92a"
       },
       "linux": {
-        "name": "SMRPG-Recomp-0.69.1-beta-Linux-x64.AppImage",
-        "sha256": "36ef41b8f710b9e1a97fc2bb17b8af777efee61d0da0c0731e556c3a93cc33de"
+        "name": "SMRPG-Recomp-0.69.2-beta-Linux-x64.AppImage",
+        "sha256": "d07fa374b00ede2635c2f24b6bb5ac6b96dfde5b5d45c5c4d5bf98c7aa15c074"
       }
     },
     "size_text": "170 MB",
-    "stars": 131,
+    "stars": 132,
     "license": "MIT"
   },
   {
@@ -5043,8 +5043,8 @@
       "{install}/Saves"
     ],
     "start": "THPSource2.exe",
-    "tag": "v1.1.0",
-    "released": "2026-12-17",
+    "tag": "v1.2.0",
+    "released": "2026-12-20",
     "systems": [
       "windows",
       "linux"
@@ -5056,11 +5056,11 @@
     "files": {
       "windows": {
         "name": "thpsource2-win64.zip",
-        "sha256": "49774fdfa63950294bed10622ad83645262f35ceda8b7af8030facea35fec308"
+        "sha256": "f354d4ecacca8067dc8f44ef1638726d2361672b23bd7bc9115ea5966806f7a8"
       },
       "linux": {
         "name": "thpsource2-linux-x86_64.tar.gz",
-        "sha256": "283a57d1660e01dc78fded31e7ede4abdabfd37f8e28cdadfc1d5413d3c602a1"
+        "sha256": "c311cbb23576b22a7ee436049029c83822421e5c7d916d4b7e548e4f1f4efb93"
       }
     },
     "size_text": "10 MB",
@@ -5106,7 +5106,7 @@
       }
     },
     "size_text": "27 MB",
-    "stars": 45,
+    "stars": 47,
     "license": "GPL-3.0"
   }
 ]
