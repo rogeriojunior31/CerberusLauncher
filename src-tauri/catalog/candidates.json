@@ -35,7 +35,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 981
+    "stars": 988
   },
   {
     "id": "kartpad",
@@ -52,8 +52,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.8.15",
-    "released": "2026-12-18",
+    "tag": "v0.8.16",
+    "released": "2026-12-25",
     "systems": [
       "windows"
     ],
@@ -62,12 +62,12 @@
     },
     "files": {
       "windows": {
-        "name": "KartPad-v0.8.15-notices.zip",
+        "name": "KartPad-v0.8.16-notices.zip",
         "sha256": "8971cb9609dbfdca11424f6248f46ec960ae43280ff774ff92e6887308f2e371"
       }
     },
     "size_text": "1 MB",
-    "stars": 793
+    "stars": 794
   },
   {
     "id": "gtav-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 482
+    "stars": 497
   },
   {
     "id": "xcx-recomp",
@@ -122,8 +122,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.2.0",
-    "released": "2026-12-17",
+    "tag": "v0.2.1",
+    "released": "2026-12-23",
     "systems": [
       "windows",
       "linux"
@@ -134,48 +134,16 @@
     },
     "files": {
       "windows": {
-        "name": "XCX-Setup-0.2.0-windows.zip",
-        "sha256": "6490d3cfed30b5d65ac07bd19f7598ed4fc0d669765853a4569f30fe962da32e"
+        "name": "XCX-Setup-0.2.1-windows.zip",
+        "sha256": "4905ff193508d5b2f89eb17832fbcdfee0b5c3f166804d5e594d96fa02a45a17"
       },
       "linux": {
-        "name": "XCX-Setup-0.2.0-linux.AppImage",
-        "sha256": "bb5846d2f3faf9ba8d6659bd0716984ec50ec4b149ee50313b22c58ff1befeb0"
+        "name": "XCX-Setup-0.2.1-linux.AppImage",
+        "sha256": "c4f44ef6cc3e2430a59bd868fd577cc9f5aad6ac5a79516e41bcdf53dd111f13"
       }
     },
     "size_text": "144 MB",
-    "stars": 470
-  },
-  {
-    "id": "nfsu2recomp",
-    "title": "nfsu2recomp",
-    "name": "NFSU2Recomp",
-    "repo": "TalhaMudo/NFSU2Recomp",
-    "about": "Play Need for Speed: Underground 2 natively on Apple Silicon Macs (M1+). Static recompilation of the PC game (x86, Direct3D 9) to ARM64 + Metal: no Wine, CrossOver or emulator; 119 fps vs 10-15 fps under Wine. Bring your own copy; no game code or assets included.",
-    "license": "NOASSERTION",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v2.8-2026.12.02",
-    "released": "2026-12-02",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "NFSU2.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "NFSU2.zip",
-        "sha256": "3b91fc6c66828f956ef91bf23099c8f6dd5212e0b1ba11ff7b06e8c004ee0362"
-      }
-    },
-    "size_text": "95 MB",
-    "stars": 400
+    "stars": 481
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -219,7 +187,39 @@
       }
     },
     "size_text": "13 MB",
-    "stars": 382
+    "stars": 414
+  },
+  {
+    "id": "nfsu2recomp",
+    "title": "nfsu2recomp",
+    "name": "NFSU2Recomp",
+    "repo": "TalhaMudo/NFSU2Recomp",
+    "about": "Play Need for Speed: Underground 2 natively on Apple Silicon Macs (M1+). Static recompilation of the PC game (x86, Direct3D 9) to ARM64 + Metal: no Wine, CrossOver or emulator; 119 fps vs 10-15 fps under Wine. Bring your own copy; no game code or assets included.",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2.8-2026.12.02",
+    "released": "2026-12-02",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "NFSU2.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "NFSU2.zip",
+        "sha256": "3b91fc6c66828f956ef91bf23099c8f6dd5212e0b1ba11ff7b06e8c004ee0362"
+      }
+    },
+    "size_text": "95 MB",
+    "stars": 407
   },
   {
     "id": "switchwakerhd",
@@ -263,7 +263,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 355
+    "stars": 362
   },
   {
     "id": "projectrecity",
@@ -280,22 +280,22 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "recity-2026.12.18.2",
-    "released": "2026-12-18",
+    "tag": "recity-2026.12.25.2",
+    "released": "2026-12-25",
     "systems": [
       "windows"
     ],
     "assets": {
-      "windows": "ReCity-2026.12.18.2-windows.zip"
+      "windows": "ReCity-2026.12.25.2-windows.zip"
     },
     "files": {
       "windows": {
-        "name": "ReCity-2026.12.18.2-windows.zip",
-        "sha256": "5cc0bbdefe3b56137101ca10afce9e30d9392da17af736556b653fd83d5a140d"
+        "name": "ReCity-2026.12.25.2-windows.zip",
+        "sha256": "553fc1dcd3121f65ab3dce512e68142bb7e734f3a5d58561166808d9e6ebf3e1"
       }
     },
-    "size_text": "247 MB",
-    "stars": 328
+    "size_text": "269 MB",
+    "stars": 332
   },
   {
     "id": "bo2-mac",
@@ -327,7 +327,39 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 314
+    "stars": 315
+  },
+  {
+    "id": "longshot-oberon",
+    "title": "longshot-oberon",
+    "name": "longshot oberon",
+    "repo": "rimidalv333/longshot-oberon",
+    "about": "Port of Longshot targeting 0400486024*** rev 1.1.1 NS2 for Oberon APU optimised for RDNA2-class GPU (compute shaders) and a stable 30 (up to 60 with framegen) on PS5. Build on Linux/Windows/MacOS - No copyrighted files included",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v4.5.0",
+    "released": "2026-12-25",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "longshot-oberon-*.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "longshot-oberon-4.5.0.zip",
+        "sha256": "2815f530418014a12c6c2b266e95b9efe81f27267dd055bd5840e36264a9794c"
+      }
+    },
+    "size_text": "438 MB",
+    "stars": 298
   },
   {
     "id": "shizzox",
@@ -371,39 +403,7 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 293
-  },
-  {
-    "id": "longshot-oberon",
-    "title": "longshot-oberon",
-    "name": "longshot oberon",
-    "repo": "rimidalv333/longshot-oberon",
-    "about": "Port of Longshot targeting 0400486024*** rev 1.1.1 NS2 for Oberon APU optimised for RDNA2-class GPU (compute shaders) and a stable 30 (up to 60 with framegen) on PS5. Build on Linux/Windows/MacOS - No copyrighted files included",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v4.0.2",
-    "released": "2026-12-21",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "longshot-oberon-*.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "longshot-oberon-4.0.2.zip",
-        "sha256": "5f155e37ceb79c4b64c20fb844f50c212ffaee9658a4c3df8b10271bc131134c"
-      }
-    },
-    "size_text": "432 MB",
-    "stars": 227
+    "stars": 294
   },
   {
     "id": "project-pyrrhus",
@@ -435,7 +435,45 @@
       }
     },
     "size_text": "158 MB",
-    "stars": 227
+    "stars": 229
+  },
+  {
+    "id": "jet2",
+    "title": "jet2",
+    "name": "Jet2",
+    "repo": "2Jet2Set/Jet2",
+    "about": "Jet Set Radio Future for PC, Mac, Linux and Android: a source port from a 100% byte-matching decompilation, with 64-player multiplayer",
+    "license": "",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.10.3",
+    "released": "2026-12-24",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "Jet2-*-windows.zip",
+      "linux": "Jet2-*-linux.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "Jet2-v0.10.3-windows.zip",
+        "sha256": "98832f185300fb198c155983290338dabe359ab221c5ee05160992abad38d7a6"
+      },
+      "linux": {
+        "name": "Jet2-v0.10.3-linux.AppImage",
+        "sha256": "927af235a5b5e9c8e79739e24d21b8a2d80825d04f60a5e448f101d21e2355be"
+      }
+    },
+    "size_text": "18 MB",
+    "stars": 200
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -467,7 +505,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 182
+    "stars": 186
   },
   {
     "id": "gta-stories-recompiled",
@@ -499,7 +537,7 @@
       }
     },
     "size_text": "22 MB",
-    "stars": 155
+    "stars": 160
   },
   {
     "id": "medievil-dans-revival",
@@ -537,7 +575,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 130
+    "stars": 139
   },
   {
     "id": "resident-evil-4-native-port",
@@ -569,15 +607,15 @@
       }
     },
     "size_text": "11 MB",
-    "stars": 126
+    "stars": 132
   },
   {
-    "id": "jet2",
-    "title": "jet2",
-    "name": "Jet2",
-    "repo": "2Jet2Set/Jet2",
-    "about": "Jet Set Radio Future for PC, Mac, Linux and Android: a source port from a 100% byte-matching decompilation, with 64-player multiplayer",
-    "license": "",
+    "id": "ultimate-mortal-kombat-3-ios-decompiled",
+    "title": "ultimate-mortal-kombat-3-ios-decompiled",
+    "name": "Ultimate Mortal Kombat 3 iOS Decompiled",
+    "repo": "MaryNCRT/Ultimate-Mortal-Kombat-3-iOS-Decompiled",
+    "about": "Decompiled Ultimate Mortal Kombat 3 (iOS v1.2.59) with a playable native PC port featuring DirectX, Vulkan, OpenGL, widescreen support, HD textures, and multiplayer. Original game assets required.",
+    "license": "NOASSERTION",
     "game": "",
     "console": "",
     "origin": "",
@@ -586,28 +624,28 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.9.21",
-    "released": "2026-12-21",
+    "tag": "v0.8.6-beta",
+    "released": "2026-12-24",
     "systems": [
       "windows",
       "linux"
     ],
     "assets": {
-      "windows": "Jet2-*-windows.zip",
-      "linux": "Jet2-*-linux.tar.gz"
+      "windows": "UMK3-PC-0.8.6.zip",
+      "linux": "UMK3-PC-0.8.6-linux-x64.tar.gz"
     },
     "files": {
       "windows": {
-        "name": "Jet2-v0.9.21-windows.zip",
-        "sha256": "6c81b29dab3d309ef8f7cc18be48bf29ff643f26621c163dbc2e65d3c4e9bd8c"
+        "name": "UMK3-PC-0.8.6.zip",
+        "sha256": "b9ee53dc5106ce331893dd4ba63577c34624f755b6f9fb786040067bcf075fcc"
       },
       "linux": {
-        "name": "Jet2-v0.9.21-linux.tar.gz",
-        "sha256": "5e2de6649f1c5bfe33a7d9e2847d0b42cfa49b7e1fd23a010d091109b85aeb2b"
+        "name": "UMK3-PC-0.8.6-linux-x64.tar.gz",
+        "sha256": "7093117bc5c692ca0fcbedc7f14e616230670dcd26dda8ff547e4c922be8c4bf"
       }
     },
-    "size_text": "30 MB",
-    "stars": 85
+    "size_text": "150 MB",
+    "stars": 95
   },
   {
     "id": "dq9recompiled",
@@ -624,8 +662,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.1.4",
-    "released": "2026-12-08",
+    "tag": "v1.2.1",
+    "released": "2026-12-26",
     "systems": [
       "windows",
       "linux"
@@ -636,16 +674,16 @@
     },
     "files": {
       "windows": {
-        "name": "DQ9Recompiled-v1.1.4-win-amd64.zip",
-        "sha256": "e0382d27037f1dbb9d7c221fc4c3e8cffb921786c0c6eaed44ed5ff3295b45d0"
+        "name": "DQ9Recompiled-v1.2.1-win-amd64.zip",
+        "sha256": "64fab93fef2d73984430abf2d0b66c6e702b3558ae1d290c39b9308fc7452829"
       },
       "linux": {
-        "name": "DQ9Recompiled-v1.1.4-linux-amd64.tar.gz",
-        "sha256": "0869a378f9a982deeab5db1aea4ef4cec154c22f798dbae69153cf8206e93a88"
+        "name": "DQ9Recompiled-v1.2.1-linux-amd64.tar.gz",
+        "sha256": "76064e7fdc10fd8d4972b7ac25fdc8687432b17a19f380ae496eea8389db77cc"
       }
     },
-    "size_text": "129 MB",
-    "stars": 70
+    "size_text": "130 MB",
+    "stars": 73
   },
   {
     "id": "sonic-advance-2-redux",
@@ -662,13 +700,13 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "1.1.0",
-    "released": "2026-12-20",
+    "tag": "1.1.1",
+    "released": "2026-12-24",
     "systems": [
       "windows"
     ],
     "assets": {
-      "windows": "Redux.Launcher.*.exe"
+      "windows": "Redux.Launcher.1.1.0.exe"
     },
     "files": {
       "windows": {
@@ -677,7 +715,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 42
+    "stars": 44
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -694,8 +732,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2026.12.19.28.1",
-    "released": "2026-12-19",
+    "tag": "v2026.12.22.29.1",
+    "released": "2026-12-22",
     "systems": [
       "windows"
     ],
@@ -705,11 +743,11 @@
     "files": {
       "windows": {
         "name": "mm3-builder-windows.exe",
-        "sha256": "b47f66f4bc8247427ef8936836b599f2ae9c2b4eca4d619bdde1c34979970fd4"
+        "sha256": "708d5b8211c6b81ff0771164e48d8bbdf8b5602800c4e069575039bb0b3dd631"
       }
     },
-    "size_text": "12 MB",
-    "stars": 36
+    "size_text": "8 MB",
+    "stars": 37
   },
   {
     "id": "mkdsrust",
@@ -747,7 +785,7 @@
       }
     },
     "size_text": "9 MB",
-    "stars": 26
+    "stars": 31
   },
   {
     "id": "ducktales-recompiled",
@@ -818,5 +856,49 @@
     },
     "size_text": "144 MB",
     "stars": 21
+  },
+  {
+    "id": "blocksphere",
+    "title": "blocksphere",
+    "name": "Blocksphere",
+    "repo": "djultra64/Blocksphere",
+    "about": "A community Tetrisphere PC port for Linux and Windows through static recompilation.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.3.2",
+    "released": "2026-12-26",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "Blocksphere-*-Windows-x64.zip",
+      "linux": "Blocksphere-*-Linux-x64.AppImage",
+      "macos": "Blocksphere-*-macOS-x86_64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "Blocksphere-v1.3.2-Windows-x64.zip",
+        "sha256": "82dc854d3f445b4f8dbb0e521560b5e01a7b76dca785a8f43a4d08a01807a0a8"
+      },
+      "linux": {
+        "name": "Blocksphere-v1.3.2-Linux-x64.AppImage",
+        "sha256": "8e2d5b93a4f18efa2e796682dfe1394393f9761b1af9789e345602a45a54476e"
+      },
+      "macos": {
+        "name": "Blocksphere-v1.3.2-macOS-x86_64.zip",
+        "sha256": "a445c50eaf631190245e7bd5c0993d72e9ddeba792e2cc0e0e5da8ce39e4cfce"
+      }
+    },
+    "size_text": "14 MB",
+    "stars": 20
   }
 ]
