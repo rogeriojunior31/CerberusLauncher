@@ -35,7 +35,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 989
+    "stars": 988
   },
   {
     "id": "kartpad",
@@ -52,8 +52,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.8.16",
-    "released": "2026-12-25",
+    "tag": "v0.8.17",
+    "released": "2026-12-28",
     "systems": [
       "windows"
     ],
@@ -62,12 +62,12 @@
     },
     "files": {
       "windows": {
-        "name": "KartPad-v0.8.16-notices.zip",
-        "sha256": "8971cb9609dbfdca11424f6248f46ec960ae43280ff774ff92e6887308f2e371"
+        "name": "KartPad-v0.8.17-notices.zip",
+        "sha256": "034981a89151dc4a9d271b85bbded5fbcf781e2b9ccc8d58b4b9b449979882e0"
       }
     },
     "size_text": "1 MB",
-    "stars": 795
+    "stars": 798
   },
   {
     "id": "gtav-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 498
+    "stars": 504
   },
   {
     "id": "xcx-recomp",
@@ -143,7 +143,7 @@
       }
     },
     "size_text": "144 MB",
-    "stars": 483
+    "stars": 484
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -175,7 +175,7 @@
     "files": {
       "windows": {
         "name": "GTA-SA-PS2-Recompiled-0.1.3-Windows-x64.zip",
-        "sha256": "623f344e8e17faeaffabe66e1fd43941088ca83d5f82412ba03c815f8f591fcb"
+        "sha256": "76080d17d9a8860ceca89f16243a14c999e160c3512d2247030feb93169133a8"
       },
       "linux": {
         "name": "GTA-SA-PS2-Recompiled-0.1.3-Linux-x64.AppImage",
@@ -183,11 +183,11 @@
       },
       "macos": {
         "name": "GTA-SA-PS2-Recompiled-0.1.3-macOS.zip",
-        "sha256": "d408dbdfb3b4300aefddce386d0aa62aa98d19c30c8ef00243c71134f1915d37"
+        "sha256": "0208fee75991bca0795fd02572c19c1ab3e515385398cefc9a3c7ff60845a33f"
       }
     },
     "size_text": "310 MB",
-    "stars": 417
+    "stars": 427
   },
   {
     "id": "nfsu2recomp",
@@ -204,8 +204,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.9-2026.12.27",
-    "released": "2026-12-26",
+    "tag": "v2.10-2026.12.29",
+    "released": "2026-12-28",
     "systems": [
       "windows"
     ],
@@ -215,7 +215,7 @@
     "files": {
       "windows": {
         "name": "NFSU2.zip",
-        "sha256": "06241b8378d221e6198d217eae58342d1359068aea2ec9c4f51fb8a719da7c5c"
+        "sha256": "a748928b89affab9b2901fb77f397fa3466a8fa413ca77bc0ca143fd429297ed"
       }
     },
     "size_text": "98 MB",
@@ -263,7 +263,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 362
+    "stars": 365
   },
   {
     "id": "projectrecity",
@@ -295,39 +295,7 @@
       }
     },
     "size_text": "269 MB",
-    "stars": 332
-  },
-  {
-    "id": "bo2-mac",
-    "title": "bo2-mac",
-    "name": "bo2 mac",
-    "repo": "adrbn/bo2-mac",
-    "about": "Call of Duty: Black Ops II statically recompiled from 32-bit x86 Windows to native ARM64 macOS: Remill → LLVM IR, a hand-written Win32 runtime, Direct3D 11 drawn by Metal. No Wine, no game files.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.4.2",
-    "released": "2026-12-12",
-    "systems": [
-      "macos"
-    ],
-    "assets": {
-      "macos": "bo2-mac.zip"
-    },
-    "files": {
-      "macos": {
-        "name": "bo2-mac.zip",
-        "sha256": "6ece2f8fd691c67a62ac281b7ed4a61c93814c9668c35178ad762478c4b78786"
-      }
-    },
-    "size_text": "99 MB",
-    "stars": 315
+    "stars": 331
   },
   {
     "id": "longshot-oberon",
@@ -359,7 +327,39 @@
       }
     },
     "size_text": "438 MB",
-    "stars": 311
+    "stars": 328
+  },
+  {
+    "id": "bo2-mac",
+    "title": "bo2-mac",
+    "name": "bo2 mac",
+    "repo": "adrbn/bo2-mac",
+    "about": "Call of Duty: Black Ops II statically recompiled from 32-bit x86 Windows to native ARM64 macOS: Remill → LLVM IR, a hand-written Win32 runtime, Direct3D 11 drawn by Metal. No Wine, no game files.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.4.2",
+    "released": "2026-12-12",
+    "systems": [
+      "macos"
+    ],
+    "assets": {
+      "macos": "bo2-mac.zip"
+    },
+    "files": {
+      "macos": {
+        "name": "bo2-mac.zip",
+        "sha256": "6ece2f8fd691c67a62ac281b7ed4a61c93814c9668c35178ad762478c4b78786"
+      }
+    },
+    "size_text": "99 MB",
+    "stars": 320
   },
   {
     "id": "shizzox",
@@ -473,7 +473,7 @@
       }
     },
     "size_text": "18 MB",
-    "stars": 207
+    "stars": 215
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -537,7 +537,7 @@
       }
     },
     "size_text": "22 MB",
-    "stars": 162
+    "stars": 165
   },
   {
     "id": "medievil-dans-revival",
@@ -607,7 +607,7 @@
       }
     },
     "size_text": "11 MB",
-    "stars": 133
+    "stars": 134
   },
   {
     "id": "ultimate-mortal-kombat-3-ios-decompiled",
@@ -683,7 +683,7 @@
       }
     },
     "size_text": "130 MB",
-    "stars": 73
+    "stars": 75
   },
   {
     "id": "sonic-advance-2-redux",
@@ -715,7 +715,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 45
+    "stars": 46
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -747,7 +747,45 @@
       }
     },
     "size_text": "8 MB",
-    "stars": 37
+    "stars": 38
+  },
+  {
+    "id": "conker-decomp",
+    "title": "conker-decomp",
+    "name": "conker decomp",
+    "repo": "sholdee/conker-decomp",
+    "about": "Conker's Bad Fur Day (N64) matching decompilation and Sloprano 64, a native PC port for Windows and Linux. Conker Explorer views and exports the game's assets in your browser.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.1.4",
+    "released": "2026-12-27",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "Sloprano64-*.exe",
+      "linux": "Sloprano64-*-x86_64.AppImage"
+    },
+    "files": {
+      "windows": {
+        "name": "Sloprano64-1.1.4.exe",
+        "sha256": "fca52c8b81a89c2f864e1bb98239dc5fa4392b7de77e277864e6bd437b502449"
+      },
+      "linux": {
+        "name": "Sloprano64-1.1.4-x86_64.AppImage",
+        "sha256": "8bf11e45c10f5d13cebe85a97d48b11dc446ce09364e4030492e16d180c89f1a"
+      }
+    },
+    "size_text": "35 MB",
+    "stars": 38
   },
   {
     "id": "mkdsrust",
@@ -788,44 +826,6 @@
     "stars": 31
   },
   {
-    "id": "conker-decomp",
-    "title": "conker-decomp",
-    "name": "conker decomp",
-    "repo": "sholdee/conker-decomp",
-    "about": "Conker's Bad Fur Day (N64) matching decompilation and Sloprano 64, a native PC port for Windows and Linux. Conker Explorer views and exports the game's assets in your browser.",
-    "license": "MIT",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v1.1.3",
-    "released": "2026-12-27",
-    "systems": [
-      "windows",
-      "linux"
-    ],
-    "assets": {
-      "windows": "Sloprano64-*.exe",
-      "linux": "Sloprano64-*-x86_64.AppImage"
-    },
-    "files": {
-      "windows": {
-        "name": "Sloprano64-1.1.3.exe",
-        "sha256": "33b2cfa508db918e18f66e3d6d5d5070eaf313c364e49d6927d14e2bc2dc4ed8"
-      },
-      "linux": {
-        "name": "Sloprano64-1.1.3-x86_64.AppImage",
-        "sha256": "366a4416a581cb010143f2d42b1f7c278028ef12f5e4ed8d1bc4b34e22ab2bc4"
-      }
-    },
-    "size_text": "35 MB",
-    "stars": 25
-  },
-  {
     "id": "ducktales-recompiled",
     "title": "ducktales-recompiled",
     "name": "ducktales recompiled",
@@ -855,7 +855,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 21
+    "stars": 22
   },
   {
     "id": "shinobido-wotn-recomp",
@@ -872,8 +872,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.11",
-    "released": "2026-12-21",
+    "tag": "v0.1.14",
+    "released": "2026-12-28",
     "systems": [
       "windows",
       "linux"
@@ -884,12 +884,12 @@
     },
     "files": {
       "windows": {
-        "name": "Shinobido_WOTN_Recomp-0.1.11-bozo.zip",
-        "sha256": "558cd4e08896b2d0c0cfccf3c9ed0769fbc91fb2f55dcc8e2593852f72461710"
+        "name": "Shinobido_WOTN_Recomp-0.1.14-bozo.zip",
+        "sha256": "b1b29ef13f7a5f0de565da4ff0ad259bf0f89ce2bd247948d93a2cdd403706f0"
       },
       "linux": {
-        "name": "Shinobido_WOTN_Recomp-0.1.11-linux.tar.gz",
-        "sha256": "4dd34c8df8fb3f2fc457472e0345ee3a7702f940786a5a89e34e86ef576c3655"
+        "name": "Shinobido_WOTN_Recomp-0.1.14-linux.tar.gz",
+        "sha256": "c5155877ddb30a7e70cc30dc5e4a9a7b553f790e0b5b9db9d16cc6e10648faf1"
       }
     },
     "size_text": "144 MB",
