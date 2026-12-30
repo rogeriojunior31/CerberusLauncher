@@ -35,7 +35,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 988
+    "stars": 993
   },
   {
     "id": "kartpad",
@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 798
+    "stars": 796
   },
   {
     "id": "gtav-recomp",
@@ -105,7 +105,7 @@
       }
     },
     "size_text": "150 MB",
-    "stars": 504
+    "stars": 507
   },
   {
     "id": "xcx-recomp",
@@ -143,7 +143,7 @@
       }
     },
     "size_text": "144 MB",
-    "stars": 484
+    "stars": 485
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -187,7 +187,7 @@
       }
     },
     "size_text": "310 MB",
-    "stars": 427
+    "stars": 436
   },
   {
     "id": "nfsu2recomp",
@@ -219,7 +219,7 @@
       }
     },
     "size_text": "98 MB",
-    "stars": 408
+    "stars": 410
   },
   {
     "id": "switchwakerhd",
@@ -263,7 +263,39 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 365
+    "stars": 367
+  },
+  {
+    "id": "longshot-oberon",
+    "title": "longshot-oberon",
+    "name": "longshot oberon",
+    "repo": "rimidalv333/longshot-oberon",
+    "about": "Port of Longshot targeting 0400486024*** rev 1.1.1 NS2 for Oberon APU optimised for RDNA2-class GPU (compute shaders) and a stable 60 (up to 120 with framegen) on PS5. Build on Linux/Windows/MacOS - No copyrighted files included",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v4.6.0",
+    "released": "2026-12-29",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "longshot-oberon-*.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "longshot-oberon-4.6.0.zip",
+        "sha256": "52b32bd2e1044a187c8331c95540ed0ef093287ffb6d308f7042cb2136619b49"
+      }
+    },
+    "size_text": "439 MB",
+    "stars": 344
   },
   {
     "id": "projectrecity",
@@ -280,54 +312,22 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "recity-2026.12.25.2",
-    "released": "2026-12-25",
+    "tag": "recity-2026.12.29",
+    "released": "2026-12-29",
     "systems": [
       "windows"
     ],
     "assets": {
-      "windows": "ReCity-2026.12.25.2-windows.zip"
+      "windows": "ReCity-2026.12.29-windows.zip"
     },
     "files": {
       "windows": {
-        "name": "ReCity-2026.12.25.2-windows.zip",
-        "sha256": "553fc1dcd3121f65ab3dce512e68142bb7e734f3a5d58561166808d9e6ebf3e1"
+        "name": "ReCity-2026.12.29-windows.zip",
+        "sha256": "060c51cf05e73a084dd98963ddbeb0bf061a486699452300179f29aa2f617dca"
       }
     },
-    "size_text": "269 MB",
-    "stars": 331
-  },
-  {
-    "id": "longshot-oberon",
-    "title": "longshot-oberon",
-    "name": "longshot oberon",
-    "repo": "rimidalv333/longshot-oberon",
-    "about": "Port of Longshot targeting 0400486024*** rev 1.1.1 NS2 for Oberon APU optimised for RDNA2-class GPU (compute shaders) and a stable 30 (up to 60 with framegen) on PS5. Build on Linux/Windows/MacOS - No copyrighted files included",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v4.5.0",
-    "released": "2026-12-25",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "longshot-oberon-*.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "longshot-oberon-4.5.0.zip",
-        "sha256": "2815f530418014a12c6c2b266e95b9efe81f27267dd055bd5840e36264a9794c"
-      }
-    },
-    "size_text": "438 MB",
-    "stars": 328
+    "size_text": "270 MB",
+    "stars": 330
   },
   {
     "id": "bo2-mac",
@@ -359,7 +359,7 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 320
+    "stars": 321
   },
   {
     "id": "shizzox",
@@ -403,7 +403,7 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 294
+    "stars": 295
   },
   {
     "id": "project-pyrrhus",
@@ -452,8 +452,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.10.4",
-    "released": "2026-12-26",
+    "tag": "v0.10.6",
+    "released": "2026-12-29",
     "systems": [
       "windows",
       "linux"
@@ -464,16 +464,16 @@
     },
     "files": {
       "windows": {
-        "name": "Jet2-v0.10.4-windows.zip",
-        "sha256": "db991f7f42aa5c8a0d467fa927b98c0be2b6e17fcce4bab9ed5ba40afbc55aa4"
+        "name": "Jet2-v0.10.6-windows.zip",
+        "sha256": "ebca63daaf8d83e9e27335774fbb28ff86571168c33af4e28d0a959e4ee5199a"
       },
       "linux": {
-        "name": "Jet2-v0.10.4-linux.AppImage",
-        "sha256": "7a9c9d43bec9e1e53270cc4f54eea2f5d6a30d200999d7625856b8ba18abe903"
+        "name": "Jet2-v0.10.6-linux.AppImage",
+        "sha256": "173754213f4a7c3ab8805ff0d6d3f0ea8558f3661bab65ba717984f06db44e89"
       }
     },
     "size_text": "18 MB",
-    "stars": 215
+    "stars": 218
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -537,7 +537,7 @@
       }
     },
     "size_text": "22 MB",
-    "stars": 165
+    "stars": 169
   },
   {
     "id": "medievil-dans-revival",
@@ -575,7 +575,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 140
+    "stars": 141
   },
   {
     "id": "resident-evil-4-native-port",
@@ -662,8 +662,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.2.1",
-    "released": "2026-12-26",
+    "tag": "v1.2.2",
+    "released": "2026-12-29",
     "systems": [
       "windows",
       "linux"
@@ -674,12 +674,12 @@
     },
     "files": {
       "windows": {
-        "name": "DQ9Recompiled-v1.2.1-win-amd64.zip",
-        "sha256": "64fab93fef2d73984430abf2d0b66c6e702b3558ae1d290c39b9308fc7452829"
+        "name": "DQ9Recompiled-v1.2.2-win-amd64.zip",
+        "sha256": "e7de90e0788abef31804f4720128f92cf51b381944771f633008b7711fb54467"
       },
       "linux": {
-        "name": "DQ9Recompiled-v1.2.1-linux-amd64.tar.gz",
-        "sha256": "76064e7fdc10fd8d4972b7ac25fdc8687432b17a19f380ae496eea8389db77cc"
+        "name": "DQ9Recompiled-v1.2.2-linux-amd64.tar.gz",
+        "sha256": "4271be26e6ed8576c2805d84fee49dd20daa4edb20011434ad9563e82bc59842"
       }
     },
     "size_text": "130 MB",
@@ -715,39 +715,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 46
-  },
-  {
-    "id": "midtown-madness-3-recomp",
-    "title": "midtown-madness-3-recomp",
-    "name": "midtown madness 3 recomp",
-    "repo": "MattSG/midtown-madness-3-recomp",
-    "about": "Native PC port of Midtown Madness 3 (Xbox) via static recompilation. Windows x64 playable, Linux x64 in testing. Bring your own disc. Experimental, AI-assisted.",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v2026.12.27.31.1",
-    "released": "2026-12-27",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "mm3-builder-windows.exe"
-    },
-    "files": {
-      "windows": {
-        "name": "mm3-builder-windows.exe",
-        "sha256": "c38a0f4ed37c41a8a2ce3bdfe6ed53296d45775587c058ff30f7b28563e60dd4"
-      }
-    },
-    "size_text": "8 MB",
-    "stars": 38
+    "stars": 47
   },
   {
     "id": "conker-decomp",
@@ -785,6 +753,38 @@
       }
     },
     "size_text": "35 MB",
+    "stars": 40
+  },
+  {
+    "id": "midtown-madness-3-recomp",
+    "title": "midtown-madness-3-recomp",
+    "name": "midtown madness 3 recomp",
+    "repo": "MattSG/midtown-madness-3-recomp",
+    "about": "Native PC port of Midtown Madness 3 (Xbox) via static recompilation. Windows x64 playable, Linux x64 in testing. Bring your own disc. Experimental, AI-assisted.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2026.12.27.31.1",
+    "released": "2026-12-27",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "mm3-builder-windows.exe"
+    },
+    "files": {
+      "windows": {
+        "name": "mm3-builder-windows.exe",
+        "sha256": "c38a0f4ed37c41a8a2ce3bdfe6ed53296d45775587c058ff30f7b28563e60dd4"
+      }
+    },
+    "size_text": "8 MB",
     "stars": 38
   },
   {
@@ -802,8 +802,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.6.10",
-    "released": "2026-12-18",
+    "tag": "v2.6.12",
+    "released": "2026-12-29",
     "systems": [
       "windows",
       "linux"
@@ -815,15 +815,15 @@
     "files": {
       "windows": {
         "name": "MKDSrust-windows-x64.zip",
-        "sha256": "139547cfbbdc6daf886ce1397749147fa731b1db2fb7daed1e76dfc36323ec0b"
+        "sha256": "e7b0419c8f0955be26709d7757bc4f898b4ff338fc870cfcb840a714fbeaba7e"
       },
       "linux": {
         "name": "MKDSrust-linux-x64.tar.gz",
-        "sha256": "5cb6ed6c3e3979445b5e51871288deaf93509a952d1dbb205753b6d2047f71c7"
+        "sha256": "d5411c8472cff2e35cd8319be93201dd73cf00ba5b10f60e8edd49ef9d7592a6"
       }
     },
     "size_text": "9 MB",
-    "stars": 31
+    "stars": 33
   },
   {
     "id": "ducktales-recompiled",
@@ -872,8 +872,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.14",
-    "released": "2026-12-28",
+    "tag": "v0.1.16",
+    "released": "2026-12-29",
     "systems": [
       "windows",
       "linux"
@@ -884,15 +884,15 @@
     },
     "files": {
       "windows": {
-        "name": "Shinobido_WOTN_Recomp-0.1.14-bozo.zip",
-        "sha256": "b1b29ef13f7a5f0de565da4ff0ad259bf0f89ce2bd247948d93a2cdd403706f0"
+        "name": "Shinobido_WOTN_Recomp-0.1.16-bozo.zip",
+        "sha256": "b60489f5323abcbb0198fda1af2e83a6fdcf7b806da5800b3e84243a469f181e"
       },
       "linux": {
-        "name": "Shinobido_WOTN_Recomp-0.1.14-linux.tar.gz",
-        "sha256": "c5155877ddb30a7e70cc30dc5e4a9a7b553f790e0b5b9db9d16cc6e10648faf1"
+        "name": "Shinobido_WOTN_Recomp-0.1.16-linux.tar.gz",
+        "sha256": "4706c15349e5f08ead7957e86921d4a237f2952bd30d8c3a4ccd2be58b302bf7"
       }
     },
-    "size_text": "144 MB",
+    "size_text": "150 MB",
     "stars": 21
   },
   {
@@ -937,6 +937,38 @@
       }
     },
     "size_text": "14 MB",
+    "stars": 20
+  },
+  {
+    "id": "dw3-native-port",
+    "title": "dw3-native-port",
+    "name": "dw3 native port",
+    "repo": "Feerdus95/dw3-native-port",
+    "about": "Native PC port of Digimon World 2003 (PS1, Europe) built from the dw3_decomp C code. Not an emulator, not a recompilation. Bring your own disc.",
+    "license": "MIT",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2.9.0",
+    "released": "2026-12-28",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "dw2003-native-x64-*.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "dw2003-native-x64-v2.9.0.zip",
+        "sha256": "fd96e1f89de305c6375b7d37f7d0e0050bd3d1304034157159e24c4e04cdcf94"
+      }
+    },
+    "size_text": "6 MB",
     "stars": 20
   }
 ]
