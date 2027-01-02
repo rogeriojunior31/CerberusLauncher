@@ -35,7 +35,7 @@
       }
     },
     "size_text": "45 MB",
-    "stars": 993
+    "stars": 999
   },
   {
     "id": "kartpad",
@@ -67,7 +67,7 @@
       }
     },
     "size_text": "1 MB",
-    "stars": 796
+    "stars": 797
   },
   {
     "id": "gtav-recomp",
@@ -84,8 +84,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.5.0",
-    "released": "2026-11-28",
+    "tag": "v0.6.2",
+    "released": "2026-12-31",
     "systems": [
       "windows",
       "linux"
@@ -97,15 +97,15 @@
     "files": {
       "windows": {
         "name": "gtav-recomp-windows-x64.zip",
-        "sha256": "fa01ec56916615bfc1ce860fd344928592c47a95cea5e4bad1cb9ff2d8d4613b"
+        "sha256": "9b31b0df7a66e9798ca92d2d0df82a20892717a116ab035b95961e3f87532f64"
       },
       "linux": {
         "name": "gtav-recomp-linux-x64.tar.gz",
-        "sha256": "ee5c82779917a92f069dadfbdc888f7466170f978b3c853f19ec4218c77d9ed4"
+        "sha256": "d198342d3aa8e3b0842caa7d1569955ce5bff13fc3dbaf3a259b26c664adeee8"
       }
     },
-    "size_text": "150 MB",
-    "stars": 507
+    "size_text": "151 MB",
+    "stars": 516
   },
   {
     "id": "xcx-recomp",
@@ -143,7 +143,7 @@
       }
     },
     "size_text": "144 MB",
-    "stars": 485
+    "stars": 489
   },
   {
     "id": "gta-sa-ps2-recompiled",
@@ -187,7 +187,51 @@
       }
     },
     "size_text": "310 MB",
-    "stars": 436
+    "stars": 445
+  },
+  {
+    "id": "gunrun",
+    "title": "gunrun",
+    "name": "GunRun",
+    "repo": "deaconblue5/GunRun",
+    "about": "Fan project that recompiles the Metal Slug games into native PC programs, with widescreen, 60fps, HDR and training tools in one launcher. No ROMs included.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.0.7",
+    "released": "2027-01-01",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "GunRun-*-Windows-x64.zip",
+      "linux": "GunRun-*-Linux-x64.tar.gz",
+      "macos": "GunRun-*-macOS-x86_64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "GunRun-v1.0.7-Windows-x64.zip",
+        "sha256": "59c167761c585713e46eee987fc67c1dc1cdb2e75faa70fc53079fbd79c82dd5"
+      },
+      "linux": {
+        "name": "GunRun-v1.0.7-Linux-x64.tar.gz",
+        "sha256": "b62b68bf16ca1c7c63d1b8bd76bec66896f9725141a105a99ac5e301dcf7c0c2"
+      },
+      "macos": {
+        "name": "GunRun-v1.0.7-macOS-x86_64.zip",
+        "sha256": "16731b2c2bcc34e6c58085c8d82e25fe7a638a373b8a96e648dddbf8e6669506"
+      }
+    },
+    "size_text": "126 MB",
+    "stars": 416
   },
   {
     "id": "nfsu2recomp",
@@ -220,6 +264,38 @@
     },
     "size_text": "98 MB",
     "stars": 410
+  },
+  {
+    "id": "longshot-oberon",
+    "title": "longshot-oberon",
+    "name": "longshot oberon",
+    "repo": "rimidalv333/longshot-oberon",
+    "about": "Port of Longshot targeting 0400486024*** rev 1.1.1 NS2 for Oberon APU optimised for RDNA2-class GPU (compute shaders) and a stable 60 (up to 120 with framegen) on PS5. Build on Linux/Windows/MacOS - No copyrighted files included",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v4.7.0",
+    "released": "2027-01-01",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "longshot-oberon-*.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "longshot-oberon-4.7.0.zip",
+        "sha256": "be9dbd116f33126dc007e8df6b019c00d79413836e01673d0f9ef8cf97ef98ef"
+      }
+    },
+    "size_text": "439 MB",
+    "stars": 388
   },
   {
     "id": "switchwakerhd",
@@ -263,39 +339,7 @@
       }
     },
     "size_text": "2 MB",
-    "stars": 367
-  },
-  {
-    "id": "longshot-oberon",
-    "title": "longshot-oberon",
-    "name": "longshot oberon",
-    "repo": "rimidalv333/longshot-oberon",
-    "about": "Port of Longshot targeting 0400486024*** rev 1.1.1 NS2 for Oberon APU optimised for RDNA2-class GPU (compute shaders) and a stable 60 (up to 120 with framegen) on PS5. Build on Linux/Windows/MacOS - No copyrighted files included",
-    "license": "GPL-3.0",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v4.6.0",
-    "released": "2026-12-29",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "longshot-oberon-*.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "longshot-oberon-4.6.0.zip",
-        "sha256": "52b32bd2e1044a187c8331c95540ed0ef093287ffb6d308f7042cb2136619b49"
-      }
-    },
-    "size_text": "439 MB",
-    "stars": 344
+    "stars": 370
   },
   {
     "id": "projectrecity",
@@ -327,7 +371,7 @@
       }
     },
     "size_text": "270 MB",
-    "stars": 330
+    "stars": 329
   },
   {
     "id": "bo2-mac",
@@ -359,7 +403,45 @@
       }
     },
     "size_text": "99 MB",
-    "stars": 321
+    "stars": 322
+  },
+  {
+    "id": "orbitalspcrecomp",
+    "title": "orbitalspcrecomp",
+    "name": "OrbitalsPCRecomp",
+    "repo": "Dimi-Sama/OrbitalsPCRecomp",
+    "about": "Liftoff — an unofficial native PC port of Orbitals (Windows, Linux, Steam Deck) by static recompilation, built on SwitchRecomp by MZ Labs. Bring your own copy.",
+    "license": "AGPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.2.3",
+    "released": "2026-12-30",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "OrbitalsPCRecomp-*-windows-x64.zip",
+      "linux": "OrbitalsPCRecomp-*-linux-x64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "OrbitalsPCRecomp-0.2.3-windows-x64.zip",
+        "sha256": "e012dfa22b957e28557c090bd83a6368903a743b8930067130ee77448234d8ab"
+      },
+      "linux": {
+        "name": "OrbitalsPCRecomp-0.2.3-linux-x64.tar.gz",
+        "sha256": "f3bb4f8a7c9ccdf8ce886ee73da4006c823cc44e98d01c6240742363b1527b98"
+      }
+    },
+    "size_text": "27 MB",
+    "stars": 298
   },
   {
     "id": "shizzox",
@@ -403,39 +485,7 @@
       }
     },
     "size_text": "105 MB",
-    "stars": 295
-  },
-  {
-    "id": "project-pyrrhus",
-    "title": "project-pyrrhus",
-    "name": "project pyrrhus",
-    "repo": "undecuple/project-pyrrhus",
-    "about": "Killzone 2 // Unofficial PC Port (static recompilation). Work in progress, partly playable. Builds on your PC from your own game.",
-    "license": "MIT",
-    "game": "",
-    "console": "",
-    "origin": "",
-    "needs": "",
-    "cover": null,
-    "hero": null,
-    "icon": null,
-    "saves": [],
-    "tag": "v0.1.17",
-    "released": "2026-12-15",
-    "systems": [
-      "windows"
-    ],
-    "assets": {
-      "windows": "Project-Pyrrhus-*-Windows-x64.zip"
-    },
-    "files": {
-      "windows": {
-        "name": "Project-Pyrrhus-0.1.17-Windows-x64.zip",
-        "sha256": "1acd57b9779a9284f42675d3e0a2279f9d94d138a4e6a13e8290b7e1bbb81900"
-      }
-    },
-    "size_text": "158 MB",
-    "stars": 229
+    "stars": 297
   },
   {
     "id": "jet2",
@@ -452,8 +502,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.10.6",
-    "released": "2026-12-29",
+    "tag": "v0.11.3",
+    "released": "2026-12-31",
     "systems": [
       "windows",
       "linux"
@@ -464,16 +514,16 @@
     },
     "files": {
       "windows": {
-        "name": "Jet2-v0.10.6-windows.zip",
-        "sha256": "ebca63daaf8d83e9e27335774fbb28ff86571168c33af4e28d0a959e4ee5199a"
+        "name": "Jet2-v0.11.3-windows.zip",
+        "sha256": "ed37bc2b9fd9d194c394476701708bc0b7aca59995a4b7d2a7bb691c49b4266d"
       },
       "linux": {
-        "name": "Jet2-v0.10.6-linux.AppImage",
-        "sha256": "173754213f4a7c3ab8805ff0d6d3f0ea8558f3661bab65ba717984f06db44e89"
+        "name": "Jet2-v0.11.3-linux.AppImage",
+        "sha256": "a5b40fce3a93ab33300169a6b4ef860d65add8c86123ebc7b719e846853d85bf"
       }
     },
     "size_text": "18 MB",
-    "stars": 218
+    "stars": 229
   },
   {
     "id": "super-mario-3d-land-recompiled",
@@ -537,7 +587,7 @@
       }
     },
     "size_text": "22 MB",
-    "stars": 169
+    "stars": 172
   },
   {
     "id": "medievil-dans-revival",
@@ -575,7 +625,7 @@
       }
     },
     "size_text": "77 MB",
-    "stars": 141
+    "stars": 148
   },
   {
     "id": "resident-evil-4-native-port",
@@ -607,7 +657,7 @@
       }
     },
     "size_text": "11 MB",
-    "stars": 134
+    "stars": 137
   },
   {
     "id": "ultimate-mortal-kombat-3-ios-decompiled",
@@ -683,7 +733,7 @@
       }
     },
     "size_text": "130 MB",
-    "stars": 75
+    "stars": 79
   },
   {
     "id": "sonic-advance-2-redux",
@@ -715,7 +765,7 @@
       }
     },
     "size_text": "30 MB",
-    "stars": 47
+    "stars": 49
   },
   {
     "id": "conker-decomp",
@@ -753,7 +803,45 @@
       }
     },
     "size_text": "35 MB",
-    "stars": 40
+    "stars": 45
+  },
+  {
+    "id": "mkdsrust",
+    "title": "mkdsrust",
+    "name": "MKDSrust",
+    "repo": "CameronStorer/MKDSrust",
+    "about": "Mario Kart DS native PC and Android port: a static recompilation and decompilation in Rust, with widescreen and mods. Bring your own ROM.",
+    "license": "GPL-3.0",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v2.6.13",
+    "released": "2026-12-30",
+    "systems": [
+      "windows",
+      "linux"
+    ],
+    "assets": {
+      "windows": "MKDSrust-windows-x64.zip",
+      "linux": "MKDSrust-linux-x64.tar.gz"
+    },
+    "files": {
+      "windows": {
+        "name": "MKDSrust-windows-x64.zip",
+        "sha256": "cd7b236ae222c1a9c1b87da0b57145453978c8818382c3a55690881360393c9f"
+      },
+      "linux": {
+        "name": "MKDSrust-linux-x64.tar.gz",
+        "sha256": "de726457a91293157ee4ad44dbb4076e81a820090f0e1b180c6daed1d56b1c4e"
+      }
+    },
+    "size_text": "9 MB",
+    "stars": 39
   },
   {
     "id": "midtown-madness-3-recomp",
@@ -788,12 +876,12 @@
     "stars": 38
   },
   {
-    "id": "mkdsrust",
-    "title": "mkdsrust",
-    "name": "MKDSrust",
-    "repo": "CameronStorer/MKDSrust",
-    "about": "Mario Kart DS native PC and Android port: a static recompilation and decompilation in Rust, with widescreen and mods. Bring your own ROM.",
-    "license": "GPL-3.0",
+    "id": "openoutbreak",
+    "title": "openoutbreak",
+    "name": "OpenOutbreak",
+    "repo": "HAB3X/OpenOutbreak",
+    "about": "Native PC port of Biohazard Outbreak File 1 and File 2 (Resident Evil Outbreak) for Windows, macOS and Linux. Built from source, in English, with online play.",
+    "license": "NOASSERTION",
     "game": "",
     "console": "",
     "origin": "",
@@ -802,28 +890,72 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.6.12",
-    "released": "2026-12-29",
+    "tag": "v0.5.2-beta",
+    "released": "2027-01-01",
+    "systems": [
+      "windows",
+      "linux",
+      "macos"
+    ],
+    "assets": {
+      "windows": "OpenOutbreak-*-Windows-x64.zip",
+      "linux": "OpenOutbreak-*-Linux-x86_64.tar.gz",
+      "macos": "OpenOutbreak-*-macOS.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "OpenOutbreak-0.5.2-beta-Windows-x64.zip",
+        "sha256": "c4ae272a1d2a58757492ab1a31fa039479aeb2b0d7715576eaef05ea095b92d4"
+      },
+      "linux": {
+        "name": "OpenOutbreak-0.5.2-beta-Linux-x86_64.tar.gz",
+        "sha256": "a4adbdcd18b5e4b98fe06027ad887c7ac95ced161a1f2a9e120062938b328633"
+      },
+      "macos": {
+        "name": "OpenOutbreak-0.5.2-beta-macOS.zip",
+        "sha256": "7e9754b52050e5cdcff13d0d0f45b8fe2d5163cc72b6ce372073f090395f347b"
+      }
+    },
+    "size_text": "26 MB",
+    "stars": 31
+  },
+  {
+    "id": "lamorn-archive",
+    "title": "lamorn-archive",
+    "name": "lamorn archive",
+    "repo": "Furion-93/lamorn-archive",
+    "about": "Metroid Prime 4: Beyond decompilation and native PC port for Windows and Linux: 4K, 120+ FPS, ultrawide, mouse & keyboard, FOV, photo mode, randomizer. Unofficial test version, no game data, your own dump required.",
+    "license": "NOASSERTION",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v0.5.0",
+    "released": "2027-01-01",
     "systems": [
       "windows",
       "linux"
     ],
     "assets": {
-      "windows": "MKDSrust-windows-x64.zip",
-      "linux": "MKDSrust-linux-x64.tar.gz"
+      "windows": "MP4-*-windows-x64.zip",
+      "linux": "MP4-*-linux-x86_64.AppImage"
     },
     "files": {
       "windows": {
-        "name": "MKDSrust-windows-x64.zip",
-        "sha256": "e7b0419c8f0955be26709d7757bc4f898b4ff338fc870cfcb840a714fbeaba7e"
+        "name": "MP4-v0.5.0-windows-x64.zip",
+        "sha256": "005a1709c5b9b4c2a9407742051079a97a06353782e4a6098ee5d0b353193a32"
       },
       "linux": {
-        "name": "MKDSrust-linux-x64.tar.gz",
-        "sha256": "d5411c8472cff2e35cd8319be93201dd73cf00ba5b10f60e8edd49ef9d7592a6"
+        "name": "MP4-v0.5.0-linux-x86_64.AppImage",
+        "sha256": "6e8b240d580e47ce4569ddefc28b4937b01d9bffbee3c75929c8a111dac43d2f"
       }
     },
-    "size_text": "9 MB",
-    "stars": 33
+    "size_text": "83 MB",
+    "stars": 31
   },
   {
     "id": "ducktales-recompiled",
@@ -858,6 +990,38 @@
     "stars": 22
   },
   {
+    "id": "sonic-rush-pc-and-android-port",
+    "title": "sonic-rush-pc-and-android-port",
+    "name": "Sonic Rush PC and Android Port",
+    "repo": "ZinexDa/Sonic-Rush-PC-and-Android-Port",
+    "about": "An unofficial native Sonic Rush port for Windows and Android with save transfer, controller support and a mod manager.",
+    "license": "",
+    "game": "",
+    "console": "",
+    "origin": "",
+    "needs": "",
+    "cover": null,
+    "hero": null,
+    "icon": null,
+    "saves": [],
+    "tag": "v1.1.0",
+    "released": "2026-12-30",
+    "systems": [
+      "windows"
+    ],
+    "assets": {
+      "windows": "SonicRush-Windows-x64.zip"
+    },
+    "files": {
+      "windows": {
+        "name": "SonicRush-Windows-x64.zip",
+        "sha256": "3d2194f8e11e68de129eeb3833e0bc95a38a13577367e5bedb11c6131b59538b"
+      }
+    },
+    "size_text": "9 MB",
+    "stars": 21
+  },
+  {
     "id": "shinobido-wotn-recomp",
     "title": "shinobido-wotn-recomp",
     "name": "Shinobido WOTN Recomp",
@@ -872,8 +1036,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v0.1.16",
-    "released": "2026-12-29",
+    "tag": "v0.1.21",
+    "released": "2026-12-31",
     "systems": [
       "windows",
       "linux"
@@ -884,15 +1048,15 @@
     },
     "files": {
       "windows": {
-        "name": "Shinobido_WOTN_Recomp-0.1.16-bozo.zip",
-        "sha256": "b60489f5323abcbb0198fda1af2e83a6fdcf7b806da5800b3e84243a469f181e"
+        "name": "Shinobido_WOTN_Recomp-0.1.21-bozo.zip",
+        "sha256": "380c350ccaa6cd0a02a80580e05f78f6fd3827ed5cfa41df9f730e14843ee354"
       },
       "linux": {
-        "name": "Shinobido_WOTN_Recomp-0.1.16-linux.tar.gz",
-        "sha256": "4706c15349e5f08ead7957e86921d4a237f2952bd30d8c3a4ccd2be58b302bf7"
+        "name": "Shinobido_WOTN_Recomp-0.1.21-linux.tar.gz",
+        "sha256": "b555fd069df884d833f971e2fedeb4d47fe24d1fef57df656e42b87fbe432728"
       }
     },
-    "size_text": "150 MB",
+    "size_text": "151 MB",
     "stars": 21
   },
   {
@@ -910,8 +1074,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v1.3.2",
-    "released": "2026-12-26",
+    "tag": "v1.3.3",
+    "released": "2026-12-30",
     "systems": [
       "windows",
       "linux",
@@ -924,19 +1088,19 @@
     },
     "files": {
       "windows": {
-        "name": "Blocksphere-v1.3.2-Windows-x64.zip",
-        "sha256": "82dc854d3f445b4f8dbb0e521560b5e01a7b76dca785a8f43a4d08a01807a0a8"
+        "name": "Blocksphere-v1.3.3-Windows-x64.zip",
+        "sha256": "c87ca018b259622ef83306f3344ceaa05335d25caccab76d37bf3b79439f27d8"
       },
       "linux": {
-        "name": "Blocksphere-v1.3.2-Linux-x64.AppImage",
-        "sha256": "8e2d5b93a4f18efa2e796682dfe1394393f9761b1af9789e345602a45a54476e"
+        "name": "Blocksphere-v1.3.3-Linux-x64.AppImage",
+        "sha256": "68271f5a9276e9da2990b47b6dafe81a88edb0bddf0fc41862ae548ffc831681"
       },
       "macos": {
-        "name": "Blocksphere-v1.3.2-macOS-x86_64.zip",
-        "sha256": "a445c50eaf631190245e7bd5c0993d72e9ddeba792e2cc0e0e5da8ce39e4cfce"
+        "name": "Blocksphere-v1.3.3-macOS-x86_64.zip",
+        "sha256": "2b0f3ba230e29e3a3a2a632c678056c8dbeb932d84abd4c6b26a180c07f54afd"
       }
     },
-    "size_text": "14 MB",
+    "size_text": "13 MB",
     "stars": 20
   },
   {
@@ -954,8 +1118,8 @@
     "hero": null,
     "icon": null,
     "saves": [],
-    "tag": "v2.9.0",
-    "released": "2026-12-28",
+    "tag": "v3.0.1",
+    "released": "2026-12-31",
     "systems": [
       "windows"
     ],
@@ -964,11 +1128,11 @@
     },
     "files": {
       "windows": {
-        "name": "dw2003-native-x64-v2.9.0.zip",
-        "sha256": "fd96e1f89de305c6375b7d37f7d0e0050bd3d1304034157159e24c4e04cdcf94"
+        "name": "dw2003-native-x64-v3.0.1.zip",
+        "sha256": "15c96a4d9af1bf6e7826dec8cf65996b32127834e89002f558ca64f31ab10a3a"
       }
     },
-    "size_text": "6 MB",
+    "size_text": "7 MB",
     "stars": 20
   }
 ]
